@@ -18,3 +18,7 @@ HORIZONS = [0, 12, 60, 300]
 def rpc(method, *params):
     body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
     for attempt in range(6):
+        try:
+            req = urllib.request.Request(RPC, body, {"content-type": "application/json", "user-agent": "research-script"})
+            reply = json.load(urllib.request.urlopen(req, timeout=60))
+            if reply.get("result") is not None:
