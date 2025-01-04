@@ -9,3 +9,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 RPC = "https://eth.drpc.org"
+POOL = "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640"  # token0 USDC (6 decimals), token1 WETH (18)
+SWAP = "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67"
+FEE = 0.0005
