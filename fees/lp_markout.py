@@ -22,3 +22,6 @@ def rpc(method, *params):
             req = urllib.request.Request(RPC, body, {"content-type": "application/json", "user-agent": "research-script"})
             reply = json.load(urllib.request.urlopen(req, timeout=60))
             if reply.get("result") is not None:
+                return reply["result"]
+            error = reply
+        except urllib.error.HTTPError as e:
