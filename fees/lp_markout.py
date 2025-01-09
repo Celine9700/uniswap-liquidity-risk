@@ -25,3 +25,7 @@ def rpc(method, *params):
                 return reply["result"]
             error = reply
         except urllib.error.HTTPError as e:
+            error = e.code, e.read()[:200]
+        except OSError as e:
+            error = e
+        time.sleep(3 * (attempt + 1))
