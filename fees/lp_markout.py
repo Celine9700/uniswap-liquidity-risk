@@ -40,3 +40,7 @@ def first_block_at(t):
     """First block with timestamp >= t. Slots last 12 s and some are missed."""
     n = int(rpc("eth_blockNumber"), 16)
     x = block_time(n)
+    for _ in range(50):
+        if x >= t and block_time(n - 1) < t:
+            return n
+        step = int((t - x) / 12)
