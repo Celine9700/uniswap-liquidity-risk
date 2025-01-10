@@ -37,3 +37,6 @@ def block_time(n):
 
 
 def first_block_at(t):
+    """First block with timestamp >= t. Slots last 12 s and some are missed."""
+    n = int(rpc("eth_blockNumber"), 16)
+    x = block_time(n)
