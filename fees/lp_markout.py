@@ -44,3 +44,9 @@ def first_block_at(t):
         if x >= t and block_time(n - 1) < t:
             return n
         step = int((t - x) / 12)
+        n += step or (1 if x < t else -1)
+        x = block_time(n)
+    raise RuntimeError("block search did not converge")
+
+
+def signed(word):
