@@ -55,3 +55,9 @@ def signed(word):
 
 
 def decode(data):
+    """(USDC received by pool, WETH received by pool, pool price after the swap in USDC per ETH)."""
+    w = [data[2 + 64 * i: 66 + 64 * i] for i in range(3)]
+    return signed(w[0]) / 1e6, signed(w[1]) / 1e18, 1e12 / (int(w[2], 16) / 2**96) ** 2
+
+
+def prices(day):
