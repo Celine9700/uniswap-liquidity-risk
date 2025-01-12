@@ -50,3 +50,8 @@ def first_block_at(t):
 
 
 def signed(word):
+    v = int(word, 16)
+    return v - (1 << 256) if v >> 255 else v
+
+
+def decode(data):
