@@ -61,3 +61,7 @@ def decode(data):
 
 
 def prices(day):
+    url = f"https://data.binance.vision/data/spot/daily/klines/ETHUSDC/1s/ETHUSDC-1s-{day}.zip"
+    z = zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(url, timeout=60).read()))
+    # Key is the second the bar closes, so a price is never used before it existed.
+    return {int(r[0]) // 1_000_000 + 1: float(r[4]) for r in csv.reader(io.TextIOWrapper(z.open(z.namelist()[0])))}
