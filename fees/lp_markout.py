@@ -74,3 +74,7 @@ def measure(day):
     # slot0 field 6 packs the protocol's fee fraction as 1/n for each token. 0 means it takes nothing.
     packed = int(rpc("eth_call", {"to": POOL, "data": "0x3850c7bd"}, hex(b0))[2 + 64 * 5: 2 + 64 * 6], 16)
     cut = [1 / n if n else 0 for n in (packed % 16, packed >> 4)]
+    logs = []
+    for b in range(b0, b1, 100):  # the free endpoint rejects much wider ranges
+        logs += rpc("eth_getLogs", {"address": POOL, "topics": [SWAP], "fromBlock": hex(b), "toBlock": hex(min(b + 100, b1) - 1)})
+    gross, volume, fees, protocol, used, gaps = dict.fromkeys(HORIZONS, 0.0), 0.0, 0.0, 0.0, 0, []
