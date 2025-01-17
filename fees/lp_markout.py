@@ -70,3 +70,7 @@ def prices(day):
 def measure(day):
     start = int(datetime.fromisoformat(day).replace(tzinfo=timezone.utc).timestamp())
     b0, b1 = first_block_at(start), first_block_at(start + 86400)
+    px = prices(day)
+    # slot0 field 6 packs the protocol's fee fraction as 1/n for each token. 0 means it takes nothing.
+    packed = int(rpc("eth_call", {"to": POOL, "data": "0x3850c7bd"}, hex(b0))[2 + 64 * 5: 2 + 64 * 6], 16)
+    cut = [1 / n if n else 0 for n in (packed % 16, packed >> 4)]
