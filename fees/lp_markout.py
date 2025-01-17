@@ -65,3 +65,8 @@ def prices(day):
     z = zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(url, timeout=60).read()))
     # Key is the second the bar closes, so a price is never used before it existed.
     return {int(r[0]) // 1_000_000 + 1: float(r[4]) for r in csv.reader(io.TextIOWrapper(z.open(z.namelist()[0])))}
+
+
+def measure(day):
+    start = int(datetime.fromisoformat(day).replace(tzinfo=timezone.utc).timestamp())
+    b0, b1 = first_block_at(start), first_block_at(start + 86400)
