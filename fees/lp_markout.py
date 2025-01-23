@@ -78,3 +78,6 @@ def measure(day):
     for b in range(b0, b1, 100):  # the free endpoint rejects much wider ranges
         logs += rpc("eth_getLogs", {"address": POOL, "topics": [SWAP], "fromBlock": hex(b), "toBlock": hex(min(b + 100, b1) - 1)})
     gross, volume, fees, protocol, used, gaps = dict.fromkeys(HORIZONS, 0.0), 0.0, 0.0, 0.0, 0, []
+    for log in logs:
+        usdc, weth, pool_price = decode(log["data"])
+        t = int(log["blockTimestamp"], 16)
