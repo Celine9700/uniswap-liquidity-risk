@@ -81,3 +81,7 @@ def measure(day):
     for log in logs:
         usdc, weth, pool_price = decode(log["data"])
         t = int(log["blockTimestamp"], 16)
+        marks = [px.get(t + h) for h in HORIZONS]
+        if None in marks:  # Use the same swaps at every horizon, even near midnight.
+            continue
+        used += 1
