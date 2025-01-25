@@ -85,3 +85,7 @@ def measure(day):
         if None in marks:  # Use the same swaps at every horizon, even near midnight.
             continue
         used += 1
+        volume += abs(usdc)
+        fee = FEE * (usdc if usdc > 0 else weth * marks[0])
+        fees += fee
+        protocol += fee * cut[0 if usdc > 0 else 1]
