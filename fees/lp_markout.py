@@ -89,3 +89,6 @@ def measure(day):
         fee = FEE * (usdc if usdc > 0 else weth * marks[0])
         fees += fee
         protocol += fee * cut[0 if usdc > 0 else 1]
+        gaps.append(abs(pool_price / marks[0] - 1) * 1e4)
+        # The swap amounts already include the fee. We only subtract the protocol's share.
+        for h, p in zip(HORIZONS, marks):
