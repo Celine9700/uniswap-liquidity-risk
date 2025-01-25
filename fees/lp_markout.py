@@ -92,3 +92,7 @@ def measure(day):
         gaps.append(abs(pool_price / marks[0] - 1) * 1e4)
         # The swap amounts already include the fee. We only subtract the protocol's share.
         for h, p in zip(HORIZONS, marks):
+            gross[h] += usdc + weth * p
+    return {"day": day, "blocks": b1 - b0, "swaps": len(logs), "used": used, "volume_usd": round(volume),
+            "fee_bp": round(fees / volume * 1e4, 3), "protocol_cut_bp": round(protocol / volume * 1e4, 3), "median_abs_pool_vs_binance_bp": round(statistics.median(gaps), 3),
+            "lp_result_after_fees_bp": {str(h): round((v - protocol) / volume * 1e4, 3) for h, v in gross.items()}}
