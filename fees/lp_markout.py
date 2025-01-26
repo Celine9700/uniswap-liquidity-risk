@@ -96,3 +96,9 @@ def measure(day):
     return {"day": day, "blocks": b1 - b0, "swaps": len(logs), "used": used, "volume_usd": round(volume),
             "fee_bp": round(fees / volume * 1e4, 3), "protocol_cut_bp": round(protocol / volume * 1e4, 3), "median_abs_pool_vs_binance_bp": round(statistics.median(gaps), 3),
             "lp_result_after_fees_bp": {str(h): round((v - protocol) / volume * 1e4, 3) for h, v in gross.items()}}
+
+
+def self_check():
+    word = lambda v: f"{v % (1 << 256):064x}"
+    # A trader pays 2,000 USDC and takes 1 WETH while the pool price is 2,000.
+    root = int((1e12 / 2000) ** 0.5 * 2**96)
