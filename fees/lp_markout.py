@@ -111,3 +111,7 @@ if __name__ == "__main__":
     self_check()
     results = []
     for d in sys.argv[1:]:
+        results.append(measure(d))
+        print(json.dumps(results[-1]), flush=True)
+    if results:
+        Path(__file__).with_name("results.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
