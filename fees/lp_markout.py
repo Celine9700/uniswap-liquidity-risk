@@ -102,3 +102,6 @@ def self_check():
     word = lambda v: f"{v % (1 << 256):064x}"
     # A trader pays 2,000 USDC and takes 1 WETH while the pool price is 2,000.
     root = int((1e12 / 2000) ** 0.5 * 2**96)
+    usdc, weth, price = decode("0x" + word(2000 * 10**6) + word(-(10**18)) + word(root))
+    assert (usdc, weth) == (2000, -1) and abs(price - 2000) < 1e-6
+    assert usdc + weth * 2010 == -10  # price rises after the trader buys, so the pool loses
