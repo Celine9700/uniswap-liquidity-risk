@@ -105,3 +105,9 @@ def self_check():
     usdc, weth, price = decode("0x" + word(2000 * 10**6) + word(-(10**18)) + word(root))
     assert (usdc, weth) == (2000, -1) and abs(price - 2000) < 1e-6
     assert usdc + weth * 2010 == -10  # price rises after the trader buys, so the pool loses
+
+
+if __name__ == "__main__":
+    self_check()
+    results = []
+    for d in sys.argv[1:]:
