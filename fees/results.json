@@ -1,0 +1,50 @@
+[
+  {
+    "day": "2026-11-14",
+    "blocks": 7177,
+    "swaps": 9647,
+    "used": 9613,
+    "volume_usd": 310886899,
+    "fee_bp": 5.004,
+    "protocol_cut_bp": 1.251,
+    "median_abs_pool_vs_binance_bp": 4.113,
+    "lp_result_after_fees_bp": {
+      "0": -1.39,
+      "12": -1.993,
+      "60": -1.821,
+      "300": -0.64
+    }
+  },
+  {
+    "day": "2026-11-17",
+    "blocks": 7174,
+    "swaps": 5530,
+    "used": 5512,
+    "volume_usd": 92679627,
+    "fee_bp": 5.0,
+    "protocol_cut_bp": 1.25,
+    "median_abs_pool_vs_binance_bp": 3.81,
+    "lp_result_after_fees_bp": {
+      "0": -2.294,
+      "12": -3.698,
+      "60": -3.225,
+      "300": -4.811
+    }
+  },
+  {
+    "day": "2026-11-19",
+    "blocks": 7178,
+    "swaps": 7491,
+    "used": 7473,
+    "volume_usd": 100838059,
+    "fee_bp": 5.0,
+    "protocol_cut_bp": 1.25,
+    "median_abs_pool_vs_binance_bp": 3.795,
+    "lp_result_after_fees_bp": {
+      "0": -0.915,
+      "12": -1.561,
+      "60": -1.369,
+      "300": -1.328
+    }
+  }
+]
