@@ -5,3 +5,5 @@ Every swap in the Ethereum USDC/WETH 0.05% pool is valued at the Binance ETHUSDC
 Run with Python 3.11 or newer. It uses the standard library and public read-only data, and takes roughly 15 seconds a day or longer when the free Ethereum endpoint limits requests.
 
 ~~~powershell
+python -B lp_markout.py 2026-11-14 2026-11-17 2026-11-19
+~~~
