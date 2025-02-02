@@ -7,3 +7,7 @@ Run with Python 3.11 or newer. It uses the standard library and public read-only
 ~~~powershell
 python -B lp_markout.py 2026-11-14 2026-11-17 2026-11-19
 ~~~
+
+Output goes to [results.json](results.json). Figures are basis points of traded value. One basis point is 0.01%.
+
+- `fee_bp` is the pool's fee. `protocol_cut_bp` is the part Uniswap keeps, read from the pool contract at the start of each day.
