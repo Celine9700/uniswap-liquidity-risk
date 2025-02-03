@@ -11,3 +11,5 @@ python -B lp_markout.py 2026-11-14 2026-11-17 2026-11-19
 Output goes to [results.json](results.json). Figures are basis points of traded value. One basis point is 0.01%.
 
 - `fee_bp` is the pool's fee. `protocol_cut_bp` is the part Uniswap keeps, read from the pool contract at the start of each day.
+- `lp_result_after_fees_bp` is the providers' result by horizon, after receiving their share of the fee. Negative means a loss.
+- `median_abs_pool_vs_binance_bp` is a sanity check. It should stay below the 5 bp fee, because a larger gap invites arbitrage.
