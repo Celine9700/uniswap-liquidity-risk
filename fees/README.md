@@ -13,3 +13,7 @@ Output goes to [results.json](results.json). Figures are basis points of traded 
 - `fee_bp` is the pool's fee. `protocol_cut_bp` is the part Uniswap keeps, read from the pool contract at the start of each day.
 - `lp_result_after_fees_bp` is the providers' result by horizon, after receiving their share of the fee. Negative means a loss.
 - `median_abs_pool_vs_binance_bp` is a sanity check. It should stay below the 5 bp fee, because a larger gap invites arbitrage.
+
+## Limits
+
+- Three chosen days describe those days only. There is no significance test.
