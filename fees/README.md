@@ -19,3 +19,5 @@ Output goes to [results.json](results.json). Figures are basis points of traded 
 - Three chosen days describe those days only. There is no significance test.
 - This is the whole pool's trading result. One provider's result depends on its price range, and gas costs are not included.
 - Block timestamps are 12 seconds apart, so the "0 second" price can differ from the price when the trader decided.
+- Trades within five minutes of midnight are dropped because the later price falls in the next file.
+- Small trades are weighted by value, so a few large trades can dominate.
