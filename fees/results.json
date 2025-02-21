@@ -21,3 +21,5 @@
     "swaps": 5530,
     "used": 5512,
     "volume_usd": 92679627,
+    "fee_bp": 5.0,
+    "protocol_cut_bp": 1.25,
