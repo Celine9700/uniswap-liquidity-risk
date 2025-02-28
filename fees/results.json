@@ -38,3 +38,5 @@
     "used": 7473,
     "volume_usd": 100838059,
     "fee_bp": 5.0,
+    "protocol_cut_bp": 1.25,
+    "median_abs_pool_vs_binance_bp": 3.795,
