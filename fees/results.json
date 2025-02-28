@@ -40,3 +40,5 @@
     "fee_bp": 5.0,
     "protocol_cut_bp": 1.25,
     "median_abs_pool_vs_binance_bp": 3.795,
+    "lp_result_after_fees_bp": {
+      "0": -0.915,
