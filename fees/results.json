@@ -42,3 +42,9 @@
     "median_abs_pool_vs_binance_bp": 3.795,
     "lp_result_after_fees_bp": {
       "0": -0.915,
+      "12": -1.561,
+      "60": -1.369,
+      "300": -1.328
+    }
+  }
+]
