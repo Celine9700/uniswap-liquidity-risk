@@ -4,3 +4,5 @@
   "pools": {
     "main": {"address": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640", "fee_ppm": 500, "tick_spacing": 10},
     "transfer": {"address": "0x8ad599c3A0ff1De082011EFDDc58f1908eb6e6D8", "fee_ppm": 3000, "tick_spacing": 60}
+  },
+  "price": "Binance ETHUSDC one-second close, usable only after the second has ended",
