@@ -8,3 +8,5 @@
   "price": "Binance ETHUSDC one-second close, usable only after the second has ended",
   "dates_inclusive": {
     "train": ["2026-09-15", "2026-10-10"],
+    "validation": ["2026-10-11", "2026-10-24"],
+    "holdout": ["2026-11-20", "2026-12-10"]
