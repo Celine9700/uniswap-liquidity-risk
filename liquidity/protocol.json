@@ -17,3 +17,6 @@
     "half_width": 0.05,
     "reset": "each UTC day, centred on the first pool price of the day",
     "dilution": "the position's own liquidity reduces its share of every trade"
+  },
+  "accounting": {
+    "markout_seconds": 12,
