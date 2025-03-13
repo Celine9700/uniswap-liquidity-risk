@@ -12,3 +12,5 @@
     "holdout": ["2026-11-20", "2026-12-10"]
   },
   "excluded": "14, 17 and 19 November were used in the pilot, so the holdout starts after them",
+  "position": {
+    "capital_usd": 1000000,
