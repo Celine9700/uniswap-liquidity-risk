@@ -14,3 +14,5 @@
   "excluded": "14, 17 and 19 November were used in the pilot, so the holdout starts after them",
   "position": {
     "capital_usd": 1000000,
+    "half_width": 0.05,
+    "reset": "each UTC day, centred on the first pool price of the day",
