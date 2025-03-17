@@ -22,3 +22,5 @@
     "markout_seconds": 12,
     "markout_sensitivity_seconds": [60, 300],
     "result": "amounts received by the position plus its share of fees after the protocol cut, valued at the Binance price at the markout, less gas and rebalancing"
+  },
+  "decision": {
