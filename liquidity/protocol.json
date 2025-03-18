@@ -24,3 +24,5 @@
     "result": "amounts received by the position plus its share of fees after the protocol cut, valued at the Binance price at the markout, less gas and rebalancing"
   },
   "decision": {
+    "every": "block",
+    "information_seconds_after_block": 4,
