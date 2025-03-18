@@ -26,3 +26,5 @@
   "decision": {
     "every": "block",
     "information_seconds_after_block": 4,
+    "effective_blocks_later": 2,
+    "effective_sensitivity": [1, 3],
