@@ -31,3 +31,5 @@
     "gas_units_per_switch": 350000,
     "priority_fee_gwei": 1.0,
     "rebalance_cost_bp": 1.0,
+    "rebalance_rule": "on return, pay this on the change in ETH the position needs since it left",
+    "horizon_blocks": 25,
