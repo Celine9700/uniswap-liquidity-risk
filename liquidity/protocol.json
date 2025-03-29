@@ -34,3 +34,6 @@
     "rebalance_rule": "on return, pay this on the change in ETH the position needs since it left",
     "horizon_blocks": 25,
     "rule": "leave when the predicted result over the horizon is below minus the switching cost, return when it is above plus the switching cost"
+  },
+  "settings": {
+    "volatility_quantile": [0.5, 0.7, 0.8, 0.9, 0.95],
