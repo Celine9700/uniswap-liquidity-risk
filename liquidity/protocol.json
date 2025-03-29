@@ -41,3 +41,5 @@
     "boosted_trees_iterations": [100, 300]
   },
   "policies": ["always_in", "always_out", "volatility_rule", "ridge", "boosted_trees"],
+  "selection": "highest mean daily net result on validation, simpler setting wins ties",
+  "primary": "mean daily net result of ridge minus the better of always_in and always_out on validation, over holdout days",
