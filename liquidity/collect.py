@@ -9,3 +9,10 @@ import gzip
 import json
 from pathlib import Path
 import sys
+import time
+import urllib.error
+import urllib.request
+
+HERE = Path(__file__).resolve().parent
+CACHE = HERE / "cache"
+PROTOCOL = json.loads((HERE / "protocol.json").read_text(encoding="utf-8"))
