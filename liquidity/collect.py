@@ -21,3 +21,11 @@ BLOCKS = "https://cloudflare-eth.com"  # block headers, which the first endpoint
 TICK_LENS = "0xbfd8137f7d1516D3ea5cA83523914859ec47F573"
 SWAP = "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67"
 MINT = "0x7a53080ba414158be7ec69b987b5fb7d07dee101fe85488f0853ae16239d0bde"
+BURN = "0x0c396cd989a39f4459b5fa1aed6a9a8dcdbc45908acfd67e028cd568da98982c"
+SET_PROTOCOL_FEE = "0x973d8d92bb299f4af6ce49b52a8adb85ae46b9f214c4c4fc06ac77401237b133"
+MAX_TICK = 887272
+RANGE = 1000
+
+
+def rpc(method, *params):
+    return rpc_batch([(method, params)])[0]
