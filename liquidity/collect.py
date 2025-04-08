@@ -29,3 +29,10 @@ RANGE = 1000
 
 def rpc(method, *params):
     return rpc_batch([(method, params)])[0]
+
+
+def rpc_batch(calls):
+    """Send several calls in one request and return their results in order."""
+    body = json.dumps([{"jsonrpc": "2.0", "id": i, "method": m, "params": p} for i, (m, p) in enumerate(calls)]).encode()
+    for attempt in range(12):
+        try:
