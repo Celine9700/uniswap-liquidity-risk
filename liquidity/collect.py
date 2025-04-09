@@ -42,3 +42,8 @@ def rpc_batch(calls):
             results = {x["id"]: x.get("result") for x in reply} if isinstance(reply, list) else {}
             if all(results.get(i) is not None for i in range(len(calls))):
                 return [results[i] for i in range(len(calls))]
+            error = str(reply)[:300]
+        except urllib.error.HTTPError as e:
+            error = e.code, e.read()[:200]
+        except (OSError, ValueError) as e:
+            error = e
