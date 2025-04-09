@@ -47,3 +47,13 @@ def rpc_batch(calls):
             error = e.code, e.read()[:200]
         except (OSError, ValueError) as e:
             error = e
+        time.sleep(min(30, 1 + 2 * attempt))
+    raise RuntimeError(error)
+
+
+def signed(word):
+    v = int(word, 16)
+    return v - (1 << 256) if v >> 255 else v
+
+
+def words(data):
