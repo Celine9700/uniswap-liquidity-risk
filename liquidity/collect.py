@@ -36,3 +36,9 @@ def rpc_batch(calls):
     body = json.dumps([{"jsonrpc": "2.0", "id": i, "method": m, "params": p} for i, (m, p) in enumerate(calls)]).encode()
     for attempt in range(12):
         try:
+            url = BLOCKS if calls[0][0].startswith("eth_getBlock") else RPC
+            request = urllib.request.Request(url, body, {"content-type": "application/json", "user-agent": "research-script"})
+            reply = json.load(urllib.request.urlopen(request, timeout=6 + 4 * attempt))
+            results = {x["id"]: x.get("result") for x in reply} if isinstance(reply, list) else {}
+            if all(results.get(i) is not None for i in range(len(calls))):
+                return [results[i] for i in range(len(calls))]
