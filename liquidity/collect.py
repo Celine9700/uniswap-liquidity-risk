@@ -57,3 +57,12 @@ def signed(word):
 
 
 def words(data):
+    return [data[i:i + 64] for i in range(2, len(data), 64)]
+
+
+def block_time(n):
+    return int(rpc("eth_getBlockByNumber", hex(n), False)["timestamp"], 16)
+
+
+def first_block_at(t):
+    n = int(rpc("eth_blockNumber"), 16)
