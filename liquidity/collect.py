@@ -66,3 +66,8 @@ def block_time(n):
 
 def first_block_at(t):
     n = int(rpc("eth_blockNumber"), 16)
+    x = block_time(n)
+    for _ in range(60):
+        if x >= t and block_time(n - 1) < t:
+            return n
+        n += int((t - x) / 12) or (1 if x < t else -1)
