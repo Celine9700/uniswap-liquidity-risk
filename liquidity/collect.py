@@ -88,3 +88,10 @@ def segment(name):
 def state(pool, block):
     """Price, liquidity, protocol fee and every [tick, net, gross liquidity], at the end of `block`."""
     address, spacing = pool["address"], pool["tick_spacing"]
+    call = lambda to, data: rpc("eth_call", {"to": to, "data": data}, hex(block))
+    slot = words(call(address, "0x3850c7bd"))
+    encode = lambda v: f"{v % (1 << 256):064x}"
+
+    def populated(reply):
+        w = words(reply)
+        rows = w[2:]
