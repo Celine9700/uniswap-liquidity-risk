@@ -81,3 +81,10 @@ def dates(split):
 
 
 def segment(name):
+    """Consecutive days that share one starting state."""
+    return dates("train") + dates("validation") if name == "dev" else dates("holdout")
+
+
+def state(pool, block):
+    """Price, liquidity, protocol fee and every [tick, net, gross liquidity], at the end of `block`."""
+    address, spacing = pool["address"], pool["tick_spacing"]
