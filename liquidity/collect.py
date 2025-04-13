@@ -71,3 +71,13 @@ def first_block_at(t):
         if x >= t and block_time(n - 1) < t:
             return n
         n += int((t - x) / 12) or (1 if x < t else -1)
+        x = block_time(n)
+    raise RuntimeError("block search did not converge")
+
+
+def dates(split):
+    first, last = (datetime.fromisoformat(d).replace(tzinfo=UTC) for d in PROTOCOL["dates_inclusive"][split])
+    return [first + timedelta(i) for i in range((last - first).days + 1)]
+
+
+def segment(name):
