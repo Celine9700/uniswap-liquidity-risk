@@ -95,3 +95,8 @@ def state(pool, block):
     def populated(reply):
         w = words(reply)
         rows = w[2:]
+        if len(rows) != 3 * int(w[1], 16):
+            raise ValueError("Unexpected tick data")
+        return [[signed(rows[i]), str(signed(rows[i + 1])), str(int(rows[i + 2], 16))] for i in range(0, len(rows), 3)]
+    span = range(-(MAX_TICK // spacing) // 256 - 1, MAX_TICK // spacing // 256 + 1)
+    asks = [("eth_call", ({"to": TICK_LENS, "data": "0x351fb478" + encode(int(address, 16)) + encode(w)}, hex(block))) for w in span]
