@@ -100,3 +100,11 @@ def state(pool, block):
         return [[signed(rows[i]), str(signed(rows[i + 1])), str(int(rows[i + 2], 16))] for i in range(0, len(rows), 3)]
     span = range(-(MAX_TICK // spacing) // 256 - 1, MAX_TICK // spacing // 256 + 1)
     asks = [("eth_call", ({"to": TICK_LENS, "data": "0x351fb478" + encode(int(address, 16)) + encode(w)}, hex(block))) for w in span]
+    ticks = sorted(row for i in range(0, len(asks), 50) for reply in rpc_batch(asks[i:i + 50]) for row in populated(reply))
+    if sum(int(net) for _, net, _ in ticks):
+        raise ValueError("Net liquidity over all ticks should be zero")
+    return {"block": block, "sqrt_price": str(int(slot[0], 16)), "tick": signed(slot[1]), "fee_protocol": int(slot[5], 16),
+            "liquidity": str(int(call(address, "0x1a686502"), 16)), "ticks": ticks}
+
+
+def events(address, b0, b1):
