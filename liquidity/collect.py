@@ -119,3 +119,8 @@ def events(address, b0, b1):
         row = [int(x["blockNumber"], 16), int(x["logIndex"], 16), int(x["blockTimestamp"], 16)]
         if kind == SWAP:  # amount0, amount1, sqrt price, liquidity, tick
             row += ["swap", *(str(signed(v)) for v in w[:5])]
+        elif kind == SET_PROTOCOL_FEE:
+            row += ["protocol", str(int(w[2], 16) + 16 * int(w[3], 16))]
+        else:  # lower tick, upper tick, liquidity
+            amount = w[1] if kind == MINT else w[0]
+            row += ["mint" if kind == MINT else "burn", str(signed(x["topics"][2])), str(signed(x["topics"][3])), str(int(amount, 16))]
