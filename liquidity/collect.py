@@ -108,3 +108,8 @@ def state(pool, block):
 
 
 def events(address, b0, b1):
+    def part(b):
+        return rpc("eth_getLogs", {"address": address, "topics": [[SWAP, MINT, BURN, SET_PROTOCOL_FEE]],
+                                   "fromBlock": hex(b), "toBlock": hex(min(b + RANGE, b1) - 1)})
+    with ThreadPoolExecutor(3) as workers:
+        logs = [x for part_logs in workers.map(part, range(b0, b1, RANGE)) for x in part_logs]
