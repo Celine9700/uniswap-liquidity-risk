@@ -113,3 +113,9 @@ def events(address, b0, b1):
                                    "fromBlock": hex(b), "toBlock": hex(min(b + RANGE, b1) - 1)})
     with ThreadPoolExecutor(3) as workers:
         logs = [x for part_logs in workers.map(part, range(b0, b1, RANGE)) for x in part_logs]
+    rows = []
+    for x in logs:
+        kind, w = x["topics"][0], words(x["data"])
+        row = [int(x["blockNumber"], 16), int(x["logIndex"], 16), int(x["blockTimestamp"], 16)]
+        if kind == SWAP:  # amount0, amount1, sqrt price, liquidity, tick
+            row += ["swap", *(str(signed(v)) for v in w[:5])]
