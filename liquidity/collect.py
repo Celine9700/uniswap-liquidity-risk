@@ -131,3 +131,9 @@ def events(address, b0, b1):
 
 
 def base_fees(b0, b1):
+    out = []
+    while b0 < b1:
+        n = min(1024, b1 - b0)
+        part = rpc("eth_feeHistory", hex(n), hex(b0 + n - 1), [])
+        if int(part["oldestBlock"], 16) != b0 or len(part["baseFeePerGas"]) < n:
+            raise ValueError("Unexpected fee history")
