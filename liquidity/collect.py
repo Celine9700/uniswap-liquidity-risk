@@ -137,3 +137,10 @@ def base_fees(b0, b1):
         part = rpc("eth_feeHistory", hex(n), hex(b0 + n - 1), [])
         if int(part["oldestBlock"], 16) != b0 or len(part["baseFeePerGas"]) < n:
             raise ValueError("Unexpected fee history")
+        out += [int(v, 16) for v in part["baseFeePerGas"][:n]]
+        b0 += n
+    return out
+
+
+def save(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
