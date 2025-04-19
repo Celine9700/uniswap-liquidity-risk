@@ -124,3 +124,10 @@ def events(address, b0, b1):
         else:  # lower tick, upper tick, liquidity
             amount = w[1] if kind == MINT else w[0]
             row += ["mint" if kind == MINT else "burn", str(signed(x["topics"][2])), str(signed(x["topics"][3])), str(int(amount, 16))]
+        rows.append(row)
+    if rows != sorted(rows, key=lambda r: r[:2]):
+        raise ValueError("Events out of order")
+    return rows
+
+
+def base_fees(b0, b1):
