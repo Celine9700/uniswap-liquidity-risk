@@ -144,3 +144,11 @@ def base_fees(b0, b1):
 
 def save(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
+    part = path.with_suffix(".part")
+    with gzip.open(part, "wt", encoding="ascii") as f:
+        json.dump(value, f, separators=(",", ":"))
+    part.replace(path)
+
+
+def read(path):
+    with gzip.open(path, "rt", encoding="ascii") as f:
