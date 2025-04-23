@@ -159,3 +159,9 @@ def collect(pool_name, segment_name):
     pool, days = PROTOCOL["pools"][pool_name], segment(segment_name)
     folder = CACHE / pool_name
     for i, day in enumerate(days):
+        path = folder / f"{day.date()}.json.gz"
+        if path.exists():
+            continue
+        started = time.time()
+        b0, b1 = (first_block_at(int((day + timedelta(k)).timestamp())) for k in (0, 1))
+        rows = events(pool["address"], b0, b1)
