@@ -152,3 +152,10 @@ def save(path, value):
 
 def read(path):
     with gzip.open(path, "rt", encoding="ascii") as f:
+        return json.load(f)
+
+
+def collect(pool_name, segment_name):
+    pool, days = PROTOCOL["pools"][pool_name], segment(segment_name)
+    folder = CACHE / pool_name
+    for i, day in enumerate(days):
