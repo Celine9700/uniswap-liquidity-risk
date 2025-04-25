@@ -165,3 +165,8 @@ def collect(pool_name, segment_name):
         started = time.time()
         b0, b1 = (first_block_at(int((day + timedelta(k)).timestamp())) for k in (0, 1))
         rows = events(pool["address"], b0, b1)
+        save(path, {"first_block": b0, "end_block": b1, "events": rows, "base_fee": base_fees(b0, b1)})
+        print(pool_name, day.date(), len(rows), "events", round(time.time() - started), "s", flush=True)
+    for label, day, side in (("start", days[0], "first_block"), ("end", days[-1], "end_block")):
+        path = folder / f"{segment_name}-{label}.json.gz"
+        if not path.exists():  # state just before the first event and just after the last
