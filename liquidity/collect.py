@@ -170,3 +170,11 @@ def collect(pool_name, segment_name):
     for label, day, side in (("start", days[0], "first_block"), ("end", days[-1], "end_block")):
         path = folder / f"{segment_name}-{label}.json.gz"
         if not path.exists():  # state just before the first event and just after the last
+            save(path, state(pool, read(folder / f"{day.date()}.json.gz")[side] - 1))
+            print(pool_name, segment_name, label, "state saved", flush=True)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3 or sys.argv[1] not in PROTOCOL["pools"] or sys.argv[2] not in ("dev", "holdout"):
+        raise SystemExit(__doc__)
+    collect(*sys.argv[1:])
