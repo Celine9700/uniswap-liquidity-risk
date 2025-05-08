@@ -22,3 +22,10 @@ struct Uint {
     static constexpr Uint from(u64 high, u64 low) {
         Uint r;
         r.w[0] = low, r.w[1] = high;
+        return r;
+    }
+    constexpr bool zero() const { return std::ranges::all_of(w, [](u64 x) { return x == 0; }); }
+    constexpr bool operator==(const Uint&) const = default;
+    constexpr std::strong_ordering operator<=>(const Uint& o) const {
+        for (std::size_t i = N; i-- > 0;)
+            if (w[i] != o.w[i]) return w[i] <=> o.w[i];
