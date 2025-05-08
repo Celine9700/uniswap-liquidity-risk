@@ -38,3 +38,13 @@ struct Uint {
     }
     double real() const {
         double r = 0;
+        for (std::size_t i = N; i-- > 0;) r = r * 18446744073709551616.0 + static_cast<double>(w[i]);
+        return r;
+    }
+};
+using U256 = Uint<4>;
+using U512 = Uint<8>;
+
+// Returns the carry out, so callers decide whether an overflow is an error.
+template <std::size_t N>
+constexpr bool add_to(Uint<N>& a, const Uint<N>& b) {
