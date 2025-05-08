@@ -29,3 +29,12 @@ struct Uint {
     constexpr std::strong_ordering operator<=>(const Uint& o) const {
         for (std::size_t i = N; i-- > 0;)
             if (w[i] != o.w[i]) return w[i] <=> o.w[i];
+        return std::strong_ordering::equal;
+    }
+    constexpr int bits() const {
+        for (std::size_t i = N; i-- > 0;)
+            if (w[i]) return static_cast<int>(64 * i) + 64 - __builtin_clzll(w[i]);
+        return 0;
+    }
+    double real() const {
+        double r = 0;
