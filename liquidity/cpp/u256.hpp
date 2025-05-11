@@ -48,3 +48,13 @@ using U512 = Uint<8>;
 // Returns the carry out, so callers decide whether an overflow is an error.
 template <std::size_t N>
 constexpr bool add_to(Uint<N>& a, const Uint<N>& b) {
+    u128 carry = 0;
+    for (std::size_t i = 0; i < N; ++i) {
+        carry += static_cast<u128>(a.w[i]) + b.w[i];
+        a.w[i] = static_cast<u64>(carry);
+        carry >>= 64;
+    }
+    return carry != 0;
+}
+
+template <std::size_t N>
