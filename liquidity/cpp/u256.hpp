@@ -58,3 +58,9 @@ constexpr bool add_to(Uint<N>& a, const Uint<N>& b) {
 }
 
 template <std::size_t N>
+constexpr bool subtract_from(Uint<N>& a, const Uint<N>& b) {
+    u64 borrow = 0;
+    for (std::size_t i = 0; i < N; ++i) {
+        const u128 d = static_cast<u128>(a.w[i]) - b.w[i] - borrow;
+        a.w[i] = static_cast<u64>(d);
+        borrow = static_cast<u64>(d >> 64) & 1;
