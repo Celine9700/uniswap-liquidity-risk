@@ -84,3 +84,12 @@ constexpr Uint<N> operator<<(const Uint<N>& a, int s) {
     const int rest = s % 64;
     for (std::size_t i = N; i-- > words;) {
         r.w[i] = a.w[i - words] << rest;
+        if (rest && i > words) r.w[i] |= a.w[i - words - 1] >> (64 - rest);
+    }
+    return r;
+}
+template <std::size_t N>
+constexpr Uint<N> operator>>(const Uint<N>& a, int s) {
+    Uint<N> r;
+    const std::size_t words = static_cast<std::size_t>(s) / 64;
+    const int rest = s % 64;
