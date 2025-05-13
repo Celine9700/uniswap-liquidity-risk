@@ -64,3 +64,14 @@ constexpr bool subtract_from(Uint<N>& a, const Uint<N>& b) {
         const u128 d = static_cast<u128>(a.w[i]) - b.w[i] - borrow;
         a.w[i] = static_cast<u64>(d);
         borrow = static_cast<u64>(d >> 64) & 1;
+    }
+    return borrow != 0;
+}
+
+constexpr U256 operator+(U256 a, const U256& b) {
+    if (add_to(a, b)) throw std::overflow_error("addition");
+    return a;
+}
+constexpr U256 operator-(U256 a, const U256& b) {
+    if (subtract_from(a, b)) throw std::overflow_error("subtraction");
+    return a;
