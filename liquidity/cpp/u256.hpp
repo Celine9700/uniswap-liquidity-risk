@@ -75,3 +75,12 @@ constexpr U256 operator+(U256 a, const U256& b) {
 constexpr U256 operator-(U256 a, const U256& b) {
     if (subtract_from(a, b)) throw std::overflow_error("subtraction");
     return a;
+}
+
+template <std::size_t N>
+constexpr Uint<N> operator<<(const Uint<N>& a, int s) {
+    Uint<N> r;
+    const std::size_t words = static_cast<std::size_t>(s) / 64;
+    const int rest = s % 64;
+    for (std::size_t i = N; i-- > words;) {
+        r.w[i] = a.w[i - words] << rest;
