@@ -102,3 +102,11 @@ constexpr Uint<N> operator>>(const Uint<N>& a, int s) {
 
 constexpr U512 multiply(const U256& a, const U256& b) {
     U512 r;
+    for (std::size_t i = 0; i < 4; ++i) {
+        u64 carry = 0;
+        for (std::size_t j = 0; j < 4; ++j) {
+            const u128 t = static_cast<u128>(a.w[i]) * b.w[j] + r.w[i + j] + carry;
+            r.w[i + j] = static_cast<u64>(t);
+            carry = static_cast<u64>(t >> 64);
+        }
+        r.w[i + 4] = carry;
