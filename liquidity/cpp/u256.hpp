@@ -110,3 +110,15 @@ constexpr U512 multiply(const U256& a, const U256& b) {
             carry = static_cast<u64>(t >> 64);
         }
         r.w[i + 4] = carry;
+    }
+    return r;
+}
+
+struct Division {
+    U512 quotient;
+    U256 remainder;
+};
+
+// Knuth's algorithm D with 32-bit digits, so each partial quotient fits in 64 bits.
+inline Division divide(const U512& n, const U256& d) {
+    if (d.zero()) throw std::domain_error("division by zero");
