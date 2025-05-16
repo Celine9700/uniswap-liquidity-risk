@@ -93,3 +93,12 @@ constexpr Uint<N> operator>>(const Uint<N>& a, int s) {
     Uint<N> r;
     const std::size_t words = static_cast<std::size_t>(s) / 64;
     const int rest = s % 64;
+    for (std::size_t i = 0; i + words < N; ++i) {
+        r.w[i] = a.w[i + words] >> rest;
+        if (rest && i + words + 1 < N) r.w[i] |= a.w[i + words + 1] << (64 - rest);
+    }
+    return r;
+}
+
+constexpr U512 multiply(const U256& a, const U256& b) {
+    U512 r;
