@@ -122,3 +122,10 @@ struct Division {
 // Knuth's algorithm D with 32-bit digits, so each partial quotient fits in 64 bits.
 inline Division divide(const U512& n, const U256& d) {
     if (d.zero()) throw std::domain_error("division by zero");
+    constexpr u64 kBase = u64{1} << 32;
+    std::array<u64, 17> u{};  // one spare digit for the normalised numerator
+    std::array<u64, 8> v{};
+    const int digits = (d.bits() + 31) / 32;
+    const int shift = digits * 32 - d.bits();
+    const U256 dn = d << shift;
+    for (std::size_t i = 0; i < 8; ++i) v[i] = (dn.w[i / 2] >> (32 * (i % 2))) & (kBase - 1);
