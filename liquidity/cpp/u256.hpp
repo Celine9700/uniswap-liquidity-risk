@@ -129,3 +129,10 @@ inline Division divide(const U512& n, const U256& d) {
     const int shift = digits * 32 - d.bits();
     const U256 dn = d << shift;
     for (std::size_t i = 0; i < 8; ++i) v[i] = (dn.w[i / 2] >> (32 * (i % 2))) & (kBase - 1);
+    const U512 nn = n << shift;
+    for (std::size_t i = 0; i < 16; ++i) u[i] = (nn.w[i / 2] >> (32 * (i % 2))) & (kBase - 1);
+    u[16] = shift ? n.w[7] >> (64 - shift) : 0;
+
+    Division out;
+    const auto m = static_cast<std::size_t>(digits);
+    for (std::size_t j = 17 - m; j-- > 0;) {
