@@ -144,3 +144,11 @@ inline Division divide(const U512& n, const U256& d) {
             if (r >= kBase) break;
         }
         u64 carry = 0, borrow = 0;
+        for (std::size_t i = 0; i < m; ++i) {
+            const u64 p = q * v[i] + carry;
+            carry = p >> 32;
+            const u64 t = u[i + j] - (p & (kBase - 1)) - borrow;
+            u[i + j] = t & (kBase - 1);
+            borrow = (t >> 32) & 1;
+        }
+        const u64 t = u[j + m] - carry - borrow;
