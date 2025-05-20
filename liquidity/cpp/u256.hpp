@@ -136,3 +136,11 @@ inline Division divide(const U512& n, const U256& d) {
     Division out;
     const auto m = static_cast<std::size_t>(digits);
     for (std::size_t j = 17 - m; j-- > 0;) {
+        const u64 top = u[j + m] * kBase + u[j + m - 1];
+        u64 q = top / v[m - 1], r = top % v[m - 1];
+        while (q >= kBase || (m > 1 && q * v[m - 2] > r * kBase + u[j + m - 2])) {
+            --q;
+            r += v[m - 1];
+            if (r >= kBase) break;
+        }
+        u64 carry = 0, borrow = 0;
