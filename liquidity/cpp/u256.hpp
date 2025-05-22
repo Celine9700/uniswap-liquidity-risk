@@ -168,3 +168,12 @@ inline Division divide(const U512& n, const U256& d) {
     U256 r;
     for (std::size_t i = 0; i < m; ++i) r.w[i / 2] |= u[i] << (32 * (i % 2));
     out.remainder = r >> shift;
+    return out;
+}
+
+inline U256 narrow(const U512& a) {
+    for (std::size_t i = 4; i < 8; ++i)
+        if (a.w[i]) throw std::overflow_error("result exceeds 256 bits");
+    U256 r;
+    std::copy_n(a.w.begin(), 4, r.w.begin());
+    return r;
