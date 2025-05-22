@@ -152,3 +152,10 @@ inline Division divide(const U512& n, const U256& d) {
             borrow = (t >> 32) & 1;
         }
         const u64 t = u[j + m] - carry - borrow;
+        u[j + m] = t & (kBase - 1);
+        if ((t >> 32) & 1) {  // the estimate was one too large
+            --q;
+            u64 c = 0;
+            for (std::size_t i = 0; i < m; ++i) {
+                c += u[i + j] + v[i];
+                u[i + j] = c & (kBase - 1);
