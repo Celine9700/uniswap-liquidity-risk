@@ -159,3 +159,12 @@ inline Division divide(const U512& n, const U256& d) {
             for (std::size_t i = 0; i < m; ++i) {
                 c += u[i + j] + v[i];
                 u[i + j] = c & (kBase - 1);
+                c >>= 32;
+            }
+            u[j + m] = (u[j + m] + c) & (kBase - 1);
+        }
+        out.quotient.w[j / 2] |= q << (32 * (j % 2));
+    }
+    U256 r;
+    for (std::size_t i = 0; i < m; ++i) r.w[i / 2] |= u[i] << (32 * (i % 2));
+    out.remainder = r >> shift;
