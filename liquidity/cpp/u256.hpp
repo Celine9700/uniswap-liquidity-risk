@@ -177,3 +177,12 @@ inline U256 narrow(const U512& a) {
     U256 r;
     std::copy_n(a.w.begin(), 4, r.w.begin());
     return r;
+}
+inline U512 widen(const U256& a) {
+    U512 r;
+    std::ranges::copy(a.w, r.w.begin());
+    return r;
+}
+inline U256 mul_div(const U256& a, const U256& b, const U256& d) { return narrow(divide(multiply(a, b), d).quotient); }
+inline U256 mul_div_up(const U256& a, const U256& b, const U256& d) {
+    const auto x = divide(multiply(a, b), d);
