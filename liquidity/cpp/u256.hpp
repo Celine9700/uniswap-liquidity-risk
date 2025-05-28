@@ -186,3 +186,12 @@ inline U512 widen(const U256& a) {
 inline U256 mul_div(const U256& a, const U256& b, const U256& d) { return narrow(divide(multiply(a, b), d).quotient); }
 inline U256 mul_div_up(const U256& a, const U256& b, const U256& d) {
     const auto x = divide(multiply(a, b), d);
+    const U256 q = narrow(x.quotient);
+    return x.remainder.zero() ? q : q + U256(1);
+}
+inline U256 div_down(const U256& a, const U256& d) { return narrow(divide(widen(a), d).quotient); }
+inline U256 div_up(const U256& a, const U256& d) { return mul_div_up(a, U256(1), d); }
+
+inline U256 parse_u256(std::string_view s) {
+    if (s.empty()) throw std::runtime_error("empty number");
+    U256 r;
