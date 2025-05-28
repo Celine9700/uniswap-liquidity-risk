@@ -195,3 +195,11 @@ inline U256 div_up(const U256& a, const U256& d) { return mul_div_up(a, U256(1),
 inline U256 parse_u256(std::string_view s) {
     if (s.empty()) throw std::runtime_error("empty number");
     U256 r;
+    for (const char c : s) {
+        if (c < '0' || c > '9') throw std::runtime_error("bad number");
+        r = narrow(multiply(r, U256(10))) + U256(static_cast<u64>(c - '0'));
+    }
+    return r;
+}
+inline std::string to_string(U256 a) {
+    std::string s;
