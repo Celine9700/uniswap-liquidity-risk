@@ -203,3 +203,10 @@ inline U256 parse_u256(std::string_view s) {
 }
 inline std::string to_string(U256 a) {
     std::string s;
+    do {
+        const auto x = divide(widen(a), U256(10));
+        s.push_back(static_cast<char>('0' + x.remainder.w[0]));
+        a = narrow(x.quotient);
+    } while (!a.zero());
+    std::ranges::reverse(s);
+    return s;
