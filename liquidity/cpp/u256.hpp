@@ -210,3 +210,13 @@ inline std::string to_string(U256 a) {
     } while (!a.zero());
     std::ranges::reverse(s);
     return s;
+}
+
+struct Signed {  // sign and magnitude, enough for swap amounts and tick liquidity
+    bool negative{};
+    U256 size;
+    bool operator==(const Signed& o) const { return size == o.size && (negative == o.negative || size.zero()); }
+};
+inline Signed parse_signed(std::string_view s) {
+    const bool negative = s.starts_with('-');
+    if (negative) s.remove_prefix(1);
