@@ -220,3 +220,13 @@ struct Signed {  // sign and magnitude, enough for swap amounts and tick liquidi
 inline Signed parse_signed(std::string_view s) {
     const bool negative = s.starts_with('-');
     if (negative) s.remove_prefix(1);
+    return {negative, parse_u256(s)};
+}
+inline Signed operator+(const Signed& a, const Signed& b) {
+    if (a.negative == b.negative) return {a.negative, a.size + b.size};
+    return a.size >= b.size ? Signed{a.negative, a.size - b.size} : Signed{b.negative, b.size - a.size};
+}
+inline Signed operator-(const Signed& a) { return {!a.negative, a.size}; }
+inline U256 apply(const U256& a, const Signed& d) { return d.negative ? a - d.size : a + d.size; }
+
+}  // namespace pool
