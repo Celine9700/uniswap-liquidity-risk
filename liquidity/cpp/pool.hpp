@@ -22,3 +22,9 @@ inline U256 sqrt_price_at(int tick) {
         {0x70d869a156d2a1b8, 0x90bb3df62baf32f7}, {0x31be135f97d08fd9, 0x81231505542fcfa6},
         {0x09aa508b5b7a84e1, 0xc677de54f3e99bc9}, {0x005d6af8dedb8119, 0x6699c329225ee604},
         {0x00002216e584f5fa, 0x1ea926041bedfe98}, {0x00000000048a1703, 0x91f7dc42444e8fa2}}};
+    const unsigned size = static_cast<unsigned>(tick < 0 ? -tick : tick);
+    if (size > kMaxTick) throw std::out_of_range("tick");
+    U256 ratio = U256(1) << 128;
+    for (std::size_t i = 0; i < kFactors.size(); ++i)
+        if (size >> i & 1) ratio = narrow(multiply(ratio, U256::from(kFactors[i][0], kFactors[i][1])) >> 128);
+    if (tick > 0) {
