@@ -28,3 +28,12 @@ inline U256 sqrt_price_at(int tick) {
     for (std::size_t i = 0; i < kFactors.size(); ++i)
         if (size >> i & 1) ratio = narrow(multiply(ratio, U256::from(kFactors[i][0], kFactors[i][1])) >> 128);
     if (tick > 0) {
+        U256 all;
+        all.w.fill(~u64{0});
+        ratio = div_down(all, ratio);
+    }
+    const U256 down = ratio >> 32;
+    return (down << 32) == ratio ? down : down + U256(1);
+}
+
+inline int tick_at(const U256& sqrt_price) {  // greatest tick whose price is not above this one
