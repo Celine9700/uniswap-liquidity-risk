@@ -37,3 +37,10 @@ inline U256 sqrt_price_at(int tick) {
 }
 
 inline int tick_at(const U256& sqrt_price) {  // greatest tick whose price is not above this one
+    int low = -kMaxTick, high = kMaxTick;
+    while (low < high) {
+        const int middle = low + (high - low + 1) / 2;
+        if (sqrt_price_at(middle) <= sqrt_price) low = middle;
+        else high = middle - 1;
+    }
+    return low;
