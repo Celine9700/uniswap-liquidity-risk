@@ -44,3 +44,12 @@ inline int tick_at(const U256& sqrt_price) {  // greatest tick whose price is no
         else high = middle - 1;
     }
     return low;
+}
+
+// Token amounts between two prices for liquidity l. The pool always rounds in its own favour.
+inline U256 amount0(U256 a, U256 b, const U256& l, bool up) {
+    if (a > b) std::swap(a, b);
+    const U256 n = l << 96;
+    return up ? div_up(mul_div_up(n, b - a, b), a) : div_down(mul_div(n, b - a, b), a);
+}
+inline U256 amount1(U256 a, U256 b, const U256& l, bool up) {
