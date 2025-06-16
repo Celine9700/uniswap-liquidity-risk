@@ -62,3 +62,10 @@ inline U256 price_after_token0(const U256& p, const U256& l, const U256& amount,
     if (amount.zero()) return p;
     const U256 n = l << 96;
     const U512 product = multiply(amount, p);
+    const bool fits = std::ranges::all_of(product.w.begin() + 4, product.w.end(), [](u64 x) { return x == 0; });
+    if (add) {
+        if (fits) {
+            U256 d = n;
+            if (!add_to(d, narrow(product))) return mul_div_up(n, p, d);
+        }
+        return div_up(n, div_down(n, p) + amount);
