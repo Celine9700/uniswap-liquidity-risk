@@ -69,3 +69,13 @@ inline U256 price_after_token0(const U256& p, const U256& l, const U256& amount,
             if (!add_to(d, narrow(product))) return mul_div_up(n, p, d);
         }
         return div_up(n, div_down(n, p) + amount);
+    }
+    return mul_div_up(n, p, n - narrow(product));  // throws when the pool cannot pay that much
+}
+inline U256 price_after_token1(const U256& p, const U256& l, const U256& amount, bool add) {
+    const U256 q96 = U256(1) << 96;
+    return add ? p + mul_div(amount, q96, l) : p - mul_div_up(amount, q96, l);
+}
+
+struct Step {
+    U256 from, to, liquidity, in, out, fee;
