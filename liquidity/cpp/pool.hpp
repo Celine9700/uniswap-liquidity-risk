@@ -53,3 +53,12 @@ inline U256 amount0(U256 a, U256 b, const U256& l, bool up) {
     return up ? div_up(mul_div_up(n, b - a, b), a) : div_down(mul_div(n, b - a, b), a);
 }
 inline U256 amount1(U256 a, U256 b, const U256& l, bool up) {
+    if (a > b) std::swap(a, b);
+    const U256 q96 = U256(1) << 96;
+    return up ? mul_div_up(l, b - a, q96) : mul_div(l, b - a, q96);
+}
+
+inline U256 price_after_token0(const U256& p, const U256& l, const U256& amount, bool add) {
+    if (amount.zero()) return p;
+    const U256 n = l << 96;
+    const U512 product = multiply(amount, p);
