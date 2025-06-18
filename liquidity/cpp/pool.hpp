@@ -98,3 +98,10 @@ struct Pool {
     U256 sqrt_price;
     int tick{};
     U256 liquidity;
+    std::map<int, Tick> ticks;
+    unsigned fee{};
+    int spacing{};
+
+    void change(int lower, int upper, const Signed& delta) {
+        const auto edge = [&](int t, const Signed& net) {
+            if (t % spacing) throw std::runtime_error("tick is not on the grid");
