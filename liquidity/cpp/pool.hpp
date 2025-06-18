@@ -90,3 +90,11 @@ enum class Mode { exact_in, exact_out, to_price };
 
 struct Swap {
     bool zero_for_one{};
+    U256 in, out;  // `in` includes the fee
+    std::vector<Step> steps;
+};
+
+struct Pool {
+    U256 sqrt_price;
+    int tick{};
+    U256 liquidity;
