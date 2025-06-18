@@ -79,3 +79,14 @@ inline U256 price_after_token1(const U256& p, const U256& l, const U256& amount,
 
 struct Step {
     U256 from, to, liquidity, in, out, fee;
+};
+
+struct Tick {
+    Signed net;
+    U256 gross;
+};
+
+enum class Mode { exact_in, exact_out, to_price };
+
+struct Swap {
+    bool zero_for_one{};
