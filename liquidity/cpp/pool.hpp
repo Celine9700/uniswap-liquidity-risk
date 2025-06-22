@@ -105,3 +105,11 @@ struct Pool {
     void change(int lower, int upper, const Signed& delta) {
         const auto edge = [&](int t, const Signed& net) {
             if (t % spacing) throw std::runtime_error("tick is not on the grid");
+            Tick& x = ticks[t];
+            x.gross = apply(x.gross, delta);
+            x.net = x.net + net;
+            if (x.gross.zero()) ticks.erase(t);
+        };
+        if (delta.size.zero()) return;
+        edge(lower, delta);
+        edge(upper, -delta);
