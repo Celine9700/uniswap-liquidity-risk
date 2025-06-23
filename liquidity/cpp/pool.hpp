@@ -128,3 +128,11 @@ struct Pool {
         }
         const int edge = floor_div(at + 1, 256) * 256 + 255;
         const auto it = ticks.lower_bound((at + 1) * spacing);
+        if (it != ticks.end() && it->first <= edge * spacing) return {it->first, true};
+        return {edge * spacing, false};
+    }
+
+    Swap swap(bool zero_for_one, Mode mode, U256 left, const std::optional<U256>& limit) {
+        Swap result{zero_for_one, {}, {}, {}};
+        const bool by_input = mode != Mode::exact_out;
+        while (!left.zero() && !(limit && sqrt_price == *limit)) {
