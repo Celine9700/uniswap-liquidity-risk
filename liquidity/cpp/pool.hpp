@@ -113,3 +113,11 @@ struct Pool {
         if (delta.size.zero()) return;
         edge(lower, delta);
         edge(upper, -delta);
+        if (lower <= tick && tick < upper) liquidity = apply(liquidity, delta);
+    }
+
+    // The contract looks for the next tick inside one 256-tick word and otherwise
+    // stops at the word's edge. Those extra stops round, so they must be copied.
+    std::pair<int, bool> next_tick(bool down) const {
+        const int at = floor_div(tick, spacing);
+        if (down) {
