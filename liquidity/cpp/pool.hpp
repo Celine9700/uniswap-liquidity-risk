@@ -121,3 +121,10 @@ struct Pool {
     std::pair<int, bool> next_tick(bool down) const {
         const int at = floor_div(tick, spacing);
         if (down) {
+            const int edge = floor_div(at, 256) * 256;
+            auto it = ticks.upper_bound(at * spacing);
+            if (it != ticks.begin() && std::prev(it)->first >= edge * spacing) return {std::prev(it)->first, true};
+            return {edge * spacing, false};
+        }
+        const int edge = floor_div(at + 1, 256) * 256 + 255;
+        const auto it = ticks.lower_bound((at + 1) * spacing);
