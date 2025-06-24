@@ -136,3 +136,9 @@ struct Pool {
         Swap result{zero_for_one, {}, {}, {}};
         const bool by_input = mode != Mode::exact_out;
         while (!left.zero() && !(limit && sqrt_price == *limit)) {
+            if (result.steps.size() > 100'000) throw std::runtime_error("the swap does not end");
+            auto [next, initialized] = next_tick(zero_for_one);
+            next = std::clamp(next, -kMaxTick, kMaxTick);
+            const U256 next_price = sqrt_price_at(next);
+            U256 target = next_price;
+            if (limit && (zero_for_one ? target < *limit : target > *limit)) target = *limit;
