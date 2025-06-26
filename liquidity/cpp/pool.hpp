@@ -142,3 +142,11 @@ struct Pool {
             const U256 next_price = sqrt_price_at(next);
             U256 target = next_price;
             if (limit && (zero_for_one ? target < *limit : target > *limit)) target = *limit;
+
+            Step s = step(target, left, zero_for_one, by_input);
+            const U256 used = by_input ? s.in + s.fee : s.out;
+            left = left - used;
+            result.in = result.in + s.in + s.fee;
+            result.out = result.out + s.out;
+            result.steps.push_back(s);
+            sqrt_price = s.to;
