@@ -157,3 +157,14 @@ struct Pool {
                 }
                 tick = zero_for_one ? next - 1 : next;
                 if (next == (zero_for_one ? -kMaxTick : kMaxTick)) throw std::runtime_error("ran out of pool");
+            } else if (s.to != s.from) {
+                tick = tick_at(sqrt_price);
+            }
+        }
+        return result;
+    }
+
+private:
+    static int floor_div(int a, int b) { return a / b - (a % b < 0); }
+
+    Step step(const U256& target, const U256& left, bool down, bool by_input) const {
