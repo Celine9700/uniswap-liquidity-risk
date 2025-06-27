@@ -150,3 +150,10 @@ struct Pool {
             result.out = result.out + s.out;
             result.steps.push_back(s);
             sqrt_price = s.to;
+            if (sqrt_price == next_price) {
+                if (initialized) {
+                    const Signed net = ticks.at(next).net;
+                    liquidity = apply(liquidity, zero_for_one ? -net : net);
+                }
+                tick = zero_for_one ? next - 1 : next;
+                if (next == (zero_for_one ? -kMaxTick : kMaxTick)) throw std::runtime_error("ran out of pool");
