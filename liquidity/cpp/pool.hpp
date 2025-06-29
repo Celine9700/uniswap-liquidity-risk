@@ -174,3 +174,9 @@ private:
         const auto output = [&](const U256& to) { return down ? amount1(to, p, l, false) : amount0(p, to, l, false); };
         Step s{p, target, l, {}, {}, {}};
         if (by_input) {
+            const U256 net = mul_div(left, U256(kMillion - fee), U256(kMillion));
+            s.in = input(target);
+            if (net < s.in) s.to = down ? price_after_token0(p, l, net, true) : price_after_token1(p, l, net, true);
+        } else {
+            s.out = output(target);
+            if (left < s.out) s.to = down ? price_after_token1(p, l, left, false) : price_after_token0(p, l, left, false);
