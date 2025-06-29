@@ -180,3 +180,14 @@ private:
         } else {
             s.out = output(target);
             if (left < s.out) s.to = down ? price_after_token1(p, l, left, false) : price_after_token0(p, l, left, false);
+        }
+        const bool reached = s.to == target;
+        if (!(reached && by_input)) s.in = input(s.to);
+        if (!(reached && !by_input)) s.out = output(s.to);
+        if (!by_input && s.out > left) s.out = left;
+        s.fee = by_input && !reached ? left - s.in : mul_div_up(s.in, U256(fee), U256(kMillion - fee));
+        return s;
+    }
+};
+
+}  // namespace pool
