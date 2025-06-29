@@ -168,3 +168,9 @@ private:
     static int floor_div(int a, int b) { return a / b - (a % b < 0); }
 
     Step step(const U256& target, const U256& left, bool down, bool by_input) const {
+        constexpr u64 kMillion = 1'000'000;
+        const U256 &p = sqrt_price, &l = liquidity;
+        const auto input = [&](const U256& to) { return down ? amount0(to, p, l, true) : amount1(p, to, l, true); };
+        const auto output = [&](const U256& to) { return down ? amount1(to, p, l, false) : amount0(p, to, l, false); };
+        Step s{p, target, l, {}, {}, {}};
+        if (by_input) {
