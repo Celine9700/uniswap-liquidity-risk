@@ -5,3 +5,8 @@
 //         mint|burn <block> <time> <lower> <upper> <liquidity>
 //         swap <block> <time> <amount0> <amount1> <sqrt price> <liquidity> <tick>
 // stdout  step <block> <time> <swap number> <zero for one> <price from> <price to> <liquidity> <in> <out> <fee>
+//         state / tick lines with the final pool, and a count line
+#include "pool.hpp"
+
+#include <chrono>
+#include <cstdio>
