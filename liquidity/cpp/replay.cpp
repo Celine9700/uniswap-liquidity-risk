@@ -33,3 +33,7 @@ bool same(const Pool& p, const Swap& s, const Target& t) {
 // price limit, and each rounds differently. Try them and demand an exact match.
 std::optional<Swap> reproduce(Pool& p, const Target& t, std::array<long, 3>& modes) {
     const bool down = !t.a0.negative && (t.a1.negative || t.a1.size.zero()) && t.price <= p.sqrt_price;
+    const U256 in = down ? t.a0.size : t.a1.size, out = down ? t.a1.size : t.a0.size;
+    const U256 plenty = U256(1) << 160;
+    const std::array<std::pair<Mode, U256>, 3> ways{{{Mode::exact_in, in}, {Mode::exact_out, out}, {Mode::to_price, plenty}}};
+    const U256 price = p.sqrt_price, liquidity = p.liquidity;
