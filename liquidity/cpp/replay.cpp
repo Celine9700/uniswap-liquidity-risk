@@ -21,3 +21,9 @@ struct Target {
     Signed a0, a1;
     U256 price, liquidity;
     int tick;
+};
+
+bool same(const Pool& p, const Swap& s, const Target& t) {
+    const Signed in{false, s.in}, out{true, s.out};
+    return (s.zero_for_one ? in : out) == t.a0 && (s.zero_for_one ? out : in) == t.a1 && p.sqrt_price == t.price &&
+           p.liquidity == t.liquidity && p.tick == t.tick;
