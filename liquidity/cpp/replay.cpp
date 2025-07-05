@@ -16,3 +16,8 @@
 using namespace pool;
 
 namespace {
+
+struct Target {
+    Signed a0, a1;
+    U256 price, liquidity;
+    int tick;
