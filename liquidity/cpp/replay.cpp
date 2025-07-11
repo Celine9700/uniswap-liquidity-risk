@@ -37,3 +37,7 @@ std::optional<Swap> reproduce(Pool& p, const Target& t, std::array<long, 3>& mod
     const U256 plenty = U256(1) << 160;
     const std::array<std::pair<Mode, U256>, 3> ways{{{Mode::exact_in, in}, {Mode::exact_out, out}, {Mode::to_price, plenty}}};
     const U256 price = p.sqrt_price, liquidity = p.liquidity;
+    const int tick = p.tick;
+    for (std::size_t i = 0; i < ways.size(); ++i) {
+        const auto& [mode, amount] = ways[i];
+        try {
