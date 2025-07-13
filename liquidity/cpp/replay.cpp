@@ -44,3 +44,10 @@ std::optional<Swap> reproduce(Pool& p, const Target& t, std::array<long, 3>& mod
             auto s = p.swap(down, mode, amount, mode == Mode::to_price ? std::optional(t.price) : std::nullopt);
             if (same(p, s, t)) {
                 ++modes[i];
+                return s;
+            }
+        } catch (const std::exception&) {  // this way of trading was not possible, try the next
+        }
+        p.sqrt_price = price, p.liquidity = liquidity, p.tick = tick;
+    }
+    return std::nullopt;
