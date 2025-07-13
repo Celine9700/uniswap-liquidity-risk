@@ -41,3 +41,6 @@ std::optional<Swap> reproduce(Pool& p, const Target& t, std::array<long, 3>& mod
     for (std::size_t i = 0; i < ways.size(); ++i) {
         const auto& [mode, amount] = ways[i];
         try {
+            auto s = p.swap(down, mode, amount, mode == Mode::to_price ? std::optional(t.price) : std::nullopt);
+            if (same(p, s, t)) {
+                ++modes[i];
