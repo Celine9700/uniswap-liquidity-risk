@@ -51,3 +51,9 @@ std::optional<Swap> reproduce(Pool& p, const Target& t, std::array<long, 3>& mod
         p.sqrt_price = price, p.liquidity = liquidity, p.tick = tick;
     }
     return std::nullopt;
+}
+
+template <class T>
+T next(std::istringstream& in) {
+    T value;
+    if (!(in >> value)) throw std::runtime_error("short line");
