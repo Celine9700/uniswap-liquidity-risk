@@ -57,3 +57,10 @@ template <class T>
 T next(std::istringstream& in) {
     T value;
     if (!(in >> value)) throw std::runtime_error("short line");
+    return value;
+}
+
+}  // namespace
+
+int main() try {
+    std::ios::sync_with_stdio(false);
