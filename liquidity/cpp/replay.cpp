@@ -64,3 +64,7 @@ T next(std::istringstream& in) {
 
 int main() try {
     std::ios::sync_with_stdio(false);
+    Pool p;
+    long swaps = 0, changes = 0, steps = 0;
+    std::array<long, 3> modes{};
+    std::vector<double> times;
