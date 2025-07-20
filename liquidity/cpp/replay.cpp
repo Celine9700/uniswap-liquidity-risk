@@ -72,3 +72,7 @@ int main() try {
     bool ready = false;
     while (std::getline(std::cin, line)) {
         std::istringstream in(line);
+        const auto kind = next<std::string>(in);
+        const auto text = [&] { return next<std::string>(in); };
+        if (kind == "pool") {
+            p.fee = next<unsigned>(in);
