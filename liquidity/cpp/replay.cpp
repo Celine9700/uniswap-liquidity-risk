@@ -76,3 +76,7 @@ int main() try {
         const auto text = [&] { return next<std::string>(in); };
         if (kind == "pool") {
             p.fee = next<unsigned>(in);
+            p.spacing = next<int>(in);
+            p.sqrt_price = parse_u256(text());
+            p.tick = next<int>(in);
+            p.liquidity = parse_u256(text());
