@@ -68,3 +68,7 @@ int main() try {
     long swaps = 0, changes = 0, steps = 0;
     std::array<long, 3> modes{};
     std::vector<double> times;
+    std::string line;
+    bool ready = false;
+    while (std::getline(std::cin, line)) {
+        std::istringstream in(line);
