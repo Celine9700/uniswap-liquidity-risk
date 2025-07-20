@@ -80,3 +80,7 @@ int main() try {
             p.sqrt_price = parse_u256(text());
             p.tick = next<int>(in);
             p.liquidity = parse_u256(text());
+            ready = true;
+        } else if (!ready) {
+            throw std::runtime_error("the pool line must come first");
+        } else if (kind == "tick") {
