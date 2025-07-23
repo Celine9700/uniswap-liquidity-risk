@@ -84,3 +84,6 @@ int main() try {
         } else if (!ready) {
             throw std::runtime_error("the pool line must come first");
         } else if (kind == "tick") {
+            const int t = next<int>(in);
+            const Signed net = parse_signed(text());
+            p.ticks[t] = {net, parse_u256(text())};
