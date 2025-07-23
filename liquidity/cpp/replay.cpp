@@ -87,3 +87,7 @@ int main() try {
             const int t = next<int>(in);
             const Signed net = parse_signed(text());
             p.ticks[t] = {net, parse_u256(text())};
+        } else if (kind == "mint" || kind == "burn") {
+            text(), text();
+            const int lower = next<int>(in), upper = next<int>(in);
+            p.change(lower, upper, {kind == "burn", parse_u256(text())});
