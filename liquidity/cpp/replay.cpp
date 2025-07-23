@@ -91,3 +91,7 @@ int main() try {
             text(), text();
             const int lower = next<int>(in), upper = next<int>(in);
             p.change(lower, upper, {kind == "burn", parse_u256(text())});
+            ++changes;
+        } else if (kind == "swap") {
+            const auto block = next<long>(in), time = next<long>(in);
+            const Target t{parse_signed(text()), parse_signed(text()), parse_u256(text()), parse_u256(text()), next<int>(in)};
