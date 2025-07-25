@@ -99,3 +99,7 @@ int main() try {
             const auto s = reproduce(p, t, modes);
             times.push_back(std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - begin).count());
             if (!s) throw std::runtime_error("cannot reproduce the swap in block " + std::to_string(block) + ": " + line);
+            for (const auto& x : s->steps)
+                std::printf("step %ld %ld %ld %d %.17g %.17g %.17g %.17g %.17g %.17g\n", block, time, swaps, s->zero_for_one,
+                            x.from.real(), x.to.real(), x.liquidity.real(), x.in.real(), x.out.real(), x.fee.real());
+            steps += static_cast<long>(s->steps.size());
