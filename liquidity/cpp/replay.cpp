@@ -95,3 +95,7 @@ int main() try {
         } else if (kind == "swap") {
             const auto block = next<long>(in), time = next<long>(in);
             const Target t{parse_signed(text()), parse_signed(text()), parse_u256(text()), parse_u256(text()), next<int>(in)};
+            const auto begin = std::chrono::steady_clock::now();
+            const auto s = reproduce(p, t, modes);
+            times.push_back(std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - begin).count());
+            if (!s) throw std::runtime_error("cannot reproduce the swap in block " + std::to_string(block) + ": " + line);
