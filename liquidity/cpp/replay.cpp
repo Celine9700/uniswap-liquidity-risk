@@ -103,3 +103,9 @@ int main() try {
                 std::printf("step %ld %ld %ld %d %.17g %.17g %.17g %.17g %.17g %.17g\n", block, time, swaps, s->zero_for_one,
                             x.from.real(), x.to.real(), x.liquidity.real(), x.in.real(), x.out.real(), x.fee.real());
             steps += static_cast<long>(s->steps.size());
+            ++swaps;
+        } else {
+            throw std::runtime_error("unknown line " + kind);
+        }
+    }
+    if (!ready) throw std::runtime_error("no input");
