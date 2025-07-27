@@ -109,3 +109,7 @@ int main() try {
         }
     }
     if (!ready) throw std::runtime_error("no input");
+    std::printf("state %s %d %s\n", to_string(p.sqrt_price).c_str(), p.tick, to_string(p.liquidity).c_str());
+    for (const auto& [t, x] : p.ticks)
+        std::printf("tick %d %s%s %s\n", t, x.net.negative && !x.net.size.zero() ? "-" : "", to_string(x.net.size).c_str(),
+                    to_string(x.gross).c_str());
