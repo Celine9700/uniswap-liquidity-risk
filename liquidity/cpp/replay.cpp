@@ -117,3 +117,8 @@ int main() try {
     const auto at = [&](double q) { return times.empty() ? 0.0 : times[static_cast<std::size_t>(q * double(times.size() - 1))]; };
     std::printf("count %ld %ld %ld %ld %ld %ld %.3f %.3f\n", swaps, changes, steps, modes[0], modes[1], modes[2], at(.5), at(.99));
     if (std::fflush(stdout) != 0) throw std::runtime_error("write error");
+} catch (const std::exception& e) {
+    std::fflush(stdout);
+    std::cerr << "replay: " << e.what() << '\n';
+    return 1;
+}
