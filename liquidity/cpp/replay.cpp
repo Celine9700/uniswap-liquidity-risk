@@ -113,3 +113,7 @@ int main() try {
     for (const auto& [t, x] : p.ticks)
         std::printf("tick %d %s%s %s\n", t, x.net.negative && !x.net.size.zero() ? "-" : "", to_string(x.net.size).c_str(),
                     to_string(x.gross).c_str());
+    std::ranges::sort(times);
+    const auto at = [&](double q) { return times.empty() ? 0.0 : times[static_cast<std::size_t>(q * double(times.size() - 1))]; };
+    std::printf("count %ld %ld %ld %ld %ld %ld %.3f %.3f\n", swaps, changes, steps, modes[0], modes[1], modes[2], at(.5), at(.99));
+    if (std::fflush(stdout) != 0) throw std::runtime_error("write error");
