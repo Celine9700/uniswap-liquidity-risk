@@ -7,3 +7,9 @@
 //   in|out <0|1> <amount> <limit>   fix what is paid in (fee included) or taken out. 1 pays token0. Stops at the limit price
 // Answers: ok, "error <reason>", or <paid in> <taken out> <sqrt price> <ticks crossed or word edges passed>
 #include "pool.hpp"
+
+#include <iostream>
+#include <sstream>
+#include <utility>
+
+using namespace pool;
