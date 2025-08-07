@@ -13,3 +13,9 @@
 #include <utility>
 
 using namespace pool;
+
+namespace {
+
+// Scale the running liquidity at each tick, then take differences. Rounding can then never leave a negative amount.
+void keep_depth(Pool& p, unsigned long ppm) {
+    if (ppm > 1'000'000) throw std::invalid_argument("depth is a share of one million");
