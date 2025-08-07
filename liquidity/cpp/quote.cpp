@@ -4,3 +4,6 @@
 //   depth <ppm>                     keep this share of the liquidity at every price
 //   move <sqrt price>               trade until the pool reaches this price
 //   undo                            take back the latest trade
+//   in|out <0|1> <amount> <limit>   fix what is paid in (fee included) or taken out. 1 pays token0. Stops at the limit price
+// Answers: ok, "error <reason>", or <paid in> <taken out> <sqrt price> <ticks crossed or word edges passed>
+#include "pool.hpp"
