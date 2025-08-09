@@ -23,3 +23,6 @@ void keep_depth(Pool& p, unsigned long ppm) {
     std::map<int, Tick> ticks;
     p.liquidity = U256{};
     for (const auto& [t, x] : p.ticks) {
+        whole = apply(whole, x.net);
+        const U256 now = mul_div(whole, U256(ppm), U256(1'000'000));
+        const Signed net = now < kept ? Signed{true, kept - now} : Signed{false, now - kept};
