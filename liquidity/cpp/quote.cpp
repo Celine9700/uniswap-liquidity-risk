@@ -26,3 +26,8 @@ void keep_depth(Pool& p, unsigned long ppm) {
         whole = apply(whole, x.net);
         const U256 now = mul_div(whole, U256(ppm), U256(1'000'000));
         const Signed net = now < kept ? Signed{true, kept - now} : Signed{false, now - kept};
+        if (!net.size.zero()) ticks[t] = {net, net.size};  // gross is not needed to trade
+        kept = now;
+        if (t <= p.tick) p.liquidity = kept;
+    }
+    p.ticks = std::move(ticks);
