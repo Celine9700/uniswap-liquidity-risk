@@ -31,3 +31,9 @@ void keep_depth(Pool& p, unsigned long ppm) {
         if (t <= p.tick) p.liquidity = kept;
     }
     p.ticks = std::move(ticks);
+}
+
+std::string word(std::istringstream& in) {
+    std::string s;
+    if (!(in >> s)) throw std::invalid_argument("short line");
+    return s;
