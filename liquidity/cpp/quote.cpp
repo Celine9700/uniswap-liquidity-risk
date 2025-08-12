@@ -44,3 +44,6 @@ std::string word(std::istringstream& in) {
 int main() {
     Pool p, before;
     std::string line;
+    while (std::getline(std::cin, line)) {
+        try {
+            std::istringstream in(line);
