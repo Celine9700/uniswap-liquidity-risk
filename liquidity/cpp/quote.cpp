@@ -51,3 +51,8 @@ int main() {
             const auto trade = [&](bool down, Mode mode, const U256& amount, const U256& limit) {
                 if (p.fee == 0) throw std::invalid_argument("the pool line must come first");
                 if (down ? limit > p.sqrt_price : limit < p.sqrt_price) {  // already past it: nothing trades
+                    std::cout << "0 0 " << to_string(p.sqrt_price) << " 0" << std::endl;
+                    return;
+                }
+                Pool next = p;  // a trade that fails must leave the pool as it was
+                const Swap s = next.swap(down, mode, amount, limit);
