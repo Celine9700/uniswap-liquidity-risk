@@ -37,3 +37,10 @@ std::string word(std::istringstream& in) {
     std::string s;
     if (!(in >> s)) throw std::invalid_argument("short line");
     return s;
+}
+
+}  // namespace
+
+int main() {
+    Pool p, before;
+    std::string line;
