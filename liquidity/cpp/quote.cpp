@@ -47,3 +47,7 @@ int main() {
     while (std::getline(std::cin, line)) {
         try {
             std::istringstream in(line);
+            const std::string kind = word(in);
+            const auto trade = [&](bool down, Mode mode, const U256& amount, const U256& limit) {
+                if (p.fee == 0) throw std::invalid_argument("the pool line must come first");
+                if (down ? limit > p.sqrt_price : limit < p.sqrt_price) {  // already past it: nothing trades
