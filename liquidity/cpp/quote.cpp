@@ -56,3 +56,8 @@ int main() {
                 }
                 Pool next = p;  // a trade that fails must leave the pool as it was
                 const Swap s = next.swap(down, mode, amount, limit);
+                before = std::exchange(p, std::move(next));
+                std::cout << to_string(s.in) << ' ' << to_string(s.out) << ' ' << to_string(p.sqrt_price) << ' '
+                          << (s.steps.empty() ? 0 : s.steps.size() - 1) << std::endl;
+            };
+            if (kind == "pool") {
