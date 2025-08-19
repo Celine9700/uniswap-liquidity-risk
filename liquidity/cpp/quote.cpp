@@ -64,3 +64,7 @@ int main() {
                 p = Pool{};
                 p.fee = static_cast<unsigned>(std::stoul(word(in)));
                 p.spacing = std::stoi(word(in));
+                p.sqrt_price = parse_u256(word(in));
+                p.tick = std::stoi(word(in));
+                p.liquidity = parse_u256(word(in));
+            } else if (kind == "tick") {
