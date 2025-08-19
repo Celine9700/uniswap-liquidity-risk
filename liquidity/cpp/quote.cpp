@@ -61,3 +61,6 @@ int main() {
                           << (s.steps.empty() ? 0 : s.steps.size() - 1) << std::endl;
             };
             if (kind == "pool") {
+                p = Pool{};
+                p.fee = static_cast<unsigned>(std::stoul(word(in)));
+                p.spacing = std::stoi(word(in));
