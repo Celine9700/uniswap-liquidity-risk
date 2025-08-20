@@ -68,3 +68,7 @@ int main() {
                 p.tick = std::stoi(word(in));
                 p.liquidity = parse_u256(word(in));
             } else if (kind == "tick") {
+                const int t = std::stoi(word(in));
+                const Signed net = parse_signed(word(in));
+                p.ticks[t] = {net, parse_u256(word(in))};
+                continue;  // no answer, there are many
