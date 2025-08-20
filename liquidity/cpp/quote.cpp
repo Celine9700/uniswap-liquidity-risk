@@ -76,3 +76,6 @@ int main() {
                 keep_depth(p, std::stoul(word(in)));
             } else if (kind == "undo") {
                 p = before;
+            } else if (kind == "move") {
+                const U256 to = parse_u256(word(in));
+                trade(to < p.sqrt_price, Mode::to_price, U256(1) << 160, to);
