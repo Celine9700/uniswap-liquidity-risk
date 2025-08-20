@@ -72,3 +72,7 @@ int main() {
                 const Signed net = parse_signed(word(in));
                 p.ticks[t] = {net, parse_u256(word(in))};
                 continue;  // no answer, there are many
+            } else if (kind == "depth") {
+                keep_depth(p, std::stoul(word(in)));
+            } else if (kind == "undo") {
+                p = before;
