@@ -83,3 +83,7 @@ int main() {
             } else if (kind == "in" || kind == "out") {
                 const std::string side = word(in);
                 if (side != "0" && side != "1") throw std::invalid_argument("side is 0 or 1");
+                const U256 amount = parse_u256(word(in));
+                trade(side == "1", kind == "in" ? Mode::exact_in : Mode::exact_out, amount, parse_u256(word(in)));
+                continue;
+            } else {
