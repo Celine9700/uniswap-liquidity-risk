@@ -79,3 +79,7 @@ int main() {
             } else if (kind == "move") {
                 const U256 to = parse_u256(word(in));
                 trade(to < p.sqrt_price, Mode::to_price, U256(1) << 160, to);
+                continue;
+            } else if (kind == "in" || kind == "out") {
+                const std::string side = word(in);
+                if (side != "0" && side != "1") throw std::invalid_argument("side is 0 or 1");
