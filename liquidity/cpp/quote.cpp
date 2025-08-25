@@ -87,3 +87,11 @@ int main() {
                 trade(side == "1", kind == "in" ? Mode::exact_in : Mode::exact_out, amount, parse_u256(word(in)));
                 continue;
             } else {
+                throw std::invalid_argument("unknown command " + kind);
+            }
+            std::cout << "ok" << std::endl;
+        } catch (const std::exception& e) {
+            std::cout << "error " << e.what() << std::endl;
+        }
+    }
+}
