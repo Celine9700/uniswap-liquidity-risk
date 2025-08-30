@@ -10,3 +10,6 @@ STEP = "block time swap zero_for_one price_from price_to liquidity amount_in amo
 
 
 def program(name):
+    for candidate in (collect.HERE / "build" / f"{name}.exe", collect.HERE / "build" / name):
+        if candidate.exists():
+            return candidate
