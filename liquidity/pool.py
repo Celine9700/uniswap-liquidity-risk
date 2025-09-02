@@ -13,3 +13,9 @@ def program(name):
     for candidate in (collect.HERE / "build" / f"{name}.exe", collect.HERE / "build" / name):
         if candidate.exists():
             return candidate
+    raise FileNotFoundError("Build first: cmake -S . -B build && cmake --build build")
+
+
+def lines(pool, state, days):
+    yield f"pool {pool['fee_ppm']} {pool['tick_spacing']} {state['sqrt_price']} {state['tick']} {state['liquidity']}\n"
+    for tick, net, gross in state["ticks"]:
