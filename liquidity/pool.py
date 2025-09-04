@@ -31,3 +31,7 @@ def replay(pool, state, days):
     with tempfile.TemporaryFile() as given, tempfile.TemporaryFile() as out:
         for line in lines(pool, state, days):
             given.write(line.encode())
+        given.seek(0)
+        done = subprocess.run([program("replay")], stdin=given, stdout=out, stderr=subprocess.PIPE)
+        if done.returncode:
+            raise RuntimeError(done.stderr.decode())
