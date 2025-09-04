@@ -22,3 +22,9 @@ def lines(pool, state, days):
         yield f"tick {tick} {net} {gross}\n"
     for day in days:
         for block, _, time, kind, *values in day["events"]:
+            if kind != "protocol":
+                yield f"{kind} {block} {time} {' '.join(values)}\n"
+
+
+def replay(pool, state, days):
+    """Return (steps, final state, counts). Raises unless every trade is reproduced exactly."""
