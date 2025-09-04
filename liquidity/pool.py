@@ -19,3 +19,6 @@ def program(name):
 def lines(pool, state, days):
     yield f"pool {pool['fee_ppm']} {pool['tick_spacing']} {state['sqrt_price']} {state['tick']} {state['liquidity']}\n"
     for tick, net, gross in state["ticks"]:
+        yield f"tick {tick} {net} {gross}\n"
+    for day in days:
+        for block, _, time, kind, *values in day["events"]:
