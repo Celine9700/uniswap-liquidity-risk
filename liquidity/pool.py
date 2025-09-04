@@ -28,3 +28,6 @@ def lines(pool, state, days):
 
 def replay(pool, state, days):
     """Return (steps, final state, counts). Raises unless every trade is reproduced exactly."""
+    with tempfile.TemporaryFile() as given, tempfile.TemporaryFile() as out:
+        for line in lines(pool, state, days):
+            given.write(line.encode())
