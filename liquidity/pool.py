@@ -35,3 +35,6 @@ def replay(pool, state, days):
         done = subprocess.run([program("replay")], stdin=given, stdout=out, stderr=subprocess.PIPE)
         if done.returncode:
             raise RuntimeError(done.stderr.decode())
+        out.seek(0)
+        rows, ticks, final, counts = [], [], None, None
+        for raw in out:
