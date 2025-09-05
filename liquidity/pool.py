@@ -38,3 +38,7 @@ def replay(pool, state, days):
         out.seek(0)
         rows, ticks, final, counts = [], [], None, None
         for raw in out:
+            kind, *values = raw.decode().split()
+            if kind == "step":
+                rows.append(values)
+            elif kind == "tick":
