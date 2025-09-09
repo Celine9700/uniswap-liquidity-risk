@@ -42,3 +42,6 @@ def replay(pool, state, days):
             if kind == "step":
                 rows.append(values)
             elif kind == "tick":
+                ticks.append([int(values[0]), values[1], values[2]])
+            elif kind == "state":
+                final = {"sqrt_price": values[0], "tick": int(values[1]), "liquidity": values[2], "ticks": ticks}
