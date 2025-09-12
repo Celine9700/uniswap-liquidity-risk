@@ -58,3 +58,6 @@ def replay(pool, state, days):
 
 
 def differences(final, recorded):
+    """Compare the rebuilt pool with the one stored on the blockchain."""
+    wrong = [k for k in ("sqrt_price", "tick", "liquidity") if final[k] != recorded[k]]
+    a, b = ({t: tuple(x) for t, *x in s["ticks"]} for s in (final, recorded))
