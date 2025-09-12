@@ -49,3 +49,6 @@ def replay(pool, state, days):
                 names = "swaps liquidity_changes steps exact_in exact_out price_limit".split()
                 counts = dict(zip(names, map(int, values[:6]))) | {"median_us": float(values[6]), "p99_us": float(values[7])}
     table = np.array(rows, dtype=float).reshape(-1, len(STEP))
+    steps = {n: table[:, i] for i, n in enumerate(STEP)}
+    trades = np.array([(e[0], e[1]) for day in days for e in day["events"] if e[3] == "swap"], float).reshape(-1, 2)
+    source = trades[steps["swap"].astype(int)]
