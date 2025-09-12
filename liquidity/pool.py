@@ -45,3 +45,7 @@ def replay(pool, state, days):
                 ticks.append([int(values[0]), values[1], values[2]])
             elif kind == "state":
                 final = {"sqrt_price": values[0], "tick": int(values[1]), "liquidity": values[2], "ticks": ticks}
+            else:
+                names = "swaps liquidity_changes steps exact_in exact_out price_limit".split()
+                counts = dict(zip(names, map(int, values[:6]))) | {"median_us": float(values[6]), "p99_us": float(values[7])}
+    table = np.array(rows, dtype=float).reshape(-1, len(STEP))
