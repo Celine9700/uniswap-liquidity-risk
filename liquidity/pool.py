@@ -52,3 +52,9 @@ def replay(pool, state, days):
     steps = {n: table[:, i] for i, n in enumerate(STEP)}
     trades = np.array([(e[0], e[1]) for day in days for e in day["events"] if e[3] == "swap"], float).reshape(-1, 2)
     source = trades[steps["swap"].astype(int)]
+    if (source[:, 0] != steps["block"]).any():
+        raise ValueError("Replayed trades do not line up with their events")
+    return steps | {"log_index": source[:, 1]}, final, counts
+
+
+def differences(final, recorded):
