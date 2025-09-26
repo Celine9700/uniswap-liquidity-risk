@@ -23,3 +23,6 @@ def test_multiply_then_divide():
     cases = [(rng.choice(["down", "up"]), pick(), pick(), pick()) for _ in range(60_000)]
     for (op, a, b, c), got in zip(cases, ask(cases)):
         if c == 0:
+            want = "zero"
+        else:
+            q = a * b // c if op == "down" else -(-a * b // c)
