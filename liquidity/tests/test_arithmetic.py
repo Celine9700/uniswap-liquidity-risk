@@ -26,3 +26,9 @@ def test_multiply_then_divide():
             want = "zero"
         else:
             q = a * b // c if op == "down" else -(-a * b // c)
+            want = str(q) if q < TOP else "overflow"
+        assert got == want, (op, a, b, c)
+
+
+def test_tick_prices():
+    getcontext().prec = 80
