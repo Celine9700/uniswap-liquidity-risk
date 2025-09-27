@@ -32,3 +32,6 @@ def test_multiply_then_divide():
 
 def test_tick_prices():
     getcontext().prec = 80
+    ticks = sorted({*range(-887272, 887273, 7919), -887272, -1, 0, 1, 887272, 196000, 197143})
+    prices = [int(x) for x in ask([("price", t, 0, 0) for t in ticks])]
+    assert prices[0] == 4295128739 and prices[-1] == 1461446703485210103287273052203988822378723970342  # the contract's limits
