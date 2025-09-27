@@ -39,3 +39,7 @@ def test_tick_prices():
         exact = Decimal("1.0001") ** (Decimal(t) / 2) * 2**96
         # The contract multiplies up to 20 factors held to 128 fractional bits, and the running
         # product shrinks towards 2**64 at the extreme ticks, so its own error grows with |tick|.
+        contract_error = exact * 40 * Decimal(1.0001) ** (Decimal(abs(t)) / 2) / 2**128
+        assert abs(Decimal(p) - exact) <= 1 + contract_error, t
+    assert ask([("tick", p, 0, 0) for p in prices]) == [str(t) for t in ticks]
+    assert ask([("tick", p - 1, 0, 0) for p in prices[1:]]) == [str(t - 1) for t in ticks[1:]]
