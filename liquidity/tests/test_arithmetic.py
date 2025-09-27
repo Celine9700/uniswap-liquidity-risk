@@ -35,3 +35,7 @@ def test_tick_prices():
     ticks = sorted({*range(-887272, 887273, 7919), -887272, -1, 0, 1, 887272, 196000, 197143})
     prices = [int(x) for x in ask([("price", t, 0, 0) for t in ticks])]
     assert prices[0] == 4295128739 and prices[-1] == 1461446703485210103287273052203988822378723970342  # the contract's limits
+    for t, p in zip(ticks, prices):
+        exact = Decimal("1.0001") ** (Decimal(t) / 2) * 2**96
+        # The contract multiplies up to 20 factors held to 128 fractional bits, and the running
+        # product shrinks towards 2**64 at the extreme ticks, so its own error grows with |tick|.
