@@ -8,3 +8,7 @@ import collect
 import pool
 
 SAMPLE = Path(__file__).with_name("sample.json.gz")
+
+
+@pytest.fixture(scope="module")
+def sample():
