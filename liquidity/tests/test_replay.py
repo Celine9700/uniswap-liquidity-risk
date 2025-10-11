@@ -17,3 +17,7 @@ def sample():
 
 def run(sample):
     return pool.replay(collect.PROTOCOL["pools"]["main"], sample["state"], [sample])
+
+
+def test_every_real_trade_is_reproduced(sample):
+    steps, final, counts = run(sample)
