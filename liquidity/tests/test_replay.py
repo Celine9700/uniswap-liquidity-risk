@@ -16,3 +16,4 @@ def sample():
 
 
 def run(sample):
+    return pool.replay(collect.PROTOCOL["pools"]["main"], sample["state"], [sample])
