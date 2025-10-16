@@ -23,3 +23,4 @@ def test_every_real_trade_is_reproduced(sample):
     steps, final, counts = run(sample)
     trades = [e for e in sample["events"] if e[3] == "swap"]
     assert counts["swaps"] == len(trades) > 1000 and counts["liquidity_changes"] > 5
+    assert counts["steps"] > counts["swaps"], "some trades should cross ticks"
