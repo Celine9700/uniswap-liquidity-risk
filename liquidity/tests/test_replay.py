@@ -26,3 +26,6 @@ def test_every_real_trade_is_reproduced(sample):
     assert counts["steps"] > counts["swaps"], "some trades should cross ticks"
     assert [final["sqrt_price"], final["liquidity"], str(final["tick"])] == trades[-1][6:9] or sample["events"][-1][3] != "swap"
     assert len(steps["block"]) == counts["steps"]
+
+
+@pytest.mark.parametrize("field", [4, 5, 6, 7])
