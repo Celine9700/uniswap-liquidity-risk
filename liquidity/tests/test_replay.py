@@ -30,3 +30,4 @@ def test_every_real_trade_is_reproduced(sample):
 
 @pytest.mark.parametrize("field", [4, 5, 6, 7])
 def test_one_changed_digit_is_noticed(sample, field):
+    damaged = copy.deepcopy(sample)
