@@ -33,3 +33,4 @@ def test_one_changed_digit_is_noticed(sample, field):
     damaged = copy.deepcopy(sample)
     row = next(e for e in damaged["events"][500:] if e[3] == "swap")
     # One unit of price is 1/2**96. Two neighbouring prices can round to the same amounts, so move it by a part in 10**12.
+    row[field] = str(int(row[field]) + (int(row[field]) // 10**12 if field == 6 else 1))
