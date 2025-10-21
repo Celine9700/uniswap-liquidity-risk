@@ -36,3 +36,7 @@ def test_one_changed_digit_is_noticed(sample, field):
     row[field] = str(int(row[field]) + (int(row[field]) // 10**12 if field == 6 else 1))
     with pytest.raises(RuntimeError, match="cannot reproduce"):
         run(damaged)
+
+
+def test_a_missing_deposit_is_noticed(sample):
+    damaged = copy.deepcopy(sample)
