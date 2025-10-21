@@ -35,3 +35,4 @@ def test_one_changed_digit_is_noticed(sample, field):
     # One unit of price is 1/2**96. Two neighbouring prices can round to the same amounts, so move it by a part in 10**12.
     row[field] = str(int(row[field]) + (int(row[field]) // 10**12 if field == 6 else 1))
     with pytest.raises(RuntimeError, match="cannot reproduce"):
+        run(damaged)
