@@ -42,3 +42,5 @@ def test_a_missing_deposit_is_noticed(sample):
     damaged = copy.deepcopy(sample)
     where = next(i for i, e in enumerate(damaged["events"]) if e[3] == "mint" and int(e[4]) <= sample["state"]["tick"] < int(e[5]))
     del damaged["events"][where]
+    with pytest.raises(RuntimeError, match="cannot reproduce"):
+        run(damaged)
