@@ -13,3 +13,7 @@ def amounts(a, b, l, down, rounding_up):
 
 def swap(pool, ratio, down, amount, by_input):
     """Change `pool` in place and return (paid in, paid out). `ratio` maps ticks to square-root prices."""
+    fee, spacing, left = pool["fee"], pool["spacing"], amount
+    paid = got = 0
+    while left:
+        p, l, at = pool["price"], pool["liquidity"], pool["tick"] // spacing
