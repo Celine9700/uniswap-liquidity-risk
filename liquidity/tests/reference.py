@@ -7,3 +7,9 @@ def amounts(a, b, l, down, rounding_up):
     """(token0, token1) between two prices, both rounded up or both rounded down."""
     a, b = min(a, b), max(a, b)
     if rounding_up:
+        return up(up((l << 96) * (b - a), b), a), up(l * (b - a), Q96)
+    return ((l << 96) * (b - a) // b) // a, l * (b - a) // Q96
+
+
+def swap(pool, ratio, down, amount, by_input):
+    """Change `pool` in place and return (paid in, paid out). `ratio` maps ticks to square-root prices."""
