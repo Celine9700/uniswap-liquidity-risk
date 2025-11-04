@@ -25,3 +25,7 @@ def swap(pool, ratio, down, amount, by_input):
         n = next((t for t in word if t * spacing in pool["ticks"]), word[-1]) * spacing
         target = ratio(n)
         pick = lambda pair, first: pair[0] if first else pair[1]
+        need = pick(amounts(p, target, l, down, True), down)
+        give = pick(amounts(p, target, l, down, False), not down)
+        if by_input:
+            net = left * (MILLION - fee) // MILLION
