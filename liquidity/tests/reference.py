@@ -29,3 +29,7 @@ def swap(pool, ratio, down, amount, by_input):
         give = pick(amounts(p, target, l, down, False), not down)
         if by_input:
             net = left * (MILLION - fee) // MILLION
+            reached = net >= need
+            if reached:
+                q = target
+            elif down:
