@@ -17,3 +17,7 @@ def swap(pool, ratio, down, amount, by_input):
     paid = got = 0
     while left:
         p, l, at = pool["price"], pool["liquidity"], pool["tick"] // spacing
+        # Look through one word of 256 possible ticks, exactly as the contract's bitmap does.
+        if down:
+            word = range(at, (at // 256) * 256 - 1, -1)
+        else:
