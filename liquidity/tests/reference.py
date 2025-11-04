@@ -21,3 +21,7 @@ def swap(pool, ratio, down, amount, by_input):
         if down:
             word = range(at, (at // 256) * 256 - 1, -1)
         else:
+            word = range(at + 1, ((at + 1) // 256) * 256 + 256)
+        n = next((t for t in word if t * spacing in pool["ticks"]), word[-1]) * spacing
+        target = ratio(n)
+        pick = lambda pair, first: pair[0] if first else pair[1]
