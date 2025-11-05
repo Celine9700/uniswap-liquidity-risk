@@ -33,3 +33,7 @@ def swap(pool, ratio, down, amount, by_input):
             if reached:
                 q = target
             elif down:
+                q = up((l << 96) * p, (l << 96) + net * p)
+            else:
+                q = p + net * Q96 // l
+        else:
