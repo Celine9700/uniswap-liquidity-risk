@@ -48,3 +48,7 @@ def swap(pool, ratio, down, amount, by_input):
         out = pick(amounts(p, q, l, down, False), not down)
         if not by_input:
             out = min(out, left)
+        charge = left - used if by_input and q != target else up(used * fee, MILLION - fee)
+        left -= used + charge if by_input else out
+        paid, got = paid + used + charge, got + out
+        pool["price"] = q
