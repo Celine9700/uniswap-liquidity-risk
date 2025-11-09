@@ -44,3 +44,7 @@ def swap(pool, ratio, down, amount, by_input):
                 q = p - up(left * Q96, l)
             else:
                 q = up((l << 96) * p, (l << 96) - left * p)
+        used = pick(amounts(p, q, l, down, True), down)
+        out = pick(amounts(p, q, l, down, False), not down)
+        if not by_input:
+            out = min(out, left)
