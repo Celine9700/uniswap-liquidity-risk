@@ -52,3 +52,7 @@ def swap(pool, ratio, down, amount, by_input):
         left -= used + charge if by_input else out
         paid, got = paid + used + charge, got + out
         pool["price"] = q
+        if q == target:
+            net_liquidity = pool["ticks"].get(n, 0)
+            pool["liquidity"] += -net_liquidity if down else net_liquidity
+            pool["tick"] = n - 1 if down else n
