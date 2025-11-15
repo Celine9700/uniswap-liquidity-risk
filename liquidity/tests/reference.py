@@ -56,3 +56,7 @@ def swap(pool, ratio, down, amount, by_input):
             net_liquidity = pool["ticks"].get(n, 0)
             pool["liquidity"] += -net_liquidity if down else net_liquidity
             pool["tick"] = n - 1 if down else n
+        elif q != p:
+            low, high = -887272, 887272
+            while low < high:
+                m = (low + high + 1) // 2
