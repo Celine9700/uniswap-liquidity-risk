@@ -60,3 +60,6 @@ def swap(pool, ratio, down, amount, by_input):
             low, high = -887272, 887272
             while low < high:
                 m = (low + high + 1) // 2
+                low, high = (m, high) if ratio(m) <= q else (low, m - 1)
+            pool["tick"] = low
+    return paid, got
