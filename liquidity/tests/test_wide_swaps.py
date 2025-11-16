@@ -5,3 +5,9 @@ import random
 import pytest
 
 import pool
+import reference
+from test_arithmetic import ask
+
+
+@pytest.mark.parametrize("spacing,fee", [(10, 500), (60, 3000)])
+def test_python_and_cpp_agree_on_wide_swaps(spacing, fee):
