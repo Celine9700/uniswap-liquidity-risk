@@ -14,3 +14,7 @@ def test_python_and_cpp_agree_on_wide_swaps(spacing, fee):
     rng = random.Random(spacing)
     grid = {t: int(p) for t, p in zip(range(-60000, 60001), ask([("price", t, 0, 0) for t in range(-60000, 60001)]))}
     ratio = cache(lambda t: grid[t] if t in grid else int(ask([("price", t, 0, 0)])[0]))
+    wide, ticks, gross = 50_000 // spacing * spacing, {}, {}
+    base = 10**18
+    for lower, upper, l in [(-wide, wide, base)] + [
+            (*sorted(rng.sample(range(-1500, 1500), 2)), rng.randrange(base // 5, base * 3)) for _ in range(12)]:
