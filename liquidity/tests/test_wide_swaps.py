@@ -22,3 +22,7 @@ def test_python_and_cpp_agree_on_wide_swaps(spacing, fee):
             lower, upper = lower * spacing, upper * spacing
         for t, v in ((lower, l), (upper, -l)):
             ticks[t], gross[t] = ticks.get(t, 0) + v, gross.get(t, 0) + l
+    # Start exactly one grid step below a word boundary, where the two search directions differ most.
+    tick = 256 * spacing - 1
+    p = {"fee": fee, "spacing": spacing, "ticks": ticks, "price": ratio(tick), "tick": tick,
+         "liquidity": sum(v for t, v in ticks.items() if t <= tick)}
