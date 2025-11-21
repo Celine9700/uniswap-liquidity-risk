@@ -18,3 +18,7 @@ def test_python_and_cpp_agree_on_wide_swaps(spacing, fee):
     base = 10**18
     for lower, upper, l in [(-wide, wide, base)] + [
             (*sorted(rng.sample(range(-1500, 1500), 2)), rng.randrange(base // 5, base * 3)) for _ in range(12)]:
+        if (lower, upper) != (-wide, wide):
+            lower, upper = lower * spacing, upper * spacing
+        for t, v in ((lower, l), (upper, -l)):
+            ticks[t], gross[t] = ticks.get(t, 0) + v, gross.get(t, 0) + l
