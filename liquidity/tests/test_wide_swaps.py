@@ -30,3 +30,7 @@ def test_python_and_cpp_agree_on_wide_swaps(spacing, fee):
              "ticks": [[t, str(ticks[t]), str(gross[t])] for t in sorted(ticks)]}
     events, visited = [], set()
     for i in range(400):
+        down = p["tick"] > 0 if rng.random() < .8 else rng.random() < .5
+        if abs(p["tick"]) > 20_000:
+            down = p["tick"] > 0
+        by_input = rng.random() < .5
