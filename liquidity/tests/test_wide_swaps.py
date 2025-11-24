@@ -34,3 +34,7 @@ def test_python_and_cpp_agree_on_wide_swaps(spacing, fee):
         if abs(p["tick"]) > 20_000:
             down = p["tick"] > 0
         by_input = rng.random() < .5
+        amount = max(1, int(p["liquidity"] * 10 ** rng.uniform(-3, -.5)))
+        if not by_input:  # stay within what the pool holds
+            amount //= 4
+        paid, got = reference.swap(p, ratio, down, amount, by_input)
