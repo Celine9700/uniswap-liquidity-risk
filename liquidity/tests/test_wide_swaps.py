@@ -26,3 +26,7 @@ def test_python_and_cpp_agree_on_wide_swaps(spacing, fee):
     tick = 256 * spacing - 1
     p = {"fee": fee, "spacing": spacing, "ticks": ticks, "price": ratio(tick), "tick": tick,
          "liquidity": sum(v for t, v in ticks.items() if t <= tick)}
+    state = {"sqrt_price": str(p["price"]), "tick": tick, "liquidity": str(p["liquidity"]),
+             "ticks": [[t, str(ticks[t]), str(gross[t])] for t in sorted(ticks)]}
+    events, visited = [], set()
+    for i in range(400):
