@@ -38,3 +38,7 @@ def test_python_and_cpp_agree_on_wide_swaps(spacing, fee):
         if not by_input:  # stay within what the pool holds
             amount //= 4
         paid, got = reference.swap(p, ratio, down, amount, by_input)
+        a0, a1 = (paid, -got) if down else (-got, paid)
+        events.append([i, 0, i, "swap", str(a0), str(a1), str(p["price"]), str(p["liquidity"]), str(p["tick"])])
+        visited.add(p["tick"] // spacing // 256)
+    assert len(visited) >= 2
