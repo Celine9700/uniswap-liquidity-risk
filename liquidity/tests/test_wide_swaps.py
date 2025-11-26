@@ -42,3 +42,7 @@ def test_python_and_cpp_agree_on_wide_swaps(spacing, fee):
         events.append([i, 0, i, "swap", str(a0), str(a1), str(p["price"]), str(p["liquidity"]), str(p["tick"])])
         visited.add(p["tick"] // spacing // 256)
     assert len(visited) >= 2
+    _, final, counts = pool.replay({"fee_ppm": fee, "tick_spacing": spacing}, state, [{"events": events}])
+    assert counts["swaps"] == 400 and counts["steps"] > 450
+    assert (final["sqrt_price"], final["tick"], final["liquidity"]) == (str(p["price"]), p["tick"], str(p["liquidity"]))
+    assert counts["exact_in"] > 100 and counts["exact_out"] > 50
