@@ -28,3 +28,22 @@ def block_times(content, start):
     base = np.where(have, known - steps, start)
     base[0] = max(base[0], start)
     times = np.maximum.accumulate(base) + steps
+    if (times[have] != known[have]).any() or (np.diff(times) < 12).any():
+        raise ValueError("Inconsistent block times")
+    return times
+
+
+def protocol_shares(packed):
+    """The protocol's share of the fee on token0 and token1, from the contract's packed setting."""
+    return [1 / f if f else 0.0 for f in (packed % 16, packed >> 4)]
+
+
+def trailing(x, n, lag=0):
+    """Sum of the n values ending `lag` places back. Early rows use what exists."""
+    total = np.concatenate([[0.0], np.cumsum(x)])
+    end = np.clip(np.arange(1, len(x) + 1) - lag, 0, None)
+    return total[end] - total[np.clip(end - n, 0, None)]
+
+
+class Day:
+    def __init__(self, name, start, pool, content, steps, quotes, protocol_fee, fee_changes, markout=None, effective=None,
