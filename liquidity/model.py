@@ -47,3 +47,17 @@ def trailing(x, n, lag=0):
 
 class Day:
     def __init__(self, name, start, pool, content, steps, quotes, protocol_fee, fee_changes, markout=None, effective=None,
+                 capital=None):
+        self.name = name
+        self.capital = capital or POSITION["capital_usd"]
+        self.effective = effective or DECISION["effective_blocks_later"]
+        markout = markout or PROTOCOL["accounting"]["markout_seconds"]
+        first, n = content["first_block"], content["end_block"] - content["first_block"]
+        times = block_times(content, start)
+        second, rows = quotes
+
+        def known_at(t):  # index of the last one-second bar that had ended by time t
+            i = np.searchsorted(second, t, side="right") - 1
+            if (i < 0).any() or (t - second[i] > 60).any():
+                raise ValueError(f"No recent Binance price on {name}")
+            return i
