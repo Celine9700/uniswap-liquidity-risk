@@ -76,3 +76,16 @@ class Day:
         middle = (steps["price_from"] + steps["price_to"]) / 2
         share = np.where((middle >= low) & (middle <= high), own / (steps["liquidity"] + own), 0.0)
         at = (steps["block"] - first).astype(int)
+        cut = np.full((len(at), 2), protocol_shares(protocol_fee))
+        for block, log_index, packed in fee_changes:  # applies to later trades, also within the same block
+            after = (steps["block"] > block) | ((steps["block"] == block) & (steps["log_index"] > log_index))
+            cut[after] = protocol_shares(packed)
+        price = close[known_at(steps["time"].astype(np.int64) + markout)]
+        down = steps["zero_for_one"] == 1
+        in_usd = np.where(down, 1 / 1e6, price / 1e18)
+        out_usd = np.where(down, price / 1e18, 1 / 1e6)
+        kept = 1 - np.where(down, cut[:, 0], cut[:, 1])
+        income = share * ((steps["amount_in"] + steps["fee"] * kept) * in_usd - steps["amount_out"] * out_usd)
+        self.result = np.bincount(at, income, n)
+        self.fees = float((share * steps["fee"] * kept * in_usd).sum())
+        # Volume is a feature, so it is valued at the price of its own moment, not at the markout.
