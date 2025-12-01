@@ -61,3 +61,18 @@ class Day:
             if (i < 0).any() or (t - second[i] > 60).any():
                 raise ValueError(f"No recent Binance price on {name}")
             return i
+        close = rows[:, 0]
+
+        # Position: equal liquidity across the range, sized to the capital at the opening price.
+        usd = lambda root: 1e12 / (root / Q96) ** 2
+        open_root = steps["price_from"][0]
+        p0, width = usd(open_root), POSITION["half_width"]
+        low, high = open_root / np.sqrt(1 + width), open_root / np.sqrt(1 - width)  # root price falls as ETH rises
+        eth_raw = lambda root: (np.clip(root, low, high) - low) / Q96
+        usdc_raw = lambda root: Q96 / np.clip(root, low, high) - Q96 / high
+        own = self.capital / (usdc_raw(open_root) / 1e6 + eth_raw(open_root) / 1e18 * p0)
+
+        # Income of each trade segment, at the position's share of the liquidity it met.
+        middle = (steps["price_from"] + steps["price_to"]) / 2
+        share = np.where((middle >= low) & (middle <= high), own / (steps["liquidity"] + own), 0.0)
+        at = (steps["block"] - first).astype(int)
