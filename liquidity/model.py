@@ -89,3 +89,17 @@ class Day:
         self.result = np.bincount(at, income, n)
         self.fees = float((share * steps["fee"] * kept * in_usd).sum())
         # Volume is a feature, so it is valued at the price of its own moment, not at the markout.
+        then = close[known_at(steps["time"].astype(np.int64))]
+        volume = np.bincount(at, steps["amount_in"] * np.where(down, 1 / 1e6, then / 1e18), n)
+
+        # Pool price after each block. Blocks without trades keep the previous one.
+        last = np.full(n, -1)
+        last[at] = np.arange(len(at))
+        last = np.maximum.accumulate(last)
+        root = np.where(last >= 0, steps["price_to"][last], open_root)
+
+        # Everything below is known at `now`, a few seconds after the block.
+        now = known_at(times + DECISION["information_seconds_after_block"])
+        self.price = close[now]
+        fee_gwei = np.array(content["base_fee"], float) / 1e9
+        self.switch_usd = DECISION["gas_units_per_switch"] * (fee_gwei + DECISION["priority_fee_gwei"]) * 1e-9 * self.price
