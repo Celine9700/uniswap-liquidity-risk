@@ -103,3 +103,16 @@ class Day:
         self.price = close[now]
         fee_gwei = np.array(content["base_fee"], float) / 1e9
         self.switch_usd = DECISION["gas_units_per_switch"] * (fee_gwei + DECISION["priority_fee_gwei"]) * 1e-9 * self.price
+        self.eth = own * eth_raw(root) / 1e18
+        moves = np.zeros(len(close))
+        moves[10:] = (1e4 * (close[10:] / close[:-10] - 1)) ** 2
+        rolling = lambda x, k: trailing(x, k)[now] / k
+        gap = 1e4 * (usd(root) / self.price - 1)
+        lag = max(0, int(np.ceil((markout - DECISION["information_seconds_after_block"]) / 12)))
+        hour = 2 * np.pi * ((times - start) % 86400) / 86400
+        bp = 1e4 / self.capital
+        self.x = np.column_stack([
+            np.abs(gap), np.maximum(np.abs(gap) - pool["fee_ppm"] / 100, 0),
+            np.sqrt(rolling(moves, 60)), np.sqrt(rolling(moves, 600)), np.sqrt(rolling(moves, 3600)),
+            np.log1p(rolling(rows[:, 1], 60)), np.abs(rolling(2 * rows[:, 2] - rows[:, 1], 60)),
+            np.log1p(trailing(volume, 25)), trailing(self.result * bp, 25, lag), trailing(self.result * bp, 300, lag),
