@@ -116,3 +116,20 @@ class Day:
             np.sqrt(rolling(moves, 60)), np.sqrt(rolling(moves, 600)), np.sqrt(rolling(moves, 3600)),
             np.log1p(rolling(rows[:, 1], 60)), np.abs(rolling(2 * rows[:, 2] - rows[:, 1], 60)),
             np.log1p(trailing(volume, 25)), trailing(self.result * bp, 25, lag), trailing(self.result * bp, 300, lag),
+            np.log(fee_gwei), np.sin(hour), np.cos(hour)])
+        self.volatility = self.x[:, FEATURES.index("volatility_10m")]
+        # Result over the horizon that a decision made now can still affect, in bp of capital.
+        total = np.concatenate([[0.0], np.cumsum(self.result * bp)])
+        begin = np.arange(n) + self.effective
+        # A label is usable for training only if every price it needs falls inside this UTC day, so
+        # the last training day never sees a validation price.
+        last = np.minimum(begin + HORIZON, n) - 1
+        self.complete = (begin + HORIZON <= n) & (times[last] + markout <= start + 86400)
+        self.y = total[np.minimum(begin + HORIZON, n)] - total[np.minimum(begin, n)]
+
+
+FEATURES = ("gap gap_beyond_fee volatility_1m volatility_10m volatility_1h exchange_volume exchange_imbalance "
+            "pool_volume recent_result_5m recent_result_1h gas_price hour_sin hour_cos").split()
+
+
+class Ridge:
