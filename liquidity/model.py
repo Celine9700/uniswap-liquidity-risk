@@ -133,3 +133,20 @@ FEATURES = ("gap gap_beyond_fee volatility_1m volatility_10m volatility_1h excha
 
 
 class Ridge:
+    def __init__(self, penalty):
+        self.penalty = penalty
+
+    def fit(self, x, y):
+        self.centre, self.scale, self.level = x.mean(axis=0), x.std(axis=0), y.mean()
+        self.scale[self.scale <= 1e-12 * np.maximum(1, np.abs(self.centre))] = np.inf  # a constant column says nothing
+        z = (x - self.centre) / self.scale
+        self.slopes = np.linalg.solve(z.T @ z / len(y) + self.penalty * np.eye(x.shape[1]), z.T @ (y - self.level) / len(y))
+        return self
+
+    def predict(self, x):
+        return self.level + (x - self.centre) / self.scale @ self.slopes
+
+
+def follow(signal, effective):
+    """Turn leave (-1), return (+1) and no-view (0) signals into the state in force at each block."""
+    index = np.where(signal != 0, np.arange(len(signal)), -1)
