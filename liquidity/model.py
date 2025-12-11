@@ -167,3 +167,18 @@ def states(day, policy, chosen):
 
 def account(day, policy, chosen):
     """Net dollars for one day, with every cost of moving."""
+    inside = states(day, policy, chosen)
+    if policy == "always_out":
+        return {"net": 0.0, "gas": 0.0, "rebalance": 0.0, "switches": 0, "inside": 0.0}
+    change = np.flatnonzero(np.diff(inside.astype(int))) + 1
+    back = change[inside[change]]
+    left = change[~inside[change]]
+    # The pool state a block opens with is the one the previous block closed with.
+    moved = np.abs(day.eth[back - 1] - day.eth[left[:len(back)] - 1]) * day.price[back - 1]
+    gas, rebalance = float(day.switch_usd[change].sum()), float(moved.sum()) * DECISION["rebalance_cost_bp"] / 1e4
+    return {"net": float(day.result[inside].sum()) - gas - rebalance, "gas": gas, "rebalance": rebalance,
+            "switches": len(change), "inside": float(inside.mean())}
+
+
+def score(days, chosen):
+    report = {"days": [d.name for d in days], "fees_usd_per_day": float(np.mean([d.fees for d in days])), "policies": {}}
