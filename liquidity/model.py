@@ -182,3 +182,18 @@ def account(day, policy, chosen):
 
 def score(days, chosen):
     report = {"days": [d.name for d in days], "fees_usd_per_day": float(np.mean([d.fees for d in days])), "policies": {}}
+    for policy in PROTOCOL["policies"]:
+        if policy in ("always_in", "always_out") or policy in chosen:
+            rows = [account(d, policy, chosen) for d in days]
+            mean = lambda k: float(np.mean([r[k] for r in rows]))
+            daily = [r["net"] for r in rows]
+            report["policies"][policy] = {
+                "mean_usd": mean("net"), "worst_day_usd": min(daily), "share_in": mean("inside"), "gas_usd": mean("gas"),
+                "rebalance_usd": mean("rebalance"), "switches_per_day": mean("switches"), "daily_usd": daily}
+    return report
+
+
+def choose(train, validation):
+    """Fit every listed setting on training days, keep the best on validation. Earlier setting wins ties."""
+    rows = [d.complete for d in train]
+    x = np.concatenate([d.x[r] for d, r in zip(train, rows)])
