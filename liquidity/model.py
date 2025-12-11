@@ -150,3 +150,20 @@ class Ridge:
 def follow(signal, effective):
     """Turn leave (-1), return (+1) and no-view (0) signals into the state in force at each block."""
     index = np.where(signal != 0, np.arange(len(signal)), -1)
+    held = np.maximum.accumulate(index)
+    wanted = np.where(held >= 0, signal[held], 1) > 0  # every day opens with the position in place
+    return np.concatenate([np.ones(effective, bool), wanted[:-effective]])
+
+
+def states(day, policy, chosen):
+    if policy in ("always_in", "always_out"):
+        return np.full(len(day.result), policy == "always_in")
+    fitted = chosen[policy]["model"]
+    if policy == "volatility_rule":
+        return follow(np.where(day.volatility > fitted, -1, 1), day.effective)
+    dollars = fitted.predict(day.x) * day.capital / 1e4
+    return follow(np.where(dollars < -day.switch_usd, -1, np.where(dollars > day.switch_usd, 1, 0)), day.effective)
+
+
+def account(day, policy, chosen):
+    """Net dollars for one day, with every cost of moving."""
