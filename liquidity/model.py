@@ -197,3 +197,15 @@ def choose(train, validation):
     """Fit every listed setting on training days, keep the best on validation. Earlier setting wins ties."""
     rows = [d.complete for d in train]
     x = np.concatenate([d.x[r] for d, r in zip(train, rows)])
+    y = np.concatenate([d.y[r] for d, r in zip(train, rows)])
+    s = PROTOCOL["settings"]
+    volatility = np.concatenate([d.volatility for d in train])
+    candidates = [("volatility_rule", q, lambda q=q: float(np.quantile(volatility, q))) for q in s["volatility_quantile"]]
+    candidates += [("ridge", p, lambda p=p: Ridge(p).fit(x, y)) for p in s["ridge_penalty"]]
+    candidates += [("boosted_trees", k, lambda k=k: HistGradientBoostingRegressor(
+        max_iter=k, learning_rate=0.05, max_leaf_nodes=15, min_samples_leaf=500, early_stopping=False,
+        random_state=0).fit(x, y)) for k in s["boosted_trees_iterations"]]
+    chosen, best, log = {}, {}, []
+    for policy, setting, build in candidates:
+        fitted = build()
+        value = score(validation, {policy: {"model": fitted}})["policies"][policy]["mean_usd"]
