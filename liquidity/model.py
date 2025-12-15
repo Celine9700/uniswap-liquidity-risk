@@ -209,3 +209,20 @@ def choose(train, validation):
     for policy, setting, build in candidates:
         fitted = build()
         value = score(validation, {policy: {"model": fitted}})["policies"][policy]["mean_usd"]
+        log.append({"policy": policy, "setting": setting, "validation_usd_per_day": value})
+        if policy not in best or value > best[policy]:
+            best[policy], chosen[policy] = value, {"model": fitted, "setting": setting}
+    return chosen, log
+
+
+def better_baseline(validation):
+    return max(("always_in", "always_out"), key=lambda k: validation["policies"][k]["mean_usd"])
+
+
+def primary(report, baseline, draws=10_000, block=3):
+    gain = np.array(report["policies"]["ridge"]["daily_usd"]) - np.array(report["policies"][baseline]["daily_usd"])
+    n = len(gain)
+    rng = np.random.default_rng(20261224)
+    starts = rng.integers(0, n - block + 1, (draws, -(-n // block)))
+    sample = (starts[..., None] + np.arange(block)).reshape(draws, -1)[:, :n]
+    low, high = np.quantile(gain[sample].mean(axis=1), [0.025, 0.975])
