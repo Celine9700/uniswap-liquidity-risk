@@ -226,3 +226,5 @@ def primary(report, baseline, draws=10_000, block=3):
     starts = rng.integers(0, n - block + 1, (draws, -(-n // block)))
     sample = (starts[..., None] + np.arange(block)).reshape(draws, -1)[:, :n]
     low, high = np.quantile(gain[sample].mean(axis=1), [0.025, 0.975])
+    return {"baseline": baseline, "ridge_minus_baseline_usd_per_day": float(gain.mean()), "interval_95": [float(low), float(high)],
+            "days_better": int((gain > 0).sum()), "days": n}
