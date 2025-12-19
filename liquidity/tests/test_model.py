@@ -28,3 +28,18 @@ def one_trade(zero_for_one, amount_in, amount_out, fee, liquidity=1e6, log_index
     return {k: np.array([float(v)]) for k, v in dict(
         block=105, time=START + 60, swap=0, zero_for_one=zero_for_one, price_from=ROOT, price_to=ROOT,
         liquidity=liquidity, amount_in=amount_in, amount_out=amount_out, fee=fee, log_index=log_index).items()}
+
+
+def test_one_trade_by_hand():
+    # A trader sells 2,000 dollars for 1 ETH and pays a 1 dollar fee. ETH is worth 2,010 at the markout.
+    # With almost no other liquidity the position takes the whole trade: 2000 + 1 - 2010 = -9.
+    second = np.arange(START - 4000, START + 24_400)
+    prices = np.where(second > START + 60, 2010.0, 2000.0)
+    d = day(prices=prices, own_steps=one_trade(1, 2000e6, 1e18, 1e6))
+    assert np.isclose(d.result.sum(), -9, atol=1e-3) and np.flatnonzero(d.result).tolist() == [5]
+    # The other way round, buying ETH at 2,000 before it rises, gains: 2010 + fee 0.0005 ETH - 2000.
+    d = day(prices=prices, own_steps=one_trade(0, 1e18, 2000e6, 5e14))
+    assert np.isclose(d.result.sum(), 10 + .0005 * 2010, atol=1e-3)
+    # The protocol keeps a quarter of the fee.
+    d = day(prices=prices, own_steps=one_trade(1, 2000e6, 1e18, 1e6), fee_protocol=68)
+    assert np.isclose(d.result.sum(), -9.25, atol=1e-3)
