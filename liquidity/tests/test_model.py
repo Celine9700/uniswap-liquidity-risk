@@ -60,3 +60,20 @@ def test_share_is_diluted_and_range_is_respected():
 
 def test_position_is_worth_its_capital():
     d = day()
+    # Equal parts at the centre, up to the small asymmetry of a percentage range.
+    assert d.eth[0] * 2000 == pytest.approx(500_000, rel=0.03)
+
+
+def test_signals_take_effect_late_and_hold():
+    signal = np.array([0, -1, 0, 0, 1, 0, 0, 0])
+    assert model.follow(signal, 2).tolist() == [True, True, True, False, False, False, True, True]
+    assert model.follow(signal, 1).tolist() == [True, True, False, False, False, True, True, True]
+
+
+def test_costs_of_leaving_and_returning(monkeypatch):
+    d = day()
+    d.result[:] = 1.0
+    d.switch_usd[:] = 3.0
+    d.price[:] = 2000.0
+    d.eth[:] = 250.0
+    d.eth[20:] = 240.0
