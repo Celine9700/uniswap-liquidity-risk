@@ -43,3 +43,20 @@ def test_one_trade_by_hand():
     # The protocol keeps a quarter of the fee.
     d = day(prices=prices, own_steps=one_trade(1, 2000e6, 1e18, 1e6), fee_protocol=68)
     assert np.isclose(d.result.sum(), -9.25, atol=1e-3)
+
+
+def test_share_is_diluted_and_range_is_respected():
+    full = day(own_steps=one_trade(1, 2000e6, 0, 0)).result.sum()
+    own = model.POSITION["capital_usd"]
+    big = one_trade(1, 2000e6, 0, 0, liquidity=1e30)
+    assert full == pytest.approx(2000, rel=1e-6) and day(own_steps=big).result.sum() < 1e-3 and own > 0
+    outside = one_trade(1, 2000e6, 0, 0)
+    first = {k: v.copy() for k, v in outside.items()}
+    first["block"][0] = 101
+    outside["price_from"][0] = outside["price_to"][0] = ROOT * 1.05  # more than 5% away in price
+    both = {k: np.concatenate([first[k], outside[k]]) for k in first}
+    assert np.flatnonzero(day(own_steps=both).result).tolist() == [1]
+
+
+def test_position_is_worth_its_capital():
+    d = day()
