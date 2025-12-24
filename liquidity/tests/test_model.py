@@ -105,3 +105,18 @@ def test_the_future_cannot_change_a_decision():
             s["amount_in"][cut + 1:] *= 3
         return s
     walk = rng.normal(0, 1, n)
+    for markout in (12, 60, 300):
+        x, y = (day(prices=p, own_steps=steps(c), markout=markout) for p, c in ((a, False), (b, True)))
+        assert np.array_equal(x.x[:cut + 1], y.x[:cut + 1]), markout
+        assert not np.array_equal(x.x[cut + 1:], y.x[cut + 1:])
+
+
+def test_assumed_block_times_are_never_late():
+    rng = np.random.default_rng(3)
+    for _ in range(300):
+        n = 40
+        true = START + 11 + 12 * (np.arange(n) + np.cumsum(rng.random(n) < .2))  # some slots are empty, also the first
+        shown = np.flatnonzero(rng.random(n) < rng.choice([.05, .3])).tolist() or [n - 1]
+        content = {"first_block": 7, "end_block": 7 + n, "events": [[7 + i, 0, int(true[i]), "swap"] for i in shown]}
+        assumed = model.block_times(content, START)
+        assert (assumed <= true).all() and (assumed[shown] == true[shown]).all() and assumed[0] >= START
