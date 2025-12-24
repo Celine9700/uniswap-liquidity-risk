@@ -120,3 +120,22 @@ def test_assumed_block_times_are_never_late():
         content = {"first_block": 7, "end_block": 7 + n, "events": [[7 + i, 0, int(true[i]), "swap"] for i in shown]}
         assumed = model.block_times(content, START)
         assert (assumed <= true).all() and (assumed[shown] == true[shown]).all() and assumed[0] >= START
+
+
+def test_an_empty_slot_before_the_first_event():
+    content = {"first_block": 0, "end_block": 3, "events": [[2, 0, START + 47, "swap"]]}  # true times 11, 23, 47 or 11, 35, 47
+    assert (model.block_times(content, START) - START).tolist() == [0, 12, 47]
+
+
+def test_impossible_block_times_are_refused():
+    for event in ([1, 0, START + 5, "swap"], [0, 0, START - 1, "swap"]):  # 5 s after the first block, and before the day
+        with pytest.raises(ValueError):
+            model.block_times({"first_block": 0, "end_block": 2, "events": [event]}, START)
+
+
+@pytest.mark.parametrize("markout", [12, 60, 300])
+def test_training_labels_use_no_price_from_the_next_day(markout):
+    n = 7200
+    second = np.arange(START - 4000, START + 86400 + 400)
+    trades = {k: np.concatenate([one_trade(1, 2000e6, 1e18, 0)[k]] * 40) for k in one_trade(1, 0, 0, 0)}
+    trades["block"], trades["swap"] = 100.0 + np.arange(n - 40, n), np.arange(40.0)
