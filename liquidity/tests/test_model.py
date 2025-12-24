@@ -91,3 +91,17 @@ def test_the_future_cannot_change_a_decision():
     a = 2000 * np.exp(np.cumsum(np.random.default_rng(1).normal(0, 2e-5, len(second))))
     b = a.copy()
     later = second > START + 12 * cut + 4
+    b[later] *= 1.02
+    rng = np.random.default_rng(2)
+
+    def steps(changed):
+        s = {k: v.copy() for k, v in dict(
+            block=np.arange(n) + 100.0, time=START + 12.0 * np.arange(n), swap=np.arange(n) * 1.0,
+            zero_for_one=np.tile([1.0, 0.0], n // 2), price_from=np.full(n, ROOT), price_to=ROOT * (1 + 1e-4 * walk),
+            liquidity=np.full(n, 1e19), amount_in=np.tile([2000e6, 1e18], n // 2), amount_out=np.tile([1e18, 2000e6], n // 2),
+            fee=np.tile([1e6, 5e14], n // 2), log_index=np.zeros(n)).items()}
+        if changed:
+            s["price_to"][cut + 1:] *= 1.01
+            s["amount_in"][cut + 1:] *= 3
+        return s
+    walk = rng.normal(0, 1, n)
