@@ -77,3 +77,17 @@ def test_costs_of_leaving_and_returning(monkeypatch):
     d.price[:] = 2000.0
     d.eth[:] = 250.0
     d.eth[20:] = 240.0
+    inside = np.ones(len(d.result), bool)
+    inside[10:30] = False
+    monkeypatch.setattr(model, "states", lambda *a: inside)
+    r = model.account(d, "ridge", {})
+    assert r["switches"] == 2 and r["gas"] == 6 and r["rebalance"] == pytest.approx(10 * 2000 / 1e4)
+    assert r["net"] == pytest.approx(len(d.result) - 20 - 6 - 2)
+
+
+def test_the_future_cannot_change_a_decision():
+    n, cut = 2000, 1000
+    second = np.arange(START - 4000, START + 12 * n + 400)
+    a = 2000 * np.exp(np.cumsum(np.random.default_rng(1).normal(0, 2e-5, len(second))))
+    b = a.copy()
+    later = second > START + 12 * cut + 4
