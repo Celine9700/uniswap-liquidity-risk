@@ -154,3 +154,20 @@ def test_protocol_cut_starts_at_its_place_in_the_block():
     assert earned(105, 3, 68) == pytest.approx(1.75)  # between the two trades
     assert earned(105, 0, 68) == pytest.approx(1.5)
     assert earned(105, 9, 68) == pytest.approx(2)
+    assert earned(104, 9, 68) == pytest.approx(1.5)
+
+
+def test_ridge_ignores_a_constant_feature():
+    y = np.arange(50.0)
+    for constant in (0.0, 0.1, 1e6):
+        x = np.column_stack([np.full(50, constant), y])
+        got = model.Ridge(0.01).fit(x, y).predict(x)
+        assert np.isfinite(got).all() and np.allclose(got, model.Ridge(0.01).fit(x[:, 1:], y).predict(x[:, 1:]))
+        assert np.isfinite(model.Ridge(0.01).fit(x, y).predict(x + [[1, 0]])).all()  # it may vary later
+
+
+def test_ridge_steps_aside_only_when_losses_are_predictable():
+    def built(seed, predictable):
+        d = day(6000, seed)
+        rng = np.random.default_rng(seed + 100)
+        bad = np.repeat(rng.random(60) < .4, 100)
