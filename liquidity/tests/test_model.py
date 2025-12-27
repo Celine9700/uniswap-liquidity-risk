@@ -139,3 +139,18 @@ def test_training_labels_use_no_price_from_the_next_day(markout):
     second = np.arange(START - 4000, START + 86400 + 400)
     trades = {k: np.concatenate([one_trade(1, 2000e6, 1e18, 0)[k]] * 40) for k in one_trade(1, 0, 0, 0)}
     trades["block"], trades["swap"] = 100.0 + np.arange(n - 40, n), np.arange(40.0)
+    trades["time"] = START + 12.0 * np.arange(n - 40, n) + 11  # the last trade is one second before midnight
+    a, b = (day(n, prices=np.where(second > START + 86400, later, 2000.0), own_steps=trades, markout=markout, offset=11)
+            for later in (2000.0, 2500.0))
+    assert np.array_equal(a.complete, b.complete) and a.complete.any()
+    assert np.array_equal(a.y[a.complete], b.y[b.complete])
+    assert not np.array_equal(a.y, b.y), "the test must include trades that do reach the next day"
+
+
+def test_protocol_cut_starts_at_its_place_in_the_block():
+    first, second = one_trade(1, 0, 0, 1e6, log_index=1), one_trade(1, 0, 0, 1e6, log_index=5)
+    both = {k: np.concatenate([first[k], second[k]]) for k in first}
+    earned = lambda *change: day(own_steps=both, changes=[change]).result.sum()
+    assert earned(105, 3, 68) == pytest.approx(1.75)  # between the two trades
+    assert earned(105, 0, 68) == pytest.approx(1.5)
+    assert earned(105, 9, 68) == pytest.approx(2)
