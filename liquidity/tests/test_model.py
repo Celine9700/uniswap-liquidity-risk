@@ -171,3 +171,16 @@ def test_ridge_steps_aside_only_when_losses_are_predictable():
         d = day(6000, seed)
         rng = np.random.default_rng(seed + 100)
         bad = np.repeat(rng.random(60) < .4, 100)
+        d.result = np.where(bad, -4.0, 4.0) + rng.normal(0, 5, 6000)
+        shown = bad if predictable else np.repeat(rng.random(60) < .4, 100)
+        d.x = np.column_stack([shown + rng.normal(0, .05, 6000)] + [rng.normal(size=6000) for _ in model.FEATURES[1:]])
+        total = np.concatenate([[0], np.cumsum(d.result)]) * 1e4 / d.capital
+        i = np.arange(6000) + d.effective
+        d.y = total[np.minimum(i + model.HORIZON, 6000)] - total[np.minimum(i, 6000)]
+        return d
+    for predictable in (True, False):
+        days = [built(s, predictable) for s in range(6)]
+        chosen, _ = model.choose(days[:3], days[3:4])
+        result = model.primary(model.score(days[4:], chosen), "always_in", block=1)
+        gain = result["ridge_minus_baseline_usd_per_day"]
+        assert gain > 3000 if predictable else gain < 300
