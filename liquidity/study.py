@@ -4,3 +4,9 @@
   python study.py develop                         fit and choose settings on the development days
   python study.py freeze                          lock code, protocol, data and models
   python study.py holdout                         open the locked days, once
+  python study.py secondary                       delay, markout, size and second-pool checks
+"""
+import csv
+from datetime import UTC, datetime, timedelta
+import hashlib
+import io
