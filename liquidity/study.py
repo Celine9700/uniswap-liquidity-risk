@@ -24,3 +24,13 @@ import pool
 
 REPORTS = collect.HERE / "reports"
 CACHE = collect.CACHE
+PROTOCOL = collect.PROTOCOL
+MODELS = CACHE / "models.pickle"
+
+
+def save(name, value):
+    REPORTS.mkdir(exist_ok=True)
+    (REPORTS / name).write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
+
+
+def read(name):
