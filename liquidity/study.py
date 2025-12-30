@@ -17,3 +17,10 @@ import urllib.request
 import zipfile
 
 import numpy as np
+
+import collect
+import model
+import pool
+
+REPORTS = collect.HERE / "reports"
+CACHE = collect.CACHE
