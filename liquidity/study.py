@@ -47,3 +47,9 @@ def prices(day):
         if hashlib.sha256(raw).hexdigest() != published:
             raise ValueError(f"{url} does not match its checksum")
         z = zipfile.ZipFile(io.BytesIO(raw))
+        rows = [(int(r[0]) // 1_000_000 + 1, float(r[4]), float(r[5]), float(r[9]))
+                for r in csv.reader(io.TextIOWrapper(z.open(z.namelist()[0])))]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(path, second=np.array([r[0] for r in rows]), rows=np.array([r[1:] for r in rows]))
+    with np.load(path) as z:
+        return z["second"], z["rows"]
