@@ -42,3 +42,8 @@ def prices(day):
     path = CACHE / "binance" / f"{day}.npz"
     if not path.exists():
         url = f"https://data.binance.vision/data/spot/daily/klines/ETHUSDC/1s/ETHUSDC-1s-{day}.zip"
+        raw = urllib.request.urlopen(url, timeout=120).read()
+        published = urllib.request.urlopen(url + ".CHECKSUM", timeout=60).read().split()[0].decode()
+        if hashlib.sha256(raw).hexdigest() != published:
+            raise ValueError(f"{url} does not match its checksum")
+        z = zipfile.ZipFile(io.BytesIO(raw))
