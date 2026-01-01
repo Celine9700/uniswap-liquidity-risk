@@ -34,3 +34,11 @@ def save(name, value):
 
 
 def read(name):
+    return json.loads((REPORTS / name).read_text(encoding="utf-8"))
+
+
+def prices(day):
+    """Second-by-second Binance ETHUSDC closes, indexed by the second at which each became known."""
+    path = CACHE / "binance" / f"{day}.npz"
+    if not path.exists():
+        url = f"https://data.binance.vision/data/spot/daily/klines/ETHUSDC/1s/ETHUSDC-1s-{day}.zip"
