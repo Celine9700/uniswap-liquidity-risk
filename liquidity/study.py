@@ -53,3 +53,11 @@ def prices(day):
         np.savez_compressed(path, second=np.array([r[0] for r in rows]), rows=np.array([r[1:] for r in rows]))
     with np.load(path) as z:
         return z["second"], z["rows"]
+
+
+def verify(pool_name, segment):
+    definition, days = PROTOCOL["pools"][pool_name], collect.segment(segment)
+    folder = CACHE / pool_name
+    start, end = (collect.read(folder / f"{segment}-{k}.json.gz") for k in ("start", "end"))
+    content = pool.load(pool_name, days)
+    for a, b in zip(content, content[1:]):
