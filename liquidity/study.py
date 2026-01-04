@@ -61,3 +61,9 @@ def verify(pool_name, segment):
     start, end = (collect.read(folder / f"{segment}-{k}.json.gz") for k in ("start", "end"))
     content = pool.load(pool_name, days)
     for a, b in zip(content, content[1:]):
+        if a["end_block"] != b["first_block"]:
+            raise ValueError("Days are not contiguous")
+    steps, final, counts = pool.replay(definition, start, content)
+    wrong = pool.differences(final, end)
+    if wrong:
+        raise ValueError(f"The rebuilt pool differs from the chain: {wrong[:5]}")
