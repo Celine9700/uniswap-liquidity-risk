@@ -72,3 +72,11 @@ def verify(pool_name, segment):
               "ticks_checked_against_chain": len(end["ticks"]), "differences": 0}
     save(f"replay-{pool_name}-{segment}.json", report)
     print(json.dumps(report))
+
+
+def load(pool_name, segment, days=None, **options):
+    everything = collect.segment(segment)
+    start = collect.read(CACHE / pool_name / f"{segment}-start.json.gz")
+    with np.load(CACHE / pool_name / f"{segment}-steps.npz") as z:
+        steps = {k: z[k] for k in z.files}
+    out, protocol_fee = [], start["fee_protocol"]
