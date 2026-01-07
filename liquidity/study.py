@@ -86,3 +86,8 @@ def load(pool_name, segment, days=None, **options):
         if days is None or day in days:
             before, today, after = (prices((day + timedelta(k)).date().isoformat()) for k in (-1, 0, 1))
             quotes = np.concatenate([before[0], today[0], after[0]]), np.concatenate([before[1], today[1], after[1]])
+            chosen = (steps["block"] >= content["first_block"]) & (steps["block"] < content["end_block"])
+            out.append(model.Day(day.date().isoformat(), int(day.timestamp()), PROTOCOL["pools"][pool_name], content,
+                                 {k: v[chosen] for k, v in steps.items()}, quotes, protocol_fee, changes, **options))
+        if changes:
+            protocol_fee = changes[-1][2]
