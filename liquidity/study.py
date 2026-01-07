@@ -80,3 +80,9 @@ def load(pool_name, segment, days=None, **options):
     with np.load(CACHE / pool_name / f"{segment}-steps.npz") as z:
         steps = {k: z[k] for k in z.files}
     out, protocol_fee = [], start["fee_protocol"]
+    for day in everything:
+        content = collect.read(CACHE / pool_name / f"{day.date()}.json.gz")
+        changes = [(e[0], e[1], int(e[4])) for e in content["events"] if e[3] == "protocol"]
+        if days is None or day in days:
+            before, today, after = (prices((day + timedelta(k)).date().isoformat()) for k in (-1, 0, 1))
+            quotes = np.concatenate([before[0], today[0], after[0]]), np.concatenate([before[1], today[1], after[1]])
