@@ -67,3 +67,8 @@ def verify(pool_name, segment):
     wrong = pool.differences(final, end)
     if wrong:
         raise ValueError(f"The rebuilt pool differs from the chain: {wrong[:5]}")
+    np.savez_compressed(folder / f"{segment}-steps.npz", **steps)
+    report = {"pool": pool_name, "days": len(days), "blocks": content[-1]["end_block"] - content[0]["first_block"], **counts,
+              "ticks_checked_against_chain": len(end["ticks"]), "differences": 0}
+    save(f"replay-{pool_name}-{segment}.json", report)
+    print(json.dumps(report))
