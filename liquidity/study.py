@@ -91,3 +91,13 @@ def load(pool_name, segment, days=None, **options):
                                  {k: v[chosen] for k, v in steps.items()}, quotes, protocol_fee, changes, **options))
         if changes:
             protocol_fee = changes[-1][2]
+    return out
+
+
+def fingerprint():
+    files = ["protocol.json", "collect.py", "pool.py", "model.py", "study.py", "cpp/u256.hpp", "cpp/pool.hpp", "cpp/replay.cpp"]
+    return {f: hashlib.sha256((collect.HERE / f).read_bytes().replace(b"\r\n", b"\n")).hexdigest() for f in files}
+
+
+def development_data():
+    """Digests of the pool events, starting state and Binance prices behind the fitted models."""
