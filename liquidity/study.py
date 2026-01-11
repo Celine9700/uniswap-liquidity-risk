@@ -114,3 +114,11 @@ def develop():
         raise SystemExit("The study is frozen.")
     train, validation = (load("main", "dev", collect.dates(k)) for k in ("train", "validation"))
     chosen, log = model.choose(train, validation)
+    report = {"trials": log, "settings": {k: v["setting"] for k, v in chosen.items()},
+              "training": model.score(train, chosen), "validation": model.score(validation, chosen)}
+    save("development.json", report)
+    MODELS.write_bytes(pickle.dumps(chosen))
+    show(report["validation"], "Validation, used for selection")
+
+
+def freeze():
