@@ -101,3 +101,9 @@ def fingerprint():
 
 def development_data():
     """Digests of the pool events, starting state and Binance prices behind the fitted models."""
+    days = collect.segment("dev")
+    around = [(d + timedelta(k)).date().isoformat() for d in (days[0], days[-1]) for k in (-1, 1)]
+    names = sorted({d.date().isoformat() for d in days} | set(around))
+    paths = [CACHE / "main" / f"{d.date()}.json.gz" for d in days] + [CACHE / "binance" / f"{n}.npz" for n in names]
+    paths += [CACHE / "main" / f"dev-{n}" for n in ("start.json.gz", "end.json.gz", "steps.npz")]
+    return {p.relative_to(CACHE).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
