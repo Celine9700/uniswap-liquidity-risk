@@ -107,3 +107,10 @@ def development_data():
     paths = [CACHE / "main" / f"{d.date()}.json.gz" for d in days] + [CACHE / "binance" / f"{n}.npz" for n in names]
     paths += [CACHE / "main" / f"dev-{n}" for n in ("start.json.gz", "end.json.gz", "steps.npz")]
     return {p.relative_to(CACHE).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+
+
+def develop():
+    if (REPORTS / "frozen.json").exists():
+        raise SystemExit("The study is frozen.")
+    train, validation = (load("main", "dev", collect.dates(k)) for k in ("train", "validation"))
+    chosen, log = model.choose(train, validation)
