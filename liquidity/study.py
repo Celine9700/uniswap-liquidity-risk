@@ -122,3 +122,11 @@ def develop():
 
 
 def freeze():
+    if (REPORTS / "frozen.json").exists():
+        raise SystemExit("Already frozen.")
+    save("frozen.json", {"frozen_utc": datetime.now(UTC).isoformat(timespec="seconds"), "files": fingerprint(),
+                         "development_data": development_data(), "models": hashlib.sha256(MODELS.read_bytes()).hexdigest(),
+                         "baseline": model.better_baseline(read("development.json")["validation"])})
+
+
+def frozen():
