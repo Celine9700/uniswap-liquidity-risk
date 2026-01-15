@@ -130,3 +130,9 @@ def freeze():
 
 
 def frozen():
+    if not (REPORTS / "frozen.json").exists():
+        raise SystemExit("Freeze the study first.")
+    lock = read("frozen.json")
+    raw = MODELS.read_bytes()
+    if lock["files"] != fingerprint() or lock["models"] != hashlib.sha256(raw).hexdigest():
+        raise SystemExit("Code, protocol or models changed since the freeze.")
