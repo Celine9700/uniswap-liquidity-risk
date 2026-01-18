@@ -143,3 +143,11 @@ def holdout():
     lock, chosen = frozen()
     if (REPORTS / "holdout.json").exists():
         raise SystemExit("The holdout was already opened. It is evaluated once.")
+    report = model.score(load("main", "holdout"), chosen)
+    report["primary"] = model.primary(report, lock["baseline"])
+    save("holdout.json", {"opened_utc": datetime.now(UTC).isoformat(timespec="seconds"), **report})
+    show(report, "Held-out days")
+    print("  primary:", json.dumps(report["primary"]))
+
+
+def secondary():
