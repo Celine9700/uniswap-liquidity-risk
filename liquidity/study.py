@@ -136,3 +136,10 @@ def frozen():
     raw = MODELS.read_bytes()
     if lock["files"] != fingerprint() or lock["models"] != hashlib.sha256(raw).hexdigest():
         raise SystemExit("Code, protocol or models changed since the freeze.")
+    return lock, pickle.loads(raw)  # a file this program wrote, checked against the lock
+
+
+def holdout():
+    lock, chosen = frozen()
+    if (REPORTS / "holdout.json").exists():
+        raise SystemExit("The holdout was already opened. It is evaluated once.")
