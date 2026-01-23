@@ -157,3 +157,8 @@ def secondary():
     p, d = PROTOCOL["position"]["capital_usd"], PROTOCOL["decision"]
     cases = {f"effective {k} blocks later": dict(effective=k) for k in d["effective_sensitivity"]}
     cases |= {f"valued after {k} s": dict(markout=k) for k in PROTOCOL["accounting"]["markout_sensitivity_seconds"]}
+    cases |= {f"capital {c:,}": dict(capital=c) for c in (p // 10, p * 10)}
+    out = {}
+    for name, options in cases.items():
+        out[name] = model.score(load("main", "holdout", **options), chosen)
+        out[name]["primary"] = model.primary(out[name], lock["baseline"])
