@@ -162,3 +162,11 @@ def secondary():
     for name, options in cases.items():
         out[name] = model.score(load("main", "holdout", **options), chosen)
         out[name]["primary"] = model.primary(out[name], lock["baseline"])
+        print(name, out[name]["primary"], flush=True)
+    out["second pool"] = model.score(load("transfer", "holdout"), chosen)
+    out["second pool"]["primary"] = model.primary(out["second pool"], lock["baseline"])
+    print("second pool", out["second pool"]["primary"])
+    save("secondary.json", out)
+
+
+def show(report, title):
