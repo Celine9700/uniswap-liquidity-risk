@@ -170,3 +170,11 @@ def secondary():
 
 
 def show(report, title):
+    print(title, "- dollars per day")
+    for name, r in report["policies"].items():
+        print(f"  {name:16} {r['mean_usd']:9.2f}   worst day {r['worst_day_usd']:9.2f}   time in {r['share_in']:.2f}   "
+              f"switches {r['switches_per_day']:.1f}   gas {r['gas_usd']:.2f}")
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
