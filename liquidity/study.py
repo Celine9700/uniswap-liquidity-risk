@@ -151,3 +151,9 @@ def holdout():
 
 
 def secondary():
+    lock, chosen = frozen()
+    if not (REPORTS / "holdout.json").exists():
+        raise SystemExit("Open the primary holdout result first.")
+    p, d = PROTOCOL["position"]["capital_usd"], PROTOCOL["decision"]
+    cases = {f"effective {k} blocks later": dict(effective=k) for k in d["effective_sensitivity"]}
+    cases |= {f"valued after {k} s": dict(markout=k) for k in PROTOCOL["accounting"]["markout_sensitivity_seconds"]}
