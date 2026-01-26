@@ -178,3 +178,9 @@ def show(report, title):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    if len(args) in (2, 3) and args[0] == "verify" and args[1] in ("dev", "holdout"):
+        verify(args[2] if len(args) == 3 else "main", args[1])
+    elif len(args) == 1 and args[0] in ("develop", "freeze", "holdout", "secondary"):
+        globals()[args[0]]()
+    else:
+        raise SystemExit(__doc__)
