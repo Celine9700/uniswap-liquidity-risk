@@ -19,3 +19,26 @@
       "policy": "volatility_rule",
       "setting": 0.9,
       "validation_usd_per_day": -296.92977880369574
+    },
+    {
+      "policy": "volatility_rule",
+      "setting": 0.95,
+      "validation_usd_per_day": -356.61421566692917
+    },
+    {
+      "policy": "ridge",
+      "setting": 1.0,
+      "validation_usd_per_day": -21.890364144614086
+    },
+    {
+      "policy": "ridge",
+      "setting": 0.01,
+      "validation_usd_per_day": -127.02513703367994
+    },
+    {
+      "policy": "ridge",
+      "setting": 0.0001,
+      "validation_usd_per_day": -131.30936599773017
+    },
+    {
+      "policy": "boosted_trees",
