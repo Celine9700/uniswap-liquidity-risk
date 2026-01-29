@@ -42,3 +42,22 @@
     },
     {
       "policy": "boosted_trees",
+      "setting": 100,
+      "validation_usd_per_day": -0.768856424075543
+    },
+    {
+      "policy": "boosted_trees",
+      "setting": 300,
+      "validation_usd_per_day": -66.59674728037507
+    }
+  ],
+  "settings": {
+    "volatility_rule": 0.5,
+    "ridge": 1.0,
+    "boosted_trees": 100
+  },
+  "training": {
+    "days": [
+      "2026-09-15",
+      "2026-09-16",
+      "2026-09-17",
