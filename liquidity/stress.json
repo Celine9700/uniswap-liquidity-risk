@@ -4,3 +4,8 @@
   "vault": {"value_usd": 20000000, "cash_share": 0.1, "rest": "ETH, sold only through this pool"},
   "request": "a share of all vault units redeemed at once, owed at the price the vault's oracle shows",
   "withdrawn_share": [0.1, 0.3, 0.6],
+  "eth_price_change": [0.0, -0.1, -0.3],
+  "pool_depth_kept": [1.0, 0.5, 0.1],
+  "order_of_events": "the price changes, other providers withdraw liquidity, arbitrage moves the pool to the new price, then the vault pays from cash and sells ETH for the rest",
+  "slippage_limit": 0.02,
+  "methods": {"at_once": {"sales": 1, "minutes_between": 0}, "staged": {"sales": 6, "minutes_between": 10}},
