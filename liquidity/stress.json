@@ -15,3 +15,5 @@
   "extra": {"case": {"withdrawn_share": 0.3, "eth_price_change": -0.1, "pool_depth_kept": 0.5},
             "changes": {"stale oracle": {"stale_oracle": true}, "half recovery": {"recovery": 0.5}, "price falls 5% more in the hour": {"further_fall": -0.05},
                         "all three": {"stale_oracle": true, "recovery": 0.5, "further_fall": -0.05}}},
+  "gas": {"units_per_sale": 180000, "gwei": 50}
+}
