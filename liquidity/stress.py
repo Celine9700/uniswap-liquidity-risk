@@ -4,3 +4,10 @@
 
 Trades use the exact pool arithmetic of the replay. The vault and the shocks are invented.
 """
+import itertools
+import json
+from math import isqrt
+import subprocess
+import sys
+
+import collect
