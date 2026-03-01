@@ -11,3 +11,11 @@ import subprocess
 import sys
 
 import collect
+import pool
+
+SCENARIOS = json.loads((collect.HERE / "stress.json").read_text(encoding="utf-8"))
+SAMPLE = collect.HERE / "tests" / "sample.json.gz"
+USDC, ETH = 10**6, 10**18
+
+
+def root_at(price):
