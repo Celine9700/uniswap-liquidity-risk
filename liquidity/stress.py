@@ -19,3 +19,12 @@ USDC, ETH = 10**6, 10**18
 
 
 def root_at(price):
+    """The pool's square-root price for an ETH price in dollars. It rises as ETH falls."""
+    return isqrt(round(10**12 * 2**64 / price) << 128)
+
+
+def price_at(root):
+    return 1e12 / (root / 2**96) ** 2
+
+
+class Pool:
