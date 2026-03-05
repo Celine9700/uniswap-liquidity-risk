@@ -28,3 +28,10 @@ def price_at(root):
 
 
 class Pool:
+    """A running copy of the C++ pool that can be asked to trade."""
+
+    def __init__(self, state, definition=collect.PROTOCOL["pools"]["main"]):
+        self.process = subprocess.Popen([pool.program("quote")], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+        self.root = int(state["sqrt_price"])
+        self.ask(f"pool {definition['fee_ppm']} {definition['tick_spacing']} {state['sqrt_price']} {state['tick']} {state['liquidity']}")
+        for tick, net, gross in state["ticks"]:
