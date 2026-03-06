@@ -49,3 +49,9 @@ class Pool:
         self.process.stdin.write(line + "\n")
         self.process.stdin.flush()
         reply = self.process.stdout.readline().strip()
+        if not reply or reply.startswith("error"):
+            raise RuntimeError(reply or "the pool program stopped")
+        return reply
+
+    def trade(self, line):
+        paid, got, root, _ = map(int, self.ask(line).split())
