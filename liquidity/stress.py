@@ -35,3 +35,10 @@ class Pool:
         self.root = int(state["sqrt_price"])
         self.ask(f"pool {definition['fee_ppm']} {definition['tick_spacing']} {state['sqrt_price']} {state['tick']} {state['liquidity']}")
         for tick, net, gross in state["ticks"]:
+            self.process.stdin.write(f"tick {tick} {net} {gross}\n")
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.process.stdin.close()
