@@ -42,3 +42,10 @@ class Pool:
 
     def __exit__(self, *_):
         self.process.stdin.close()
+        self.process.wait()
+        self.process.stdout.close()
+
+    def ask(self, line):
+        self.process.stdin.write(line + "\n")
+        self.process.stdin.flush()
+        reply = self.process.stdout.readline().strip()
