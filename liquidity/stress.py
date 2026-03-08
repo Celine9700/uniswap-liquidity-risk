@@ -55,3 +55,10 @@ class Pool:
 
     def trade(self, line):
         paid, got, root, _ = map(int, self.ask(line).split())
+        self.root = root
+        return paid, got
+
+    def keep_depth(self, share):
+        self.ask(f"depth {round(share * 1e6)}")
+
+    def move(self, price):
