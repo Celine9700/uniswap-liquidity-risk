@@ -62,3 +62,10 @@ class Pool:
         self.ask(f"depth {round(share * 1e6)}")
 
     def move(self, price):
+        self.trade(f"move {root_at(price)}")
+
+    def sell_eth(self, want_usdc, have_eth, lowest):
+        """Sell ETH until `want_usdc` is raised, the ETH runs out or the pool price reaches `lowest`. Raw units."""
+        limit = max(root_at(lowest), self.root)
+        if want_usdc <= 0 or have_eth <= 0:
+            return 0, 0
