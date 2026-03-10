@@ -1,0 +1,19 @@
+{
+  "status": "Simulation. The pool is real, the vault, the shocks and the withdrawals are invented.",
+  "pool": "Uniswap v3 USDC/WETH 0.05% on Ethereum, liquidity at every price as stored on the blockchain at the end of the block in tests/sample.json.gz",
+  "vault": {"value_usd": 20000000, "cash_share": 0.1, "rest": "ETH, sold only through this pool"},
+  "request": "a share of all vault units redeemed at once, owed at the price the vault's oracle shows",
+  "withdrawn_share": [0.1, 0.3, 0.6],
+  "eth_price_change": [0.0, -0.1, -0.3],
+  "pool_depth_kept": [1.0, 0.5, 0.1],
+  "order_of_events": "the price changes, other providers withdraw liquidity, arbitrage moves the pool to the new price, then the vault pays from cash and sells ETH for the rest",
+  "slippage_limit": 0.02,
+  "methods": {"at_once": {"sales": 1, "minutes_between": 0}, "staged": {"sales": 6, "minutes_between": 10}},
+  "staged_rule": "each sale raises an equal share of what is still owed. The last sale raises everything that is left",
+  "recovery": "share of the gap to the outside price that arbitrage closes between sales",
+  "base": {"stale_oracle": false, "recovery": 1.0, "further_fall": 0.0},
+  "extra": {"case": {"withdrawn_share": 0.3, "eth_price_change": -0.1, "pool_depth_kept": 0.5},
+            "changes": {"stale oracle": {"stale_oracle": true}, "half recovery": {"recovery": 0.5}, "price falls 5% more in the hour": {"further_fall": -0.05},
+                        "all three": {"stale_oracle": true, "recovery": 0.5, "further_fall": -0.05}}},
+  "gas": {"units_per_sale": 180000, "gwei": 50}
+}
