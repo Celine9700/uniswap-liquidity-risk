@@ -69,3 +69,8 @@ class Pool:
         limit = max(root_at(lowest), self.root)
         if want_usdc <= 0 or have_eth <= 0:
             return 0, 0
+        before = self.root
+        paid, got = self.trade(f"out 0 {want_usdc} {limit}")
+        if paid > have_eth:  # not enough ETH for that, so sell all of it
+            self.ask("undo")
+            self.root = before
