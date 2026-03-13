@@ -74,3 +74,11 @@ class Pool:
         if paid > have_eth:  # not enough ETH for that, so sell all of it
             self.ask("undo")
             self.root = before
+            paid, got = self.trade(f"in 0 {have_eth} {limit}")
+        return paid, got
+
+
+def withdraw(state, share, change, depth, method, stale_oracle, recovery, further_fall):
+    """One request, start to finish. Dollar amounts are floats, trades are exact integers."""
+    v, gas = SCENARIOS["vault"], SCENARIOS["gas"]
+    sales, gap = SCENARIOS["methods"][method]["sales"], SCENARIOS["methods"][method]["minutes_between"]
