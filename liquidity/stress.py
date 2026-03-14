@@ -92,3 +92,9 @@ def withdraw(state, share, change, depth, method, stale_oracle, recovery, furthe
     raised = sold = gas_usd = lost = 0.0
     finished, made = 0, 0
     with Pool(state) as p:
+        p.keep_depth(depth)
+        p.move(outside)
+        for i in range(sales):
+            if left <= 0 or eth <= 0:
+                break
+            if i:  # the outside price moves, and arbitrage closes part of the gap
