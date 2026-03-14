@@ -82,3 +82,8 @@ def withdraw(state, share, change, depth, method, stale_oracle, recovery, furthe
     """One request, start to finish. Dollar amounts are floats, trades are exact integers."""
     v, gas = SCENARIOS["vault"], SCENARIOS["gas"]
     sales, gap = SCENARIOS["methods"][method]["sales"], SCENARIOS["methods"][method]["minutes_between"]
+    old = price_at(int(state["sqrt_price"]))
+    outside = start = old * (1 + change)
+    cash, eth = round(v["value_usd"] * v["cash_share"] * USDC), round(v["value_usd"] * (1 - v["cash_share"]) / old * ETH)
+    true_value = cash / USDC + eth / ETH * start
+    owed = share * (cash / USDC + eth / ETH * (old if stale_oracle else start))
