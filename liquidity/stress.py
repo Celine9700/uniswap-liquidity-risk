@@ -98,3 +98,8 @@ def withdraw(state, share, change, depth, method, stale_oracle, recovery, furthe
             if left <= 0 or eth <= 0:
                 break
             if i:  # the outside price moves, and arbitrage closes part of the gap
+                outside = start * (1 + further_fall * i / (sales - 1))
+                now = price_at(p.root)
+                p.move(now + recovery * (outside - now))
+            want = -(-left // (sales - i))
+            paid, got = p.sell_eth(want, eth, outside * (1 - SCENARIOS["slippage_limit"]))
