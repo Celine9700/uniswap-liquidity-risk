@@ -87,3 +87,8 @@ def withdraw(state, share, change, depth, method, stale_oracle, recovery, furthe
     cash, eth = round(v["value_usd"] * v["cash_share"] * USDC), round(v["value_usd"] * (1 - v["cash_share"]) / old * ETH)
     true_value = cash / USDC + eth / ETH * start
     owed = share * (cash / USDC + eth / ETH * (old if stale_oracle else start))
+    from_cash = min(cash, round(owed * USDC))
+    left, cash = round(owed * USDC) - from_cash, cash - from_cash
+    raised = sold = gas_usd = lost = 0.0
+    finished, made = 0, 0
+    with Pool(state) as p:
