@@ -119,3 +119,11 @@ def withdraw(state, share, change, depth, method, stale_oracle, recovery, furthe
     fair = (1 - share) * (v["value_usd"] * v["cash_share"] + v["value_usd"] * (1 - v["cash_share"]) / old * outside)
     debt = left / USDC
     return {"withdrawn_share": share, "eth_price_change": change, "pool_depth_kept": depth, "method": method, "stale_oracle": stale_oracle,
+            "recovery": recovery, "further_fall": further_fall, "owed_usd": owed, "paid_usd": paid_out, "shortfall_usd": debt,
+            "paid_share": paid_out / owed, "from_cash_usd": from_cash / USDC, "eth_sold": sold, "raised_usd": raised,
+            "sale_cost_usd": lost, "sale_cost_bp": 1e4 * lost / (raised + lost) if raised else 0.0, "gas_usd": gas_usd, "sales": made,
+            "minutes_to_last_sale": finished, "value_before_usd": true_value,
+            "stayers_gain_usd": kept - debt - fair}  # the unpaid part is still owed, so it is not theirs
+
+
+def grid():
