@@ -103,3 +103,9 @@ def withdraw(state, share, change, depth, method, stale_oracle, recovery, furthe
                 p.move(now + recovery * (outside - now))
             want = -(-left // (sales - i))
             paid, got = p.sell_eth(want, eth, outside * (1 - SCENARIOS["slippage_limit"]))
+            if paid == 0:
+                continue
+            made += 1
+            gas_usd += gas["units_per_sale"] * gas["gwei"] * 1e-9 * outside
+            eth, left = eth - paid, left - got
+            raised, sold = raised + got / USDC, sold + paid / ETH
