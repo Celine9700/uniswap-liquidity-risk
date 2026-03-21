@@ -109,3 +109,8 @@ def withdraw(state, share, change, depth, method, stale_oracle, recovery, furthe
             gas_usd += gas["units_per_sale"] * gas["gwei"] * 1e-9 * outside
             eth, left = eth - paid, left - got
             raised, sold = raised + got / USDC, sold + paid / ETH
+            lost += paid / ETH * outside - got / USDC
+            finished = i * gap
+    paid_out = owed - left / USDC
+    # Those who stay hold what is left, valued for both methods at the price an hour later.
+    # Compare with their share of the vault if nobody had left.
