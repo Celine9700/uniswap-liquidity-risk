@@ -114,3 +114,8 @@ def withdraw(state, share, change, depth, method, stale_oracle, recovery, furthe
     paid_out = owed - left / USDC
     # Those who stay hold what is left, valued for both methods at the price an hour later.
     # Compare with their share of the vault if nobody had left.
+    outside = start * (1 + further_fall)
+    kept = cash / USDC + eth / ETH * outside - gas_usd
+    fair = (1 - share) * (v["value_usd"] * v["cash_share"] + v["value_usd"] * (1 - v["cash_share"]) / old * outside)
+    debt = left / USDC
+    return {"withdrawn_share": share, "eth_price_change": change, "pool_depth_kept": depth, "method": method, "stale_oracle": stale_oracle,
