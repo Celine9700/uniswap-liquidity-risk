@@ -127,3 +127,8 @@ def withdraw(state, share, change, depth, method, stale_oracle, recovery, furthe
 
 
 def grid():
+    s = SCENARIOS
+    for share, change, depth, method in itertools.product(s["withdrawn_share"], s["eth_price_change"], s["pool_depth_kept"], s["methods"]):
+        yield "grid", (share, change, depth, method), s["base"]
+    case = tuple(s["extra"]["case"][k] for k in ("withdrawn_share", "eth_price_change", "pool_depth_kept"))
+    for name, changes in {"base": {}, **s["extra"]["changes"]}.items():
