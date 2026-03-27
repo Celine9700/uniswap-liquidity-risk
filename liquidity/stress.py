@@ -145,3 +145,11 @@ def main():
     print(f"ETH {report['eth_price_usd']:.2f} at block {state['block']}")
     for r in rows:
         print(f"{r['case'][:22]:22} out {r['withdrawn_share']:.0%} price {r['eth_price_change']:+.0%} depth {r['pool_depth_kept']:.0%} {r['method']:8}"
+              f" owed {r['owed_usd'] / 1e6:6.2f}m paid {r['paid_share']:7.2%} cost {r['sale_cost_bp']:6.1f} bp  gas {r['gas_usd']:5.0f}"
+              f"  {r['minutes_to_last_sale']:3} min  stayers {r['stayers_gain_usd'] / 1e3:+9.1f}k")
+
+
+if __name__ == "__main__":
+    if sys.argv[1:]:
+        raise SystemExit(__doc__)
+    main()
