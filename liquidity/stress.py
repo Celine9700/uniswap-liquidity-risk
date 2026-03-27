@@ -140,3 +140,8 @@ def main():
     sample = collect.read(SAMPLE)
     state = sample["state"]
     rows = [{"case": name} | withdraw(state, *where, **options) for name, where, options in grid()]
+    report = {"status": SCENARIOS["status"], "block": state["block"], "date": sample["date"], "eth_price_usd": price_at(int(state["sqrt_price"])), "rows": rows}
+    (collect.HERE / "reports" / "stress.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    print(f"ETH {report['eth_price_usd']:.2f} at block {state['block']}")
+    for r in rows:
+        print(f"{r['case'][:22]:22} out {r['withdrawn_share']:.0%} price {r['eth_price_change']:+.0%} depth {r['pool_depth_kept']:.0%} {r['method']:8}"
