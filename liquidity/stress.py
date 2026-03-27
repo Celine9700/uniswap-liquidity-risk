@@ -132,3 +132,11 @@ def grid():
         yield "grid", (share, change, depth, method), s["base"]
     case = tuple(s["extra"]["case"][k] for k in ("withdrawn_share", "eth_price_change", "pool_depth_kept"))
     for name, changes in {"base": {}, **s["extra"]["changes"]}.items():
+        for method in s["methods"]:
+            yield name, (*case, method), s["base"] | changes
+
+
+def main():
+    sample = collect.read(SAMPLE)
+    state = sample["state"]
+    rows = [{"case": name} | withdraw(state, *where, **options) for name, where, options in grid()]
