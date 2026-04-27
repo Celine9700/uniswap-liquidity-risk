@@ -1510,3 +1510,35 @@
    "raised_usd": 448623.02046,
    "sale_cost_usd": 4797.068545236951,
    "sale_cost_bp": 105.79744174461457,
+   "gas_usd": 20.37232502893316,
+   "sales": 1,
+   "minutes_to_last_sale": 0,
+   "value_before_usd": 18200000.0,
+   "stayers_gain_usd": -765146.436420003
+  },
+  {
+   "case": "all three",
+   "withdrawn_share": 0.3,
+   "eth_price_change": -0.1,
+   "pool_depth_kept": 0.5,
+   "method": "staged",
+   "stale_oracle": true,
+   "recovery": 0.5,
+   "further_fall": -0.05,
+   "owed_usd": 6000000.0,
+   "paid_usd": 6000000.0,
+   "shortfall_usd": 0.0,
+   "paid_share": 1.0,
+   "from_cash_usd": 2000000.0,
+   "eth_sold": 1831.9339418003785,
+   "raised_usd": 4000000.0000000005,
+   "sale_cost_usd": 28317.000600781932,
+   "sale_cost_bp": 70.29486655732093,
+   "gas_usd": 119.178101419259,
+   "sales": 6,
+   "minutes_to_last_sale": 50,
+   "value_before_usd": 18200000.0,
+   "stayers_gain_usd": -722532.0680122431
+  }
+ ]
+}
