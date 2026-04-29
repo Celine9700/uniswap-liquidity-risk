@@ -6,3 +6,13 @@
 Each passage distinguishes the paper's evidence from our application to this
 project. BM25 scores rank lexical matches within this set only.
 """
+import argparse
+from collections import Counter
+import json
+import math
+from pathlib import Path
+import re
+
+
+SOURCES = Path(__file__).with_name("sources.json")
+TOPICS = ("liquidity", "methods")
