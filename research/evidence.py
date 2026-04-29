@@ -16,3 +16,15 @@ import re
 
 SOURCES = Path(__file__).with_name("sources.json")
 TOPICS = ("liquidity", "methods")
+STOP = set("a an and are as at be by can do does for from how in is it of on or the to what with".split())
+ALIASES = {"perp": "perpetual", "perps": "perpetual", "btc": "bitcoin",
+           "costs": "cost", "fees": "fee", "bounds": "bound", "markouts": "markout"}
+
+
+def tokens(text):
+    words = re.findall(r"\w+", text.casefold().replace("re-entry", "reentry"))
+    return [ALIASES.get(word, word) for word in words if word not in STOP]
+
+
+def search(query, *, topic=None, limit=5):
+    """Return matching sources in descending BM25 order, breaking ties by citation ID."""
