@@ -28,3 +28,12 @@ def tokens(text):
 
 def search(query, *, topic=None, limit=5):
     """Return matching sources in descending BM25 order, breaking ties by citation ID."""
+    if topic is not None and topic not in TOPICS:
+        raise ValueError("unknown topic")
+    if limit < 1:
+        raise ValueError("limit must be positive")
+    terms = sorted(set(tokens(query)))
+    if not terms:
+        return []
+
+    papers = json.loads(SOURCES.read_text(encoding="utf-8"))
