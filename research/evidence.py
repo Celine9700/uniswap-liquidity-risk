@@ -45,3 +45,11 @@ def search(query, *, topic=None, limit=5):
     # Estimate document frequencies across all papers so filtering keeps scores comparable.
     df = Counter(term for doc in docs for term in doc)
     n = len(docs)
+    average = sum(doc.total() for doc in docs) / n
+    k1, b = 1.2, 0.75
+    hits = []
+    for paper, doc in zip(papers, docs):
+        if topic and topic not in paper["topics"]:
+            continue
+        norm = k1 * (1 - b + b * doc.total() / average)
+        score = sum(math.log1p((n - df[t] + 0.5) / (df[t] + 0.5))
