@@ -37,3 +37,11 @@ def search(query, *, topic=None, limit=5):
         return []
 
     papers = json.loads(SOURCES.read_text(encoding="utf-8"))
+    fields = ("id", "title", "authors", "year", "venue", "evidence", "application", "limitation")
+    docs = []
+    for paper in papers:
+        parts = [str(paper[key]) for key in fields] + paper["topics"]
+        docs.append(Counter(tokens(" ".join(parts))))
+    # Estimate document frequencies across all papers so filtering keeps scores comparable.
+    df = Counter(term for doc in docs for term in doc)
+    n = len(docs)
