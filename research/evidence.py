@@ -53,3 +53,13 @@ def search(query, *, topic=None, limit=5):
             continue
         norm = k1 * (1 - b + b * doc.total() / average)
         score = sum(math.log1p((n - df[t] + 0.5) / (df[t] + 0.5))
+                    * doc[t] * (k1 + 1) / (doc[t] + norm) for t in terms if t in doc)
+        if score:
+            hits.append({**paper, "score": score})
+    return sorted(hits, key=lambda p: (-p["score"], p["id"]))[:limit]
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("query")
+    parser.add_argument("--topic", choices=TOPICS)
