@@ -5,3 +5,11 @@
       "liquidity"
     ],
     "title": "Strategic Liquidity Provision in Uniswap V3",
+    "authors": "Zhou Fan, Francisco Marmolejo-Cossio, Daniel Moroz, Michael Neuder, Rithvik Rao and David C. Parkes",
+    "year": 2023,
+    "venue": "Advances in Financial Technologies, LIPIcs 282, article 25",
+    "url": "https://doi.org/10.4230/LIPIcs.AFT.2023.25",
+    "location": "Sections 3.2 and 4",
+    "evidence": "The model lets a liquidity provider keep capital outside the pool or reset allocations across ranges. A proportional charge on redeployed capital represents gas and trading costs.",
+    "limitation": "A proportional reallocation charge differs from fixed gas per switch plus an inventory adjustment that depends on both exit and re-entry prices.",
+    "application": "Compare a delayed withdrawal rule with a simple range reset. Charge gas on both switches and measure how break-even capital varies with rebalance costs."
