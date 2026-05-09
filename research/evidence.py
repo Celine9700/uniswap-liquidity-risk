@@ -71,3 +71,11 @@ def main(argv=None):
     hits = search(args.query, topic=args.topic, limit=args.limit)
     if args.json:
         print(json.dumps(hits, indent=2))
+    elif not hits:
+        print("No matching passages in the local collection.")
+    else:
+        for p in hits:
+            print(f"[{p['id']}] {p['title']}  (BM25 {p['score']:.3f})")
+            print(f"{p['authors']} ({p['year']}). {p['venue']}. {p['location']}.")
+            print(p["url"])
+            print(f"  Evidence     {p['evidence']}")
