@@ -79,3 +79,9 @@ def main(argv=None):
             print(f"{p['authors']} ({p['year']}). {p['venue']}. {p['location']}.")
             print(p["url"])
             print(f"  Evidence     {p['evidence']}")
+            print(f"  Limitation   {p['limitation']}")
+            print(f"  Application  {p['application']}\n")
+
+
+if __name__ == "__main__":
+    main()
