@@ -24,3 +24,14 @@
     "year": 2025,
     "venue": "HAL working paper hal-05231633",
     "url": "https://hal.science/hal-05231633v2",
+    "location": "Abstract, version 2",
+    "evidence": "An optimal stopping model combines fee income with impermanent loss. The authors obtain range-specific exit decisions and show how discounting changes the incentive to withdraw.",
+    "limitation": "The stopping result concerns a liquidity burn under model assumptions. A repeated exit and re-entry strategy requires further decisions and costs.",
+    "application": "Include a single-exit policy alongside repeated switching to isolate the value of re-entry after a period outside the pool."
+  },
+  {
+    "id": "milionis-lvr",
+    "topics": [
+      "liquidity"
+    ],
+    "title": "Automated Market Making and Loss-Versus-Rebalancing",
