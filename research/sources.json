@@ -35,3 +35,10 @@
       "liquidity"
     ],
     "title": "Automated Market Making and Loss-Versus-Rebalancing",
+    "authors": "Jason Milionis, Ciamac C. Moallemi, Tim Roughgarden and Anthony Lee Zhang",
+    "year": 2026,
+    "venue": "arXiv working paper, version 6, originally 2022",
+    "url": "https://arxiv.org/abs/2208.06046v6",
+    "location": "Abstract and return decomposition",
+    "evidence": "The continuous-time AMM model separates exposure to market prices from fees net of adverse selection by arbitrageurs. Loss-versus-rebalancing (LVR) measures the cost relative to a rebalancing benchmark.",
+    "limitation": "Their Uniswap v2 example and theoretical benchmark do not identify the full wealth change of a concentrated Uniswap v3 position from a short markout.",
