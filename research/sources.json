@@ -13,3 +13,14 @@
     "evidence": "The model lets a liquidity provider keep capital outside the pool or reset allocations across ranges. A proportional charge on redeployed capital represents gas and trading costs.",
     "limitation": "A proportional reallocation charge differs from fixed gas per switch plus an inventory adjustment that depends on both exit and re-entry prices.",
     "application": "Compare a delayed withdrawal rule with a simple range reset. Charge gas on both switches and measure how break-even capital varies with rebalance costs."
+  },
+  {
+    "id": "agarwal-exit",
+    "topics": [
+      "liquidity"
+    ],
+    "title": "Optimal exit from Uniswap v3 and best expected return for a liquidity provider",
+    "authors": "Ankush Agarwal and Emmanuel Gobet",
+    "year": 2025,
+    "venue": "HAL working paper hal-05231633",
+    "url": "https://hal.science/hal-05231633v2",
