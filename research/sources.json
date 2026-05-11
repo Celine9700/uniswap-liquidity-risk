@@ -42,3 +42,14 @@
     "location": "Abstract and return decomposition",
     "evidence": "The continuous-time AMM model separates exposure to market prices from fees net of adverse selection by arbitrageurs. Loss-versus-rebalancing (LVR) measures the cost relative to a rebalancing benchmark.",
     "limitation": "Their Uniswap v2 example and theoretical benchmark do not identify the full wealth change of a concentrated Uniswap v3 position from a short markout.",
+    "application": "Label fees plus swap markouts less gas as a trading-flow measure. Track inventory, hedging and changes in terminal wealth separately before making profitability claims."
+  },
+  {
+    "id": "sadeghi-markouts",
+    "topics": [
+      "liquidity"
+    ],
+    "title": "Not All LPs Are Equal: The Active-Passive Gap in Automated Market Maker Liquidity Provision",
+    "authors": "Agathe Sadeghi, Dingyue Liu, Ciamac Moallemi, Xin Wan and Brian Zhu",
+    "year": 2026,
+    "venue": "arXiv preprint, version 2",
