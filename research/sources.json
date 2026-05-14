@@ -53,3 +53,13 @@
     "authors": "Agathe Sadeghi, Dingyue Liu, Ciamac Moallemi, Xin Wan and Brian Zhu",
     "year": 2026,
     "venue": "arXiv preprint, version 2",
+    "url": "https://arxiv.org/abs/2609.37963v2",
+    "location": "Abstract, active and passive LP benchmarks",
+    "evidence": "The authors match short-lived mints to burns and estimate passive liquidity returns using a marginal always-in-range LP. In concentrated Uniswap pools, passive markouts tend to trail aggregate pool performance.",
+    "limitation": "A historical active-passive gap can include advantages in transaction ordering. It cannot establish that a delayed public signal captures that gap.",
+    "application": "Report passive and finite-capital benchmarks with dilution. Compare active markouts across fee tiers and block delays while keeping the signal fixed."
+  },
+  {
+    "id": "likassi-toxicity",
+    "topics": [
+      "liquidity"
