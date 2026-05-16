@@ -63,3 +63,12 @@
     "id": "likassi-toxicity",
     "topics": [
       "liquidity"
+    ],
+    "title": "Toxicity-aware Reinforcement Learning for Liquidity Provisioning on Uniswap v3: A Systematic Ablation",
+    "authors": "Régis Likassi",
+    "year": 2026,
+    "venue": "SSRN preprint 6748740",
+    "url": "https://doi.org/10.2139/ssrn.6748740",
+    "location": "Abstract only",
+    "evidence": "An hourly WETH/USDC 0.05% experiment compares learned policies with and without toxicity features. The abstract reports improved tail performance for a swap-size signal and no significant mean improvement over the toxicity-blind policy.",
+    "limitation": "The reported range adjustments and episode-level CVaR concern hourly decisions. Their results leave block-level exit timing and re-entry costs open.",
