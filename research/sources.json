@@ -72,3 +72,14 @@
     "location": "Abstract only",
     "evidence": "An hourly WETH/USDC 0.05% experiment compares learned policies with and without toxicity features. The abstract reports improved tail performance for a swap-size signal and no significant mean improvement over the toxicity-blind policy.",
     "limitation": "The reported range adjustments and episode-level CVaR concern hourly decisions. Their results leave block-level exit timing and re-entry costs open.",
+    "application": "Compare a toxicity signal with a matched volatility-only rule. Estimate adverse selection, fees forgone and the loss tail on the same evaluation days."
+  },
+  {
+    "id": "brown-bounds",
+    "topics": [
+      "methods",
+      "liquidity"
+    ],
+    "title": "Information Relaxations and Duality in Stochastic Dynamic Programs",
+    "authors": "David B. Brown, James E. Smith and Peng Sun",
+    "year": 2010,
