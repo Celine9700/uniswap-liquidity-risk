@@ -19,3 +19,12 @@ class EvidenceTests(unittest.TestCase):
             with self.subTest(paper=p["id"]):
                 self.assertTrue(p["url"].startswith("https://"))
                 self.assertIsInstance(p["year"], int)
+                self.assertTrue(p["topics"] and set(p["topics"]) <= set(evidence.TOPICS))
+                for field in ("title", "authors", "venue", "location", "evidence", "limitation", "application"):
+                    self.assertTrue(p[field].strip())
+
+    def test_domain_queries(self):
+        for query, topic, top in [
+            ("Uniswap gas reset costs", "liquidity", "fan-reset"),
+            ("passive active markouts", "liquidity", "sadeghi-markouts"),
+            ("perfect foresight bounds", "methods", "brown-bounds"),
