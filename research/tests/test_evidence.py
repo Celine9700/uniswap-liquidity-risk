@@ -46,3 +46,12 @@ class EvidenceTests(unittest.TestCase):
         # Three equally long passages give identical length normalization.
         papers = json.loads(evidence.SOURCES.read_text(encoding="utf-8"))
         rows = [{**papers[0], "id": key, "title": title} for key, title in
+                [("zz", "xyz xyz"), ("bb", "xyz abc"), ("aa", "xyz abc")]]
+        with patch.object(evidence, "SOURCES") as source:
+            source.read_text.return_value = json.dumps(rows)
+            hits = evidence.search("xyz")
+        self.assertEqual([h["id"] for h in hits], ["zz", "aa", "bb"])
+        self.assertAlmostEqual(hits[0]["score"], math.log(4 / 3.5) * 2 * 2.2 / 3.2)
+
+    def test_abstains_and_validates_filters(self):
+        for query in ("", "   ", "what is the?", "xyzzy"):
