@@ -37,3 +37,12 @@ class EvidenceTests(unittest.TestCase):
 
     def test_order_case_repetition_and_aliases(self):
         a = evidence.search("Gas FEES, markouts gas")
+        b = evidence.search("markout fee gas")
+        self.assertEqual(a, b)
+        self.assertEqual(a[:1], evidence.search("gas fees markouts", limit=1))
+        self.assertEqual(evidence.search("re-entry"), evidence.search("reentry"))
+
+    def test_bm25_frequency_and_ties(self):
+        # Three equally long passages give identical length normalization.
+        papers = json.loads(evidence.SOURCES.read_text(encoding="utf-8"))
+        rows = [{**papers[0], "id": key, "title": title} for key, title in
