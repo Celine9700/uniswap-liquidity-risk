@@ -28,3 +28,12 @@ class EvidenceTests(unittest.TestCase):
             ("Uniswap gas reset costs", "liquidity", "fan-reset"),
             ("passive active markouts", "liquidity", "sadeghi-markouts"),
             ("perfect foresight bounds", "methods", "brown-bounds"),
+        ]:
+            with self.subTest(query=query):
+                hits = evidence.search(query, topic=topic, limit=2)
+                self.assertEqual(hits[0]["id"], top)
+                self.assertLessEqual(len(hits), 2)
+                self.assertTrue(all(topic in hit["topics"] and hit["score"] > 0 for hit in hits))
+
+    def test_order_case_repetition_and_aliases(self):
+        a = evidence.search("Gas FEES, markouts gas")
