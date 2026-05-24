@@ -55,3 +55,12 @@ class EvidenceTests(unittest.TestCase):
 
     def test_abstains_and_validates_filters(self):
         for query in ("", "   ", "what is the?", "xyzzy"):
+            self.assertEqual(evidence.search(query), [])
+        self.assertEqual(evidence.search("slippage", topic="methods"), [])
+        with self.assertRaises(ValueError):
+            evidence.search("fees", topic="unknown")
+        with self.assertRaises(ValueError):
+            evidence.search("fees", limit=0)
+
+    def test_cli_returns_citations_and_handles_no_matches(self):
+        for query in ("markouts", "xyzzy"):
