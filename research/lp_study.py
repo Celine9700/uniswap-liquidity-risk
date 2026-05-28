@@ -13,3 +13,19 @@ from pathlib import Path
 
 import numpy as np
 from scipy.optimize import linprog
+
+HERE = Path(__file__).resolve().parent
+LP = HERE.parent / "liquidity"
+DATES = [datetime(2026, 9, 15, tzinfo=UTC) + timedelta(days=i) for i in range(12)]
+FIT_DAYS, HOURS_WARMUP_S = 8, 3610  # one hour of 10-second returns
+PENALTY, VOL_Q = 0.01, 0.90
+
+
+def exposure(signal, delay):
+    """Each command targets block t+delay. Zero leaves the last target intact."""
+    if delay < 1:
+        raise ValueError("delay must be positive")
+    inside = np.ones(len(signal), bool)
+    for i in range(delay, len(signal)):
+        s = signal[i - delay]
+        inside[i] = inside[i - 1] if s == 0 else s > 0
