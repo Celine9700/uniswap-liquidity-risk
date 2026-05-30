@@ -29,3 +29,19 @@ def exposure(signal, delay):
     for i in range(delay, len(signal)):
         s = signal[i - delay]
         inside[i] = inside[i - 1] if s == 0 else s > 0
+    return inside
+
+
+def quota_path(gas, delay, duration, forecast=None):
+    """Schedule a full absence only if previously committed uptime covers it.
+
+    One inside block earns one credit, one outside block consumes four. A
+    nonnegative balance means >=80% participation in every prefix. Each block
+    is committed at t+delay. Only the observation at t can trigger a new pause.
+    The calendar requires no forecast. UTC reset simply stops the stream.
+    """
+    if min(delay, duration) < 1:
+        raise ValueError("delay and duration must be positive")
+    inside = np.ones(len(gas), bool)
+    credit, remaining = delay, 0  # the opening blocks are irrevocably inside
+    for i in range(delay, len(gas)):
