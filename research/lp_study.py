@@ -45,3 +45,18 @@ def quota_path(gas, delay, duration, forecast=None):
     inside = np.ones(len(gas), bool)
     credit, remaining = delay, 0  # the opening blocks are irrevocably inside
     for i in range(delay, len(gas)):
+        t = i - delay
+        if not remaining and inside[i - 1] and credit >= 4 * duration:
+            if forecast is None or forecast[t] < -2 * gas[t]:
+                remaining = duration
+        if remaining:
+            inside[i] = False
+            remaining -= 1
+            credit -= 4
+        else:
+            credit += 1
+    return inside
+
+
+def account(day, inside, rate):
+    """Cost switches at effective blocks and rebalance on each paired return."""
