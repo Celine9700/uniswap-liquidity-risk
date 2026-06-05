@@ -60,3 +60,18 @@ def quota_path(gas, delay, duration, forecast=None):
 
 def account(day, inside, rate):
     """Cost switches at effective blocks and rebalance on each paired return."""
+    switches = np.flatnonzero(inside[1:] != inside[:-1]) + 1
+    if len(switches) and not inside[0]:
+        raise ValueError("active paths must start inside")
+    back = switches[1::2] - 1
+    left = switches[::2][:len(back)] - 1
+    moved = np.abs(day.eth[back] - day.eth[left]) * day.price[back]
+    gross = float(day.result[inside].sum())
+    gas = float(day.switch_usd[switches].sum())
+    rebalance = float(moved.sum() * rate)
+    return dict(gross=gross, gas=gas, rebalance=rebalance, net=gross - gas - rebalance,
+                switches=len(switches), fraction_in=float(inside.mean()))
+
+
+def single_paths(day, delay, rate):
+    """One causal immediate exit and two restricted perfect-foresight paths.
