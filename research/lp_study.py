@@ -75,3 +75,17 @@ def account(day, inside, rate):
 
 def single_paths(day, delay, rate):
     """One causal immediate exit and two restricted perfect-foresight paths.
+
+    The hindsight alternatives may stay in all day. A pause must return before
+    reset. A permanent exit may never return. Costs apply at effective blocks.
+    """
+    if delay < 1:
+        raise ValueError("delay must be positive")
+    n = len(day.result)
+    paths = {name: np.ones(n, bool) for name in ("exit_first", "best_single_exit", "best_single_pause")}
+    paths["exit_first"][delay:] = False
+    if delay >= n:
+        return paths
+    # Leaving at j banks the first j rewards less exit gas. For a closed
+    # pause, compare this cash with the foregone prefix through each return i.
+    prefix = np.r_[0., np.cumsum(day.result)]
