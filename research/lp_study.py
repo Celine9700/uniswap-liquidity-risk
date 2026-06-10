@@ -102,3 +102,19 @@ def single_paths(day, delay, rate):
             gain, left, back = gains[k], k + delay, i
     paths["best_single_pause"][left:back] = False
     return paths
+
+
+def oracle(day, delay, rate):
+    """Best hindsight path conditional on opening in, including rebalancing.
+
+    best[i] ends inside just before block i. An exit at j banks best[j]-gas[j].
+    Returning at i costs gas[i] plus a rebalance tied to both j and i. Compare
+    every j < i with staying in. The final exit may remain open at UTC reset.
+    O(n²) time, O(n) storage. The oracle knows the future at every decision.
+    """
+    result, gas = day.result, day.switch_usd
+    n = len(result)
+    if delay < 1:
+        raise ValueError("delay must be positive")
+    path = np.ones(n, bool)
+    if n <= delay:
