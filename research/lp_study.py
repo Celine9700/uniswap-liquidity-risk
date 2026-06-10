@@ -89,3 +89,16 @@ def single_paths(day, delay, rate):
     # Leaving at j banks the first j rewards less exit gas. For a closed
     # pause, compare this cash with the foregone prefix through each return i.
     prefix = np.r_[0., np.cumsum(day.result)]
+    bank = prefix[:-1] - day.switch_usd
+    end = delay + int(bank[delay:].argmax())
+    if bank[end] > prefix[n]:
+        paths["best_single_exit"][end:] = False
+    gain, left, back = 0., 0, 0
+    for i in range(delay + 1, n):
+        units = np.abs(day.eth[delay - 1:i - 1] - day.eth[i - 1])
+        gains = bank[delay:i] - prefix[i] - day.switch_usd[i] - rate * day.price[i - 1] * units
+        k = int(gains.argmax())
+        if gains[k] > gain:
+            gain, left, back = gains[k], k + delay, i
+    paths["best_single_pause"][left:back] = False
+    return paths
