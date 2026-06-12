@@ -144,3 +144,20 @@ def oracle(day, delay, rate):
     if not np.isclose(account(day, path, rate)["net"], max(best[n], bank[end]), atol=1e-7, rtol=1e-10):
         raise ValueError("oracle reconstruction failed")
     return path
+
+
+def trim_pauses(path):
+    """A feasible hindsight witness. Shorten each absence from its left edge."""
+    out = path.copy()
+    starts = np.flatnonzero(~out & np.r_[True, out[:-1]])
+    stops = np.flatnonzero(~out & np.r_[out[1:], True]) + 1
+    used = 0
+    for start, stop in zip(starts, stops):
+        # With this the last absence before stop, the tightest prefix is stop.
+        length = min(stop - start, stop // 5 - used)
+        out[start:stop - length] = True
+        used += length
+    return out
+
+
+def participation_bounds(day, delay, rate, rounds=32):
