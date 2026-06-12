@@ -131,3 +131,16 @@ def oracle(day, delay, rate):
             k = int(returns.argmax())
             if returns[k] > value:
                 value, prior_exit[i] = returns[k], k + delay
+        best[i + 1] = value + result[i]
+    end = delay + int(bank[delay:].argmax())
+    i = end if bank[end] > best[n] else n
+    path[i:] = False
+    while i > delay:
+        i -= 1
+        j = prior_exit[i]
+        if j >= 0:
+            path[j:i] = False
+            i = j
+    if not np.isclose(account(day, path, rate)["net"], max(best[n], bank[end]), atol=1e-7, rtol=1e-10):
+        raise ValueError("oracle reconstruction failed")
+    return path
