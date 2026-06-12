@@ -118,3 +118,16 @@ def oracle(day, delay, rate):
         raise ValueError("delay must be positive")
     path = np.ones(n, bool)
     if n <= delay:
+        return path
+    best = np.r_[0., np.cumsum(result)]
+    bank = np.empty(n)
+    prior_exit = np.full(n, -1)
+    for i in range(delay, n):
+        bank[i] = best[i] - gas[i]
+        value = best[i]
+        if i > delay:
+            units = np.abs(day.eth[delay - 1:i - 1] - day.eth[i - 1])
+            returns = bank[delay:i] - gas[i] - rate * day.price[i - 1] * units
+            k = int(returns.argmax())
+            if returns[k] > value:
+                value, prior_exit[i] = returns[k], k + delay
