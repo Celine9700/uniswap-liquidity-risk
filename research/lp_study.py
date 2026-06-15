@@ -161,3 +161,17 @@ def trim_pauses(path):
 
 
 def participation_bounds(day, delay, rate, rounds=32):
+    """Bound the best hindsight path with >=80% posted at every prefix.
+
+    A small LP mixes paths with prefix constraints imposed in expectation.
+    Its dual prices each prefix. The unrestricted DP finds the most profitable
+    path at those prices, giving a valid upper bound at every iteration.
+    The best trimmed single path is a lower bound, not a causal policy.
+    """
+    n = len(day.result)
+    if n == 0 or rounds < 1:
+        raise ValueError("Empty path or no pricing rounds")
+    required = (4 * np.arange(1, n + 1) + 4) // 5
+    paths = [np.ones(n, bool)]
+    scores = [account(day, paths[0], rate)["net"]]
+    lower, upper, mix = scores[0], float("inf"), scores[0]
