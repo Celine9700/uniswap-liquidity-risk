@@ -175,3 +175,16 @@ def participation_bounds(day, delay, rate, rounds=32):
     paths = [np.ones(n, bool)]
     scores = [account(day, paths[0], rate)["net"]]
     lower, upper, mix = scores[0], float("inf"), scores[0]
+    shifted = copy(day)
+    for i in range(rounds):
+        deficits = required[:, None] - np.cumsum(np.column_stack(paths), axis=0)
+        master = linprog(-np.array(scores), A_ub=deficits, b_ub=np.zeros(n),
+                         A_eq=np.ones((1, len(paths))), b_eq=[1.], method="highs")
+        if not master.success:
+            raise RuntimeError(master.message)
+        mix = float(-master.fun)
+        price = np.maximum(0., -master.ineqlin.marginals)
+        shifted.result = day.result + np.cumsum(price[::-1])[::-1]
+        path = oracle(shifted, delay, rate)
+        score = account(day, path, rate)["net"]
+        bound = score + float(price @ (np.cumsum(path) - required))
