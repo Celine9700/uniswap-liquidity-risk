@@ -218,3 +218,17 @@ def evaluate(day, fitted, threshold, delay, rate):
     signals = {
         "volatility": np.where(day.volatility > threshold, -1, 1),
         "ridge": np.where(dollars < -day.switch_usd, -1, np.where(dollars > day.switch_usd, 1, 0)),
+    }
+    paths = {"always_in": np.ones(len(dollars), bool), "always_out": np.zeros(len(dollars), bool)}
+    paths.update(single_paths(day, delay, rate))
+    paths.update({name: exposure(s, delay) for name, s in signals.items()})
+    paths["quota_calendar"] = quota_path(day.switch_usd, delay, 25)
+    paths["quota_ridge"] = quota_path(day.switch_usd, delay, 25, dollars)
+    paths["oracle"] = oracle(day, delay, rate)
+    rows = {name: account(day, path, rate) for name, path in paths.items()}
+    for name, row in rows.items():
+        row["vs_in"] = row["net"] - rows["always_in"]["net"]
+        row["vs_exit_first"] = row["net"] - rows["exit_first"]["net"]
+        row["gap_to_oracle"] = rows["oracle"]["net"] - row["net"]
+        if name != "always_out" and row["gap_to_oracle"] < -1e-7:
+            raise ValueError("feasible path exceeds optimum")
