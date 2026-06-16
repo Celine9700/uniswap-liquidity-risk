@@ -188,3 +188,16 @@ def participation_bounds(day, delay, rate, rounds=32):
         path = oracle(shifted, delay, rate)
         score = account(day, path, rate)["net"]
         bound = score + float(price @ (np.cumsum(path) - required))
+        upper = min(upper, bound)
+        witness = trim_pauses(path)
+        if (np.cumsum(witness) < required).any() or not witness[:delay].all():
+            raise ArithmeticError("Invalid quota witness")
+        lower = max(lower, account(day, witness, rate)["net"])
+        if upper < max(lower, mix) - 1e-6:
+            raise ArithmeticError("Inconsistent participation bounds")
+        if upper - mix <= 1e-6 or any(np.array_equal(path, p) for p in paths):
+            break
+        paths.append(path)
+        scores.append(score)
+    return {"feasible_hindsight_usd": lower, "upper_usd": upper,
+            "restricted_mixture_usd": mix, "mixture_gap_usd": upper - mix,
