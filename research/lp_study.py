@@ -232,3 +232,16 @@ def evaluate(day, fitted, threshold, delay, rate):
         row["gap_to_oracle"] = rows["oracle"]["net"] - row["net"]
         if name != "always_out" and row["gap_to_oracle"] < -1e-7:
             raise ValueError("feasible path exceeds optimum")
+        if name in ("quota_calendar", "quota_ridge"):
+            prefix = np.arange(1, len(dollars) + 1)
+            active = np.cumsum(paths[name])
+            if (5 * active < 4 * prefix).any():
+                raise ValueError("participation floor violated")
+            row["min_prefix_fraction_in"] = float((active / prefix).min())
+            row["vs_calendar"] = row["net"] - rows["quota_calendar"]["net"]
+        if name in signals:
+            # Keep the commands fixed. Only their arrival or realized bill changes.
+            for d in (1, 3):
+                row[f"net_delay_{d}"] = account(day, exposure(signals[name], d), rate)["net"]
+            for factor in (0, 2, 5):
+                row[f"net_gas_{factor}x"] = row["net"] + (1 - factor) * row["gas"]
