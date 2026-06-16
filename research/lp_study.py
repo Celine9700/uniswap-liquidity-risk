@@ -201,3 +201,20 @@ def participation_bounds(day, delay, rate, rounds=32):
         scores.append(score)
     return {"feasible_hindsight_usd": lower, "upper_usd": upper,
             "restricted_mixture_usd": mix, "mixture_gap_usd": upper - mix,
+            "pricing_rounds": i + 1}
+
+
+def training_rows(clock, day_end, delay, horizon, markout, earliest):
+    """Keep whole horizons only, with every mark observed before the split."""
+    last = np.arange(len(clock)) + delay + horizon - 1
+    return ((clock >= earliest) & (last < len(clock))
+            & (clock[np.minimum(last, len(clock) - 1)] + markout < day_end))
+
+
+def evaluate(day, fitted, threshold, delay, rate):
+    dollars = fitted.predict(day.x) * day.capital / 1e4
+    if not np.isfinite(dollars).all():
+        raise ValueError("nonfinite prediction")
+    signals = {
+        "volatility": np.where(day.volatility > threshold, -1, 1),
+        "ridge": np.where(dollars < -day.switch_usd, -1, np.where(dollars > day.switch_usd, 1, 0)),
