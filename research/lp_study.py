@@ -245,3 +245,21 @@ def evaluate(day, fitted, threshold, delay, rate):
                 row[f"net_delay_{d}"] = account(day, exposure(signals[name], d), rate)["net"]
             for factor in (0, 2, 5):
                 row[f"net_gas_{factor}x"] = row["net"] + (1 - factor) * row["gas"]
+    return rows
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main():
+    # The upstream scripts use bare imports. Load them only in this dedicated CLI process.
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(LP))
+    import collect
+    import model
+    import pool
+
+    if any(Path(m.__file__).resolve().parent != LP for m in (collect, model, pool)):
+        raise RuntimeError("Use a fresh process for python -B -m research.lp_study")
+    spec = collect.PROTOCOL
