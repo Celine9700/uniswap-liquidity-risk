@@ -276,3 +276,16 @@ def main():
                *(LP / f for f in ("collect.py", "model.py", "pool.py", "protocol.json",
                                   "cpp/replay.cpp", "cpp/pool.hpp", "cpp/u256.hpp"))]
     files = sources + event_paths + quote_paths
+    hashes = {str(p.relative_to(HERE.parent).as_posix()): digest(p) for p in files}
+    start, *content = map(collect.read, event_paths)
+    prev = start["block"] + 1
+    for c in content:
+        if c["first_block"] != prev or len(c["base_fee"]) != c["end_block"] - prev:
+            raise ValueError("missing blocks or gas data")
+        prev = c["end_block"]
+        if any(e[3] == "protocol" for e in c["events"]):
+            raise ValueError("this fixed prefix assumes no changes to protocol fees")
+    definition = spec["pools"]["main"]
+    steps, _, counts = pool.replay(definition, start, content)
+    if counts["swaps"] != sum(e[3] == "swap" for c in content for e in c["events"]):
+        raise ValueError("incomplete replay")
