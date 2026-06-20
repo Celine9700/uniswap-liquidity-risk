@@ -289,3 +289,16 @@ def main():
     steps, _, counts = pool.replay(definition, start, content)
     if counts["swaps"] != sum(e[3] == "swap" for c in content for e in c["events"]):
         raise ValueError("incomplete replay")
+    first = int(DATES[0].timestamp())
+    bars = []
+    for i, p in enumerate(quote_paths):
+        with np.load(p) as data:
+            seconds = first + 86400 * i + np.arange(1, 86401)
+            if not np.array_equal(data["second"], seconds):
+                raise ValueError(f"missing or misdated closes in {p.name}")
+            bars.append(data["rows"])
+    bars = np.concatenate(bars)
+    if not np.isfinite(bars).all() or (bars[:, 0] <= 0).any():
+        raise ValueError("invalid quotes")
+    seconds = first + np.arange(1, len(bars) + 1)
+    train_x, train_y, audit, daily, bounds = [], [], {}, {}, {}
