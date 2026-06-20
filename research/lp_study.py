@@ -263,3 +263,16 @@ def main():
     if any(Path(m.__file__).resolve().parent != LP for m in (collect, model, pool)):
         raise RuntimeError("Use a fresh process for python -B -m research.lp_study")
     spec = collect.PROTOCOL
+    dec = spec["decision"]
+    delay, horizon = dec["effective_blocks_later"], dec["horizon_blocks"]
+    mark, wait = spec["accounting"]["markout_seconds"], dec["information_seconds_after_block"]
+    if (delay, horizon, mark, wait) != (2, 25, 12, 4):
+        raise ValueError("unexpected change to the timing protocol")
+    rate = dec["rebalance_cost_bp"] / 1e4
+    names = [d.date().isoformat() for d in DATES]
+    event_paths = [LP / "cache/main" / f"{s}.json.gz" for s in ["dev-start", *names]]
+    quote_paths = [LP / "cache/binance" / f"{s}.npz" for s in names]
+    sources = [Path(__file__).resolve(), pool.program("replay"),
+               *(LP / f for f in ("collect.py", "model.py", "pool.py", "protocol.json",
+                                  "cpp/replay.cpp", "cpp/pool.hpp", "cpp/u256.hpp"))]
+    files = sources + event_paths + quote_paths
