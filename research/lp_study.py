@@ -302,3 +302,16 @@ def main():
         raise ValueError("invalid quotes")
     seconds = first + np.arange(1, len(bars) + 1)
     train_x, train_y, audit, daily, bounds = [], [], {}, {}, {}
+    for i, (name, c) in enumerate(zip(names, content)):
+        begin = first + i * 86400
+        end = begin + 86400
+        mask = (steps["block"] >= c["first_block"]) & (steps["block"] < c["end_block"])
+        trades = {k: v[mask] for k, v in steps.items()}
+        clock = model.block_times(c, begin)
+        # Independent conservative time floor from the UTC boundary and earlier events only.
+        known = {e[0]: e[2] for e in c["events"]}
+        floor = begin - 12
+        for b, t in enumerate(clock, start=c["first_block"]):
+            floor = known.get(b, floor + 12)
+            if t != floor or t >= end:
+                raise ValueError("block clock has a future dependency or invalid UTC date")
