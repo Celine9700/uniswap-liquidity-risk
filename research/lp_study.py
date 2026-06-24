@@ -343,3 +343,16 @@ def main():
             keep = training_rows(clock, end, delay, horizon, mark, first + HOURS_WARMUP_S)
             if (keep & ~day.complete).any():
                 raise ValueError("incomplete label")
+            train_x.append(day.x[keep])
+            train_y.append(day.y[keep])
+            last = np.flatnonzero(keep)[-1] + delay + horizon - 1
+            record.update(fit_rows=int(keep.sum()), last_label_utc=datetime.fromtimestamp(
+                int(clock[last]) + mark, UTC).isoformat())
+            if i == FIT_DAYS - 1:
+                x = np.concatenate(train_x)
+                fitted = model.Ridge(PENALTY).fit(x, np.concatenate(train_y))
+                threshold = float(np.quantile(x[:, model.FEATURES.index("volatility_10m")], VOL_Q))
+        else:
+            daily[name] = evaluate(day, fitted, threshold, delay, rate)
+            bounds[name] = participation_bounds(day, delay, rate)
+            print(name, bounds[name], flush=True)
