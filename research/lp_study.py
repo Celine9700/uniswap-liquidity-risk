@@ -330,3 +330,16 @@ def main():
         if not np.array_equal(day.price[:-delay], bars[now - first - 1, 0]):
             raise ValueError("decision prices do not match the as-of clock")
         mid = len(clock) // 2
+        changed = rows.copy()
+        changed[sec > clock[mid] + wait, 0] *= 1.10
+        other = build(changed)
+        if not np.array_equal(day.x[:mid + 1], other.x[:mid + 1]) or np.array_equal(day.x, other.x):
+            raise ValueError("future quote shock failed")
+        record = audit[name] = dict(blocks=len(clock), steps=int(mask.sum()),
+                                    first_event_offset_s=int(c["events"][0][2] - begin),
+                                    first_quote_age_s=int(now[0] - sec[np.searchsorted(sec, now[0], side="right") - 1]),
+                                    prefix_rows_unchanged_after_shock=mid + 1)
+        if i < FIT_DAYS:
+            keep = training_rows(clock, end, delay, horizon, mark, first + HOURS_WARMUP_S)
+            if (keep & ~day.complete).any():
+                raise ValueError("incomplete label")
