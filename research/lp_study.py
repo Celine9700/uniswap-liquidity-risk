@@ -315,3 +315,18 @@ def main():
             floor = known.get(b, floor + 12)
             if t != floor or t >= end:
                 raise ValueError("block clock has a future dependency or invalid UTC date")
+        if trades["time"].max() + mark > seconds[-1]:
+            raise ValueError("markout requires a bar beyond the fixed sample")
+        subset = slice(max(0, begin - first - HOURS_WARMUP_S), end - first + mark)
+        sec, rows = seconds[subset], bars[subset]
+
+        def build(values):
+            return model.Day(name, begin, definition, c, trades, (sec, values), start["fee_protocol"], [])
+
+        day = build(rows)
+        # Ignore the last two commands (no effect before reset). All other decision
+        # prices must be the exact close available at the conservative as-of time.
+        now = clock[:-delay] + wait
+        if not np.array_equal(day.price[:-delay], bars[now - first - 1, 0]):
+            raise ValueError("decision prices do not match the as-of clock")
+        mid = len(clock) // 2
