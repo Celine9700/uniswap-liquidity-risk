@@ -356,3 +356,17 @@ def main():
             daily[name] = evaluate(day, fitted, threshold, delay, rate)
             bounds[name] = participation_bounds(day, delay, rate)
             print(name, bounds[name], flush=True)
+            for k in ("quota_ridge", "quota_calendar", "always_in"):
+                if daily[name][k]["net"] > bounds[name]["upper_usd"] + 1e-6:
+                    raise ArithmeticError("A feasible policy exceeded the quota bound")
+
+    means = {policy: {k: float(np.mean([d[policy][k] for d in daily.values()])) for k in row}
+             for policy, row in daily[names[-1]].items()}
+    result = {
+        "scope": "Exploratory development prefix only. USD markouts on historical flow, daily reset, no terminal charge.",
+        "fit": names[:FIT_DAYS], "evaluation": names[FIT_DAYS:],
+        "exploratory_quota": {
+            "scope": "Secondary scenarios chosen after inspecting the original four evaluation days. No benchmark is a trading recommendation.",
+            "minimum_fraction_in_each_prefix": 0.8, "absence_blocks": 25, "minimum_blocks_in_between": 1,
+            "bounds_by_day": bounds,
+            "bound_scope": "Hindsight subject to prefix uptime and delay only. Pause lengths are free. The mixture relaxes prefix constraints in expectation.",
