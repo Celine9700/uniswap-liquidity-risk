@@ -384,3 +384,20 @@ def main():
             "best_single_exit and best_single_pause use hindsight. Each may stay in or leave once. Only a pause returns.",
             "Gas stress and delay changes replay the same causal commands. Gross excludes both switching costs.",
             "Fees use historical share dilution. No impact, passive inventory revaluation or cross-day re-entry expense.",
+            "Eventless blocks use conservative times. Replay checks individual swaps, without a separate end-state snapshot.",
+            "Four exploratory dates cannot establish out-of-sample performance."
+        ],
+        "replay": {k: v for k, v in counts.items() if not k.endswith("_us")},
+        "checks": audit, "daily_usd": daily, "mean_daily_usd": means,
+        "sha256": hashes, "python": sys.version.split()[0], "numpy": np.__version__,
+    }
+    if any(digest(p) != hashes[p.relative_to(HERE.parent).as_posix()] for p in files):
+        raise RuntimeError("inputs changed during analysis, rerun with stable data and code")
+    target = HERE / "results/liquidity.json"
+    target.parent.mkdir(exist_ok=True)
+    target.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    print(json.dumps(means, indent=2))
+
+
+if __name__ == "__main__":
+    main()
