@@ -370,3 +370,17 @@ def main():
             "minimum_fraction_in_each_prefix": 0.8, "absence_blocks": 25, "minimum_blocks_in_between": 1,
             "bounds_by_day": bounds,
             "bound_scope": "Hindsight subject to prefix uptime and delay only. Pause lengths are free. The mixture relaxes prefix constraints in expectation.",
+            "rule": "One credit per committed inside block, four spent per outside block. Reserve 100 before a pause. UTC reset cuts off any remaining absence.",
+            "quota_calendar": "Leave at the first eligible block after each reserve accrues.",
+            "quota_ridge": "Leave only when the 25-block USD forecast is below minus twice the current gas estimate.",
+            "costs": "Realized switch gas at each effective block and rebalance on actual return. No lookahead to day length."
+        },
+        "settings": dict(pool=definition, position=spec["position"], decision=dec, markout_seconds=mark,
+                         opening_fee_protocol=start["fee_protocol"], ridge_penalty=PENALTY, features=model.FEATURES,
+                         volatility_quantile=VOL_Q, volatility_threshold=threshold, first_warmup_s=HOURS_WARMUP_S),
+        "notes": [
+            "Daily active paths start in. The oracle knows the future but must stay in for two blocks.",
+            "exit_first leaves as soon as the delay permits, pays gas and remains out.",
+            "best_single_exit and best_single_pause use hindsight. Each may stay in or leave once. Only a pause returns.",
+            "Gas stress and delay changes replay the same causal commands. Gross excludes both switching costs.",
+            "Fees use historical share dilution. No impact, passive inventory revaluation or cross-day re-entry expense.",
