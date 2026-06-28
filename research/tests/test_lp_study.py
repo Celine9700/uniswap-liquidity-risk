@@ -13,3 +13,9 @@ def manual(day, path, rate):
     net = 0.
     for t, inside in enumerate(path):
         if t and inside != path[t - 1]:
+            net -= day.switch_usd[t]
+            if inside:
+                net -= rate * day.price[t - 1] * abs(day.eth[t - 1] - exited)
+            else:
+                exited = day.eth[t - 1]
+        if inside:
