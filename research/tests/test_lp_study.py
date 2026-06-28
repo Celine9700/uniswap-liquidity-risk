@@ -4,3 +4,12 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
+
+from research.lp_study import account, exposure, oracle, quota_path, single_paths, training_rows
+
+
+def manual(day, path, rate):
+    # Charge switches sequentially, without the pairing or recurrence in lp_study.
+    net = 0.
+    for t, inside in enumerate(path):
+        if t and inside != path[t - 1]:
