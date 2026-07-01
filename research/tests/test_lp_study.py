@@ -27,3 +27,9 @@ def manual(day, path, rate):
 @pytest.mark.parametrize("rate", [0., .0001])
 def test_oracle_matches_every_path(delay, rate):
     rng = np.random.default_rng(704)
+    for n in range(1, 11):
+        day = SimpleNamespace(result=rng.normal(0, 3, n), eth=rng.uniform(240, 260, n),
+                              price=rng.uniform(1800, 2200, n), switch_usd=rng.uniform(.1, 1., n))
+        prefix = (True,) * min(delay, n)
+        best = max(manual(day, prefix + tail, rate)
+                   for tail in product((False, True), repeat=n - len(prefix)))
