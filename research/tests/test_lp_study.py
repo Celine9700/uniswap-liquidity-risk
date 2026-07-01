@@ -19,3 +19,11 @@ def manual(day, path, rate):
             else:
                 exited = day.eth[t - 1]
         if inside:
+            net += day.result[t]
+    return net
+
+
+@pytest.mark.parametrize("delay", [1, 2, 3])
+@pytest.mark.parametrize("rate", [0., .0001])
+def test_oracle_matches_every_path(delay, rate):
+    rng = np.random.default_rng(704)
