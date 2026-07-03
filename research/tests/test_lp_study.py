@@ -33,3 +33,11 @@ def test_oracle_matches_every_path(delay, rate):
         prefix = (True,) * min(delay, n)
         best = max(manual(day, prefix + tail, rate)
                    for tail in product((False, True), repeat=n - len(prefix)))
+        path = oracle(day, delay, rate)
+        assert path[:delay].all()
+        assert manual(day, path, rate) == pytest.approx(best)
+        assert account(day, path, rate)["net"] == pytest.approx(best)
+
+
+def test_lag_and_causality_of_targets():
+    commands = np.array([-1, 0, 1, 0, -1, 1, 0])
