@@ -41,3 +41,11 @@ def test_oracle_matches_every_path(delay, rate):
 
 def test_lag_and_causality_of_targets():
     commands = np.array([-1, 0, 1, 0, -1, 1, 0])
+    assert exposure(commands, 2).tolist() == [True, True, False, False, True, True, False]
+    for t in range(len(commands)):
+        changed = commands.copy()
+        changed[t + 1:] = -1
+        assert np.array_equal(exposure(changed, 2)[:t + 3], exposure(commands, 2)[:t + 3])
+
+
+@pytest.mark.parametrize("delay", [1, 2, 3])
