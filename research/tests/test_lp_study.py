@@ -49,3 +49,9 @@ def test_lag_and_causality_of_targets():
 
 
 @pytest.mark.parametrize("delay", [1, 2, 3])
+def test_single_paths_match_enumerated_restrictions(delay):
+    rng = np.random.default_rng(205)
+    rate = .0001
+    for n in range(1, 11):
+        day = SimpleNamespace(result=rng.normal(0, 5, n), eth=rng.uniform(240, 260, n),
+                              price=rng.uniform(1800, 2200, n), switch_usd=rng.uniform(.1, 1., n))
