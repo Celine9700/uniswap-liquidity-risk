@@ -67,3 +67,11 @@ def test_single_paths_match_enumerated_restrictions(delay):
             p = picks[name]
             assert p[:delay].all() and switches(p) in allowed
             expected = max(manual(day, q, rate) for q in all_paths if switches(q) in allowed)
+            assert account(day, p, rate)["net"] == pytest.approx(expected)
+            assert expected <= best + 1e-9
+        assert manual(day, picks["best_single_exit"], rate) >= manual(day, picks["exit_first"], rate) - 1e-9
+
+
+def test_first_exit_pays_gas_and_hindsight_can_decline():
+    day = SimpleNamespace(result=np.ones(6), switch_usd=np.arange(6.), eth=np.ones(6), price=np.ones(6))
+    paths = single_paths(day, 2, .0001)
