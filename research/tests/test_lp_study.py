@@ -55,3 +55,9 @@ def test_single_paths_match_enumerated_restrictions(delay):
     for n in range(1, 11):
         day = SimpleNamespace(result=rng.normal(0, 5, n), eth=rng.uniform(240, 260, n),
                               price=rng.uniform(1800, 2200, n), switch_usd=rng.uniform(.1, 1., n))
+        picks = single_paths(day, delay, rate)
+        assert np.array_equal(picks["exit_first"], np.arange(n) < delay)
+        best = manual(day, oracle(day, delay, rate), rate)
+        prefix = (True,) * min(delay, n)
+        all_paths = [prefix + tail for tail in product((False, True), repeat=n - len(prefix))]
+        for name, allowed in (("best_single_exit", (0, 1)), ("best_single_pause", (0, 2))):
