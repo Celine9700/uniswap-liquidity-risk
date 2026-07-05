@@ -61,3 +61,9 @@ def test_single_paths_match_enumerated_restrictions(delay):
         prefix = (True,) * min(delay, n)
         all_paths = [prefix + tail for tail in product((False, True), repeat=n - len(prefix))]
         for name, allowed in (("best_single_exit", (0, 1)), ("best_single_pause", (0, 2))):
+            def switches(p):
+                return sum(x != y for x, y in zip(p, p[1:]))
+
+            p = picks[name]
+            assert p[:delay].all() and switches(p) in allowed
+            expected = max(manual(day, q, rate) for q in all_paths if switches(q) in allowed)
