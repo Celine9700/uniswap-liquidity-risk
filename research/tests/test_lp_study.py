@@ -83,3 +83,11 @@ def test_first_exit_pays_gas_and_hindsight_can_decline():
 def test_markout_purge_and_warmup():
     clock = np.arange(11, 11 + 30 * 12, 12)
     # Four decision rows have all 25 blocks. The last mark lands after the cutoff.
+    keep = training_rows(clock, day_end=360, delay=2, horizon=25, markout=12, earliest=23)
+    assert np.flatnonzero(keep).tolist() == [1, 2]
+    # Simulate a missing slot. This pushes another apparently complete label over.
+    clock[20:] += 12
+    assert np.flatnonzero(training_rows(clock, 360, 2, 25, 12, 23)).tolist() == [1]
+
+
+def test_terminal_exit_and_rebalance_cost_at_return():
