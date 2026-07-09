@@ -91,3 +91,9 @@ def test_markout_purge_and_warmup():
 
 
 def test_terminal_exit_and_rebalance_cost_at_return():
+    day = SimpleNamespace(result=np.array([3., 3., -8., 12., -20.]),
+                          switch_usd=np.array([1., 1., 1., 2., 1.]),
+                          eth=np.array([0., 2., 5., 1., 2.]),
+                          price=np.array([0., 100., 2000., 300., 0.]))
+    path = oracle(day, 2, .0001)
+    assert path.tolist() == [True, True, False, True, False]
