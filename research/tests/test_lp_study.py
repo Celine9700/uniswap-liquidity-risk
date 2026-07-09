@@ -75,3 +75,11 @@ def test_single_paths_match_enumerated_restrictions(delay):
 def test_first_exit_pays_gas_and_hindsight_can_decline():
     day = SimpleNamespace(result=np.ones(6), switch_usd=np.arange(6.), eth=np.ones(6), price=np.ones(6))
     paths = single_paths(day, 2, .0001)
+    row = account(day, paths["exit_first"], .0001)
+    assert row["switches"] == 1 and row["gas"] == 2 and row["net"] == 0
+    assert paths["best_single_exit"].all() and paths["best_single_pause"].all()
+
+
+def test_markout_purge_and_warmup():
+    clock = np.arange(11, 11 + 30 * 12, 12)
+    # Four decision rows have all 25 blocks. The last mark lands after the cutoff.
