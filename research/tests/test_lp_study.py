@@ -97,3 +97,11 @@ def test_terminal_exit_and_rebalance_cost_at_return():
                           price=np.array([0., 100., 2000., 300., 0.]))
     path = oracle(day, 2, .0001)
     assert path.tolist() == [True, True, False, True, False]
+    row = account(day, path, .0001)
+    assert row["switches"] == 3 and row["gas"] == 4
+    assert row["rebalance"] == pytest.approx(.6)
+    assert row["net"] == pytest.approx(13.4)
+
+
+def test_calendar_reserves_whole_pause_and_pays_actual_switch_costs():
+    # The first return costs 25 ETH * $2,000 * 1 bp. The last pause ends
