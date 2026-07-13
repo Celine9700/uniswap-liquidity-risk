@@ -105,3 +105,9 @@ def test_terminal_exit_and_rebalance_cost_at_return():
 
 def test_calendar_reserves_whole_pause_and_pays_actual_switch_costs():
     # The first return costs 25 ETH * $2,000 * 1 bp. The last pause ends
+    # at reset, so it pays exit gas only. Fees differ from decision estimates.
+    gas = np.ones(242)
+    gas[[100, 125, 225]] = [3, 5, 7]
+    path = quota_path(gas, 2, 25)
+    assert np.flatnonzero(path[1:] != path[:-1]).tolist() == [99, 124, 224]
+    assert not path[-1]
