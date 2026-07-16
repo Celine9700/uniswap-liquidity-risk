@@ -111,3 +111,11 @@ def test_calendar_reserves_whole_pause_and_pays_actual_switch_costs():
     path = quota_path(gas, 2, 25)
     assert np.flatnonzero(path[1:] != path[:-1]).tolist() == [99, 124, 224]
     assert not path[-1]
+    day = SimpleNamespace(result=np.ones(len(gas)), switch_usd=gas,
+                          eth=np.arange(len(gas)), price=np.full(len(gas), 2000.))
+    row = account(day, path, .0001)
+    assert row["gas"] == 15 and row["rebalance"] == 5
+    assert row["net"] == manual(day, path, .0001) == 180
+
+
+def test_quota_uses_current_threshold_and_forces_one_block_back():
