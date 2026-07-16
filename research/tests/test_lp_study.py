@@ -125,3 +125,10 @@ def test_quota_uses_current_threshold_and_forces_one_block_back():
     gas[300] = 100.  # unseen when deciding whether to exit in block 300
     path = quota_path(gas, 2, 25, forecast)
     assert path[:300].all()
+    assert not path[300:325].any() and path[325] and not path[326:351].any()
+
+
+@pytest.mark.parametrize("calendar", [False, True])
+def test_quota_causal_at_every_prefix_without_day_length(calendar):
+    rng = np.random.default_rng(193)
+    gas = rng.uniform(.1, 3., 525)
