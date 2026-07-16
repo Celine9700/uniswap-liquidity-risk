@@ -119,3 +119,9 @@ def test_calendar_reserves_whole_pause_and_pays_actual_switch_costs():
 
 
 def test_quota_uses_current_threshold_and_forces_one_block_back():
+    gas = np.ones(360)
+    forecast = np.full(len(gas), -2.)  # equality is insufficient
+    forecast[298:] = -2.01
+    gas[300] = 100.  # unseen when deciding whether to exit in block 300
+    path = quota_path(gas, 2, 25, forecast)
+    assert path[:300].all()
