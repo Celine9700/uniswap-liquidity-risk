@@ -138,3 +138,9 @@ def test_quota_causal_at_every_prefix_without_day_length(calendar):
     assert not base.all()
     for t in range(len(gas)):
         # Stopping the day without advance notice must leave each prefix intact.
+        short = quota_path(gas[:t + 1], 2, 25, None if calendar else forecast[:t + 1])
+        assert np.array_equal(short, base[:t + 1])
+        other_gas, other_forecast = gas.copy(), forecast.copy()
+        other_gas[t + 1:], other_forecast[t + 1:] = 9., 100.
+        other = quota_path(other_gas, 2, 25, None if calendar else other_forecast)
+        assert np.array_equal(base[:t + 3], other[:t + 3])
