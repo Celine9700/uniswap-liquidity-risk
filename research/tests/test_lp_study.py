@@ -132,3 +132,9 @@ def test_quota_uses_current_threshold_and_forces_one_block_back():
 def test_quota_causal_at_every_prefix_without_day_length(calendar):
     rng = np.random.default_rng(193)
     gas = rng.uniform(.1, 3., 525)
+    forecast = rng.normal(0, 4., len(gas))
+    base = quota_path(gas, 2, 25, None if calendar else forecast)
+    assert np.all(5 * np.cumsum(base) >= 4 * np.arange(1, len(base) + 1))
+    assert not base.all()
+    for t in range(len(gas)):
+        # Stopping the day without advance notice must leave each prefix intact.
