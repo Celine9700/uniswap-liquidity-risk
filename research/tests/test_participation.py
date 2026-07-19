@@ -22,3 +22,9 @@ def test_trim_preserves_all_feasible_paths():
 @pytest.mark.parametrize("seed", [3, 19, 144, 201])
 def test_column_generation_brackets_integer_optimum(seed):
     rng = np.random.default_rng(seed)
+    n = 12
+    d = SimpleNamespace(result=rng.normal(-1, 3, n), switch_usd=rng.uniform(.1, 1, n),
+                        eth=rng.uniform(240, 260, n), price=rng.uniform(1700, 2200, n))
+    choices = [np.array((1, 1) + tail, bool) for tail in product((0, 1), repeat=n - 2)]
+    feasible = [x for x in choices if (5 * np.cumsum(x) >= 4 * np.arange(1, n + 1)).all()]
+    optimum = max(account(d, x, .0001)["net"] for x in feasible)
