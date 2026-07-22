@@ -28,3 +28,9 @@ def test_column_generation_brackets_integer_optimum(seed):
     choices = [np.array((1, 1) + tail, bool) for tail in product((0, 1), repeat=n - 2)]
     feasible = [x for x in choices if (5 * np.cumsum(x) >= 4 * np.arange(1, n + 1)).all()]
     optimum = max(account(d, x, .0001)["net"] for x in feasible)
+    unrestricted = max(account(d, x, .0001)["net"] for x in choices)
+    for rounds in [1, 20]:
+        b = participation_bounds(d, 2, .0001, rounds)
+        assert b["feasible_hindsight_usd"] <= optimum + 1e-7
+        assert optimum <= b["upper_usd"] + 1e-7 <= unrestricted + 1e-6
+        assert b["mixture_gap_usd"] >= -1e-7
