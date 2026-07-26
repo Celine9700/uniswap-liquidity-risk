@@ -34,3 +34,11 @@ def test_column_generation_brackets_integer_optimum(seed):
         assert b["feasible_hindsight_usd"] <= optimum + 1e-7
         assert optimum <= b["upper_usd"] + 1e-7 <= unrestricted + 1e-6
         assert b["mixture_gap_usd"] >= -1e-7
+
+
+def test_negative_upper_bound_when_each_active_block_loses_one():
+    d = SimpleNamespace(result=-np.ones(10), switch_usd=np.zeros(10),
+                        eth=np.zeros(10), price=np.ones(10))
+    b = participation_bounds(d, 2, .0001)
+    assert b["upper_usd"] == pytest.approx(-8)
+    assert b["feasible_hindsight_usd"] == pytest.approx(-8)
