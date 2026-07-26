@@ -32,3 +32,39 @@
       "2026-09-24": {
         "feasible_hindsight_usd": 826.6342869257829,
         "upper_usd": 830.797766908951,
+        "restricted_mixture_usd": 830.6629877689942,
+        "mixture_gap_usd": 0.13477913995677682,
+        "pricing_rounds": 32
+      },
+      "2026-09-25": {
+        "feasible_hindsight_usd": -18.62836524461092,
+        "upper_usd": -14.419405152859836,
+        "restricted_mixture_usd": -14.464446067396306,
+        "mixture_gap_usd": 0.045040914536469856,
+        "pricing_rounds": 32
+      },
+      "2026-09-26": {
+        "feasible_hindsight_usd": 135.5177653794614,
+        "upper_usd": 138.4621485175336,
+        "restricted_mixture_usd": 138.46214851753362,
+        "mixture_gap_usd": -2.842170943040401e-14,
+        "pricing_rounds": 30
+      }
+    },
+    "bound_scope": "Hindsight subject to prefix uptime and delay only. Pause lengths are free. The mixture relaxes prefix constraints in expectation.",
+    "rule": "One credit per committed inside block, four spent per outside block. Reserve 100 before a pause. UTC reset cuts off any remaining absence.",
+    "quota_calendar": "Leave at the first eligible block after each reserve accrues.",
+    "quota_ridge": "Leave only when the 25-block USD forecast is below minus twice the current gas estimate.",
+    "costs": "Realized switch gas at each effective block and rebalance on actual return. No lookahead to day length."
+  },
+  "settings": {
+    "pool": {
+      "address": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+      "fee_ppm": 500,
+      "tick_spacing": 10
+    },
+    "position": {
+      "capital_usd": 1000000,
+      "half_width": 0.05,
+      "reset": "each UTC day, centred on the first pool price of the day",
+      "dilution": "the position's own liquidity reduces its share of every trade"
