@@ -103,3 +103,37 @@
       "hour_cos"
     ],
     "volatility_quantile": 0.9,
+    "volatility_threshold": 4.4022956737367345,
+    "first_warmup_s": 3610
+  },
+  "notes": [
+    "Daily active paths start in. The oracle knows the future but must stay in for two blocks.",
+    "exit_first leaves as soon as the delay permits, pays gas and remains out.",
+    "best_single_exit and best_single_pause use hindsight. Each may stay in or leave once. Only a pause returns.",
+    "Gas stress and delay changes replay the same causal commands. Gross excludes both switching costs.",
+    "Fees use historical share dilution. No impact, passive inventory revaluation or cross-day re-entry expense.",
+    "Eventless blocks use conservative times. Replay checks individual swaps, without a separate end-state snapshot.",
+    "Four exploratory dates cannot establish out-of-sample performance."
+  ],
+  "replay": {
+    "swaps": 95355,
+    "liquidity_changes": 1974,
+    "steps": 104079,
+    "exact_in": 90457,
+    "exact_out": 3064,
+    "price_limit": 1834
+  },
+  "checks": {
+    "2026-09-15": {
+      "blocks": 7170,
+      "steps": 12647,
+      "first_event_offset_s": 11,
+      "first_quote_age_s": 0,
+      "prefix_rows_unchanged_after_shock": 3586,
+      "fit_rows": 6845,
+      "last_label_utc": "2026-09-15T23:59:59+00:00"
+    },
+    "2026-09-16": {
+      "blocks": 7175,
+      "steps": 12506,
+      "first_event_offset_s": 11,
