@@ -241,3 +241,37 @@
       "always_out": {
         "gross": 0.0,
         "gas": 0.0,
+        "rebalance": 0.0,
+        "net": 0.0,
+        "switches": 0,
+        "fraction_in": 0.0,
+        "vs_in": 904.1769479022643,
+        "vs_exit_first": 1.2046853173331107,
+        "gap_to_oracle": 503.6538269153081
+      },
+      "exit_first": {
+        "gross": -0.18589684623551056,
+        "gas": 1.0187884710976,
+        "rebalance": 0.0,
+        "net": -1.2046853173331107,
+        "switches": 1,
+        "fraction_in": 0.0002798376941374003,
+        "vs_in": 902.9722625849312,
+        "vs_exit_first": 0.0,
+        "gap_to_oracle": 504.8585122326412
+      },
+      "best_single_exit": {
+        "gross": -0.18589684623551056,
+        "gas": 1.0187884710976,
+        "rebalance": 0.0,
+        "net": -1.2046853173331107,
+        "switches": 1,
+        "fraction_in": 0.0002798376941374003,
+        "vs_in": 902.9722625849312,
+        "vs_exit_first": 0.0,
+        "gap_to_oracle": 504.8585122326412
+      },
+      "best_single_pause": {
+        "gross": 44.91817049708609,
+        "gas": 2.0034007804896716,
+        "rebalance": 23.249312101039813,
