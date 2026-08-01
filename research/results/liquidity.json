@@ -137,3 +137,37 @@
       "blocks": 7175,
       "steps": 12506,
       "first_event_offset_s": 11,
+      "first_quote_age_s": 0,
+      "prefix_rows_unchanged_after_shock": 3588,
+      "fit_rows": 7148,
+      "last_label_utc": "2026-09-16T23:59:59+00:00"
+    },
+    "2026-09-17": {
+      "blocks": 7169,
+      "steps": 9235,
+      "first_event_offset_s": 11,
+      "first_quote_age_s": 0,
+      "prefix_rows_unchanged_after_shock": 3585,
+      "fit_rows": 7142,
+      "last_label_utc": "2026-09-17T23:59:59+00:00"
+    },
+    "2026-09-18": {
+      "blocks": 7185,
+      "steps": 9753,
+      "first_event_offset_s": 35,
+      "first_quote_age_s": 0,
+      "prefix_rows_unchanged_after_shock": 3593,
+      "fit_rows": 7158,
+      "last_label_utc": "2026-09-18T23:59:59+00:00"
+    },
+    "2026-09-19": {
+      "blocks": 7162,
+      "steps": 8874,
+      "first_event_offset_s": 11,
+      "first_quote_age_s": 0,
+      "prefix_rows_unchanged_after_shock": 3582,
+      "fit_rows": 7135,
+      "last_label_utc": "2026-09-19T23:59:59+00:00"
+    },
+    "2026-09-20": {
+      "blocks": 7172,
