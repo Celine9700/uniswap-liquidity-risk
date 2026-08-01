@@ -206,3 +206,38 @@
     "2026-09-24": {
       "blocks": 7138,
       "steps": 10104,
+      "first_event_offset_s": 23,
+      "first_quote_age_s": 0,
+      "prefix_rows_unchanged_after_shock": 3570
+    },
+    "2026-09-25": {
+      "blocks": 7156,
+      "steps": 6809,
+      "first_event_offset_s": 23,
+      "first_quote_age_s": 0,
+      "prefix_rows_unchanged_after_shock": 3579
+    },
+    "2026-09-26": {
+      "blocks": 7165,
+      "steps": 5903,
+      "first_event_offset_s": 23,
+      "first_quote_age_s": 0,
+      "prefix_rows_unchanged_after_shock": 3583
+    }
+  },
+  "daily_usd": {
+    "2026-09-23": {
+      "always_in": {
+        "gross": -904.1769479022643,
+        "gas": 0.0,
+        "rebalance": 0.0,
+        "net": -904.1769479022643,
+        "switches": 0,
+        "fraction_in": 1.0,
+        "vs_in": 0.0,
+        "vs_exit_first": -902.9722625849312,
+        "gap_to_oracle": 1407.8307748175723
+      },
+      "always_out": {
+        "gross": 0.0,
+        "gas": 0.0,
