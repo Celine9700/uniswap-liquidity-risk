@@ -473,3 +473,37 @@
         "net": 1070.3324126987256,
         "switches": 105,
         "fraction_in": 0.25497338189969176,
+        "vs_in": 1637.7926929888092,
+        "vs_exit_first": 1071.323817046226,
+        "gap_to_oracle": 0.0
+      }
+    },
+    "2026-09-25": {
+      "always_in": {
+        "gross": -981.4895775107132,
+        "gas": 0.0,
+        "rebalance": 0.0,
+        "net": -981.4895775107132,
+        "switches": 0,
+        "fraction_in": 1.0,
+        "vs_in": 0.0,
+        "vs_exit_first": -980.363425193087,
+        "gap_to_oracle": 1155.6412286158436
+      },
+      "always_out": {
+        "gross": 0.0,
+        "gas": 0.0,
+        "rebalance": 0.0,
+        "net": 0.0,
+        "switches": 0,
+        "fraction_in": 0.0,
+        "vs_in": 981.4895775107132,
+        "vs_exit_first": 1.1261523176261825,
+        "gap_to_oracle": 174.1516511051305
+      },
+      "exit_first": {
+        "gross": 0.0011736821015425115,
+        "gas": 1.127325999727725,
+        "rebalance": 0.0,
+        "net": -1.1261523176261825,
+        "switches": 1,
