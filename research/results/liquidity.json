@@ -608,3 +608,36 @@
       "always_in": {
         "gross": 22.14667878951888,
         "gas": 0.0,
+        "rebalance": 0.0,
+        "net": 22.14667878951888,
+        "switches": 0,
+        "fraction_in": 1.0,
+        "vs_in": 0.0,
+        "vs_exit_first": 23.130890336758632,
+        "gap_to_oracle": 128.61135576113483
+      },
+      "always_out": {
+        "gross": 0.0,
+        "gas": 0.0,
+        "rebalance": 0.0,
+        "net": 0.0,
+        "switches": 0,
+        "fraction_in": 0.0,
+        "vs_in": -22.14667878951888,
+        "vs_exit_first": 0.9842115472397539,
+        "gap_to_oracle": 150.75803455065372
+      },
+      "exit_first": {
+        "gross": 0.00788528500728072,
+        "gas": 0.9920968322470346,
+        "rebalance": 0.0,
+        "net": -0.9842115472397539,
+        "switches": 1,
+        "fraction_in": 0.0002791346824842987,
+        "vs_in": -23.130890336758632,
+        "vs_exit_first": 0.0,
+        "gap_to_oracle": 151.74224609789349
+      },
+      "best_single_exit": {
+        "gross": 88.62493071344113,
+        "gas": 0.9945762117900351,
