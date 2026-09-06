@@ -8,3 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 RESULTS = Path(__file__).resolve().parent / "results"
+
+
+def main():
+    lp = json.loads((RESULTS / "liquidity.json").read_text())["daily_usd"]
