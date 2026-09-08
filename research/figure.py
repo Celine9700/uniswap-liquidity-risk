@@ -12,3 +12,4 @@ RESULTS = Path(__file__).resolve().parent / "results"
 
 def main():
     lp = json.loads((RESULTS / "liquidity.json").read_text())["daily_usd"]
+    ink, teal, copper, gray = "#162E42", "#006E70", "#AB490D", "#607485"
