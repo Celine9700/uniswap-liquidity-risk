@@ -15,3 +15,4 @@ def main():
     ink, teal, copper, gray = "#162E42", "#006E70", "#AB490D", "#607485"
     plt.rcParams.update({"font.size": 10, "text.color": ink, "axes.labelcolor": ink,
                          "ytick.color": ink, "xtick.color": ink, "axes.spines.top": False,
+                         "axes.spines.right": False, "axes.spines.left": False, "axes.edgecolor": "#CAD3D7"})
