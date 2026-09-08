@@ -16,3 +16,4 @@ def main():
     plt.rcParams.update({"font.size": 10, "text.color": ink, "axes.labelcolor": ink,
                          "ytick.color": ink, "xtick.color": ink, "axes.spines.top": False,
                          "axes.spines.right": False, "axes.spines.left": False, "axes.edgecolor": "#CAD3D7"})
+    fig, a = plt.subplots(figsize=(7.6, 5.3))
