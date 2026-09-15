@@ -17,3 +17,5 @@ def main():
                          "ytick.color": ink, "xtick.color": ink, "axes.spines.top": False,
                          "axes.spines.right": False, "axes.spines.left": False, "axes.edgecolor": "#CAD3D7"})
     fig, a = plt.subplots(figsize=(7.6, 5.3))
+    fig.subplots_adjust(left=.12, right=.96, bottom=.23, top=.75)
+    a.tick_params(length=0, pad=7)
