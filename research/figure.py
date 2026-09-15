@@ -19,3 +19,4 @@ def main():
     fig, a = plt.subplots(figsize=(7.6, 5.3))
     fig.subplots_adjust(left=.12, right=.96, bottom=.23, top=.75)
     a.tick_params(length=0, pad=7)
+    a.grid(axis="y", lw=.7, color="#E2E7EB")
