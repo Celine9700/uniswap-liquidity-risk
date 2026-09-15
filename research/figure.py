@@ -20,3 +20,5 @@ def main():
     fig.subplots_adjust(left=.12, right=.96, bottom=.23, top=.75)
     a.tick_params(length=0, pad=7)
     a.grid(axis="y", lw=.7, color="#E2E7EB")
+    a.set_axisbelow(True)
+    a.axhline(0, color=gray, lw=.9)
