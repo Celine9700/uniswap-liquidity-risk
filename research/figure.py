@@ -22,3 +22,4 @@ def main():
     a.grid(axis="y", lw=.7, color="#E2E7EB")
     a.set_axisbelow(True)
     a.axhline(0, color=gray, lw=.9)
+    a.text(0, 1.32, "Can selective pauses cut losses?", transform=a.transAxes, fontsize=14, fontweight="bold")
