@@ -25,3 +25,4 @@ def main():
     a.text(0, 1.32, "Can selective pauses cut losses?", transform=a.transAxes, fontsize=14, fontweight="bold")
     a.text(0, 1.21, "Net flow markout, USD per day   /   80% minimum participation", transform=a.transAxes, fontsize=10, color=gray)
     days = np.arange(len(lp))
+    for i, (key, label, color) in enumerate([("always_in", "Always in", gray),
