@@ -28,3 +28,4 @@ def main():
     for i, (key, label, color) in enumerate([("always_in", "Always in", gray),
                                             ("quota_calendar", "Calendar", copper),
                                             ("quota_ridge", "Ridge", teal)]):
+        a.bar(days + (i - 1) * .24, [r[key]["net"] for r in lp.values()], .22,
