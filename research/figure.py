@@ -29,3 +29,4 @@ def main():
                                             ("quota_calendar", "Calendar", copper),
                                             ("quota_ridge", "Ridge", teal)]):
         a.bar(days + (i - 1) * .24, [r[key]["net"] for r in lp.values()], .22,
+              color=color, label=label, zorder=2)
