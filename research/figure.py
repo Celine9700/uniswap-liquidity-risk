@@ -30,3 +30,5 @@ def main():
                                             ("quota_ridge", "Ridge", teal)]):
         a.bar(days + (i - 1) * .24, [r[key]["net"] for r in lp.values()], .22,
               color=color, label=label, zorder=2)
+    a.set_ylim(-1120, 100)
+    a.set_xticks(days, [f"Sep {s[-2:]}" for s in lp])
