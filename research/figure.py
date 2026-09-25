@@ -32,3 +32,4 @@ def main():
               color=color, label=label, zorder=2)
     a.set_ylim(-1120, 100)
     a.set_xticks(days, [f"Sep {s[-2:]}" for s in lp])
+    a.set_yticks(np.arange(-1000, 1, 250))
