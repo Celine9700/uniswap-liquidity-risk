@@ -33,3 +33,5 @@ def main():
     a.set_ylim(-1120, 100)
     a.set_xticks(days, [f"Sep {s[-2:]}" for s in lp])
     a.set_yticks(np.arange(-1000, 1, 250))
+    a.legend(frameon=False, ncol=3, loc="lower left", bbox_to_anchor=(-.025, 1.00), handlelength=1.2)
+    a.set_xlabel("September 2026  ·  $1 million starting position", labelpad=12)
