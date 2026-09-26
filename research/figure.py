@@ -38,3 +38,6 @@ def main():
     fig.text(.12, .045, "Development replay only.", color=gray, fontsize=10)
     fig.savefig(RESULTS / "comparison.png", dpi=165)
     plt.close(fig)
+
+
+if __name__ == "__main__":
