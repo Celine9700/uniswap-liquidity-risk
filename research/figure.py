@@ -36,3 +36,5 @@ def main():
     a.legend(frameon=False, ncol=3, loc="lower left", bbox_to_anchor=(-.025, 1.00), handlelength=1.2)
     a.set_xlabel("September 2026  ·  $1 million starting position", labelpad=12)
     fig.text(.12, .045, "Development replay only.", color=gray, fontsize=10)
+    fig.savefig(RESULTS / "comparison.png", dpi=165)
+    plt.close(fig)
