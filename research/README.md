@@ -15,3 +15,6 @@ Consider a hypothetical $1 million ETH/USDC position on Ethereum, centered daily
 The replay processed **95,355 swaps over 12 days**. We fit a fixed ridge regression on September 15–22 and compared policies on September 23–26. All four comparison days belong to the development period. The negative numbers below are short-horizon flow markouts, not total investment returns.
 
 | Policy | Blocks active | Switches per day | Net USD per day |
+|---|---:|---:|---:|
+| Always active | 100.00% | 0 | −607.75 |
+| Leave at first opportunity | 0.03% | 1 | −1.08 |
