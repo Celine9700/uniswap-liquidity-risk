@@ -9,3 +9,9 @@ On September 25 even a provider with perfect foresight could not break even whil
 ![Daily pool results at an 80 percent minimum](results/comparison.png)
 
 ## Uniswap v3 liquidity provision
+
+Consider a hypothetical $1 million ETH/USDC position on Ethereum, centered daily with a ±5% range. Decisions use information available four seconds after a block and become effective two blocks later. The outcome measures the position's share of historical swap flows at a 12-second reference price, including fees and subtracting switching costs. It omits inventory revaluation, borrowing, hedging and the position's own effect on future trades.
+
+The replay processed **95,355 swaps over 12 days**. We fit a fixed ridge regression on September 15–22 and compared policies on September 23–26. All four comparison days belong to the development period. The negative numbers below are short-horizon flow markouts, not total investment returns.
+
+| Policy | Blocks active | Switches per day | Net USD per day |
