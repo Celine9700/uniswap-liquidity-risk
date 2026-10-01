@@ -18,3 +18,6 @@ The replay processed **95,355 swaps over 12 days**. We fit a fixed ridge regress
 |---|---:|---:|---:|
 | Always active | 100.00% | 0 | −607.75 |
 | Leave at first opportunity | 0.03% | 1 | −1.08 |
+| Pause at high volatility | 95.13% | 15.5 | −362.00 |
+| Ridge, unrestricted | 62.87% | 97 | −209.10 |
+| Calendar, 80% minimum | 80.07% | 114 | −701.31 |
