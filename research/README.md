@@ -21,3 +21,8 @@ The replay processed **95,355 swaps over 12 days**. We fit a fixed ridge regress
 | Pause at high volatility | 95.13% | 15.5 | −362.00 |
 | Ridge, unrestricted | 62.87% | 97 | −209.10 |
 | Calendar, 80% minimum | 80.07% | 114 | −701.31 |
+| Ridge, 80% minimum | 83.65% | 93.5 | −532.17 |
+
+The unrestricted model improved on staying in by $398.65 per day but trailed immediate exit by $208.02. Its daily gross markout was −$49.95. Gas consumed $116.83 and rebalancing cost $42.32. Even removing gas from those same trades left −$92.27 per day. Starting outside gives zero under this accounting and has a different opening condition.
+
+**What if the provider must remain active?** After examining the initial results, we added an illustrative 80% minimum at every point during the day. The model improved on the calendar by $169.14 per day on average and beat it on all four days. It improved on staying in by $75.58 on average, beating it on three days. It still lost on all four. The policies differed in total active time and switch counts. The comparison does not isolate forecasting skill.
