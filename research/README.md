@@ -36,3 +36,6 @@ The [dynamic program and column generation calculation](methods.md#pricing-the-c
 | September 2026 | Ridge with mandate | Feasible hindsight | Upper bound with mandate | Best without mandate |
 |---|---:|---:|---:|---:|
 | 23 | −$789.97 | +$316.89 | +$327.99 | +$503.65 |
+| 24 | −$442.70 | +$826.63 | +$830.80 | +$1,070.33 |
+| **25** | **−$824.44** | **−$18.63** | **−$14.42** | **+$174.15** |
+| 26 | −$71.56 | +$135.52 | +$138.46 | +$150.76 |
