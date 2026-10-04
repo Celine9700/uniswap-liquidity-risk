@@ -39,3 +39,9 @@ The [dynamic program and column generation calculation](methods.md#pricing-the-c
 | 24 | −$442.70 | +$826.63 | +$830.80 | +$1,070.33 |
 | **25** | **−$824.44** | **−$18.63** | **−$14.42** | **+$174.15** |
 | 26 | −$71.56 | +$135.52 | +$138.46 | +$150.76 |
+
+September 25 is a useful counterexample within this simulation. Even switching with perfect information, every feasible path lost at least about $14.42. The other dates do not imply that any trader could have identified the profitable switches in time. The calculation assumes the same recorded trades regardless of the simulated provider's decisions. Changing inclusion, gas, the range or the flow model may change the conclusion.
+
+## Reproduction
+
+Run these from the repository root. Versions are in [requirements.txt](requirements.txt).
