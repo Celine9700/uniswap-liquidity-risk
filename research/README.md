@@ -32,3 +32,7 @@ An exact calculation with advance knowledge of every trade gave +$22.37 per day 
 ### Could a better forecast have reached break-even?
 
 The [dynamic program and column generation calculation](methods.md#pricing-the-cost-of-the-commitment) bracket the best possible net flow markout under the 80% mandate. The lower endpoint comes from a feasible schedule using hindsight. The upper endpoint comes from pricing participation shortfalls. Both allow pauses of any length. These are optimization bounds on the recorded paths, not confidence intervals.
+
+| September 2026 | Ridge with mandate | Feasible hindsight | Upper bound with mandate | Best without mandate |
+|---|---:|---:|---:|---:|
+| 23 | −$789.97 | +$316.89 | +$327.99 | +$503.65 |
