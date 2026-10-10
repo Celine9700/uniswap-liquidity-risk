@@ -45,3 +45,7 @@ September 25 is a useful counterexample within this simulation. Even switching w
 ## Reproduction
 
 Run these from the repository root. Versions are in [requirements.txt](requirements.txt).
+
+```powershell
+python -B -m pytest -q -p no:cacheprovider research/tests
+python -B -m research.lp_study
