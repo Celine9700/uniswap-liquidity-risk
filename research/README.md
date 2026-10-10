@@ -56,3 +56,10 @@ python -B -m research.figure
 * The LP run requires the existing compiled replay in `liquidity/build`, cached main-pool development opening state, daily events and Binance bars for September 15–26. The first hour of the first day is excluded for warmup. Each day's clock, continuity, fee assumption and response to a future price shock are checked. The separate [full development replay](../liquidity/reports/replay-main-dev.json) recorded zero discrepancies against the chain snapshot over 40 days.
 * The scripts use cached public data. No keys, order placement or network calls are required. The JSON report contains model choices and local file hashes. Binary and archive hashes can differ after a rebuild. Run validation before replacing outputs to check an existing run, and archive old outputs before a replication.
 * Without the large caches, the synthetic tests, evidence search, saved results and figure script still work. The original data collection steps live under [liquidity](../liquidity/collect.py). This study never calls a holdout stage.
+
+## Find evidence for a claim
+
+The [offline index](sources.json) holds 6 source records with author, venue, locator, summary, limitation and relevance to the experiment. [BM25 retrieval](evidence.py) ranks lexical matches. It searches the curated records, including some abstract-only summaries. It cannot establish priority or exhaustive coverage. The methods note links each important comparison back to a source. No paper text enters the trading features.
+
+```powershell
+python -B -X utf8 -m research.evidence "exit re-entry gas markout" --topic liquidity --limit 3
