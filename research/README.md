@@ -63,3 +63,8 @@ The [offline index](sources.json) holds 6 source records with author, venue, loc
 
 ```powershell
 python -B -X utf8 -m research.evidence "exit re-entry gas markout" --topic liquidity --limit 3
+```
+
+## Scope
+
+I had already seen these dates. The study doesn't establish a live advantage or a basis for deploying capital.
