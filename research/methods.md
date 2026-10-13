@@ -9,3 +9,7 @@ How much improvement over a simple feasible policy survives delayed information,
 ### Accounting and information
 
 Let $x_i$ equal one if the position is active during block $i$. Let $r_i$ be the signed USD value of a share of that block's swap flows, including fees net of the protocol share, marked 12 seconds after each trade. The position's own liquidity dilutes its share. Let $q_i$ be the ETH quantity corresponding to the range immediately before block $i$, $p_i$ the prior block's available ETH price, and $g_i$ the estimated gas cost at the effective block. With paired exit and return blocks $(j,i)$, the daily score is
+
+$$
+R(x)=\sum_i x_i r_i-\sum_{i>0}g_i|x_i-x_{i-1}|-
+10^{-4}\sum_{(j,i)}p_i|q_i-q_j|.
