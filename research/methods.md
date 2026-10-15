@@ -13,3 +13,8 @@ Let $x_i$ equal one if the position is active during block $i$. Let $r_i$ be the
 $$
 R(x)=\sum_i x_i r_i-\sum_{i>0}g_i|x_i-x_{i-1}|-
 10^{-4}\sum_{(j,i)}p_i|q_i-q_j|.
+$$
+
+A terminal exit has no re-entry charge. Each new day resets the position, so cross-day financing and re-entry costs are absent. This flow score differs from terminal wealth and from the continuous-time loss-versus-rebalancing benchmark in [Milionis et al.](https://arxiv.org/abs/2208.06046v6). A serious capital-allocation study would reconcile token balances, external hedges, fees, hedge slippage, funding and liquidation cash flows against an explicit alternative portfolio.
+
+At block $t$ a ridge model predicts the sum over $t+2,\ldots,t+26$. The fixed penalty is 0.01. Training uses only complete labels whose last mark is strictly before the UTC day boundary. The model sees exchange bars ending by the estimated block time plus four seconds, gas, price discrepancies, volume and fully matured historical markouts. The clock propagates forward conservatively across blocks without events. The ledger charges actual simulated switching costs when the decision takes effect. The unrestricted signal compares the forecast with positive and negative **current** gas. Inside that band it retains its prior target.
