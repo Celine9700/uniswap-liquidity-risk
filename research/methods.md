@@ -24,3 +24,9 @@ At block $t$ a ridge model predicts the sum over $t+2,\ldots,t+26$. The fixed pe
 For an illustrative minimum $u=0.8$, require $\sum_{i=0}^{k-1}x_i\ge uk$ for every prefix of length $k$. The controller tracks $C_k=5\sum_{i<k}x_i-4k$. Active blocks add one credit. Inactive blocks consume four. Two opening blocks are already committed. A 25-block pause requires 100 credits before the first inactive block and at least one active block since the previous pause.
 
 **Feasibility.** By induction, credit cannot become negative. Each pause starts with enough credit for its entire duration, while all remaining blocks add credit. Day-end truncation preserves the prefix property. This construction needs no advance knowledge of the day's block count. The calendar pauses whenever eligible. The forecast policy additionally requires a predicted loss exceeding twice currently estimated gas. Its decision threshold omits future inventory cost, which is charged in evaluation.
+
+Active here means the position is posted. The range can move out of the money. A real liquidity commitment should measure in-range depth and executable size at specified distances from the reference price. The 80% example was added after viewing the initial replay. It is a hypothesis generator.
+
+### Hindsight bounds
+
+For zero-based blocks, $B_i$ is the best accumulated score through block $i-1$ ending active. Before the delay $d$, set $B_i=\sum_{k<i}r_k$. For $i\ge d$ an exit banks $E_i=B_i-g_i$. An active state during block $i$ can continue or return from an earlier exit. Thus
