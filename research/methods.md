@@ -34,3 +34,9 @@ For zero-based blocks, $B_i$ is the best accumulated score through block $i-1$ e
 $$
 B_{i+1}=r_i+\max\left(B_i,\ \max_{d\le j<i}\{E_j-g_i-10^{-4}p_i|q_i-q_j|\}\right).
 $$
+
+The final value is $\max(B_n,\max_{d\le j<n} E_j)$. The empty maximum is $-\infty$. Every feasible path ending active has one of these predecessors. Conversely each predecessor constructs a valid path. This proves exactness under the stated reset, cost and delay conventions, in $O(n^2)$ time and $O(n)$ space. The [tests](tests/test_lp_study.py) compare the reconstructed path against exhaustive enumeration on short streams.
+
+This is a perfect-information relaxation in the sense of [Brown, Smith and Sun](https://doi.org/10.1287/opre.1090.0796). The unrestricted oracle also relaxes the participation requirement. Its distance from ridge includes unpredictable future variation and, for quota policies, the cost of the relaxed constraint. The always-out policy begins in a different state.
+
+### Pricing the cost of the commitment
