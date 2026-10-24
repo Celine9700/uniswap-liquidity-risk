@@ -40,3 +40,8 @@ The final value is $\max(B_n,\max_{d\le j<n} E_j)$. The empty maximum is $-\inft
 This is a perfect-information relaxation in the sense of [Brown, Smith and Sun](https://doi.org/10.1287/opre.1090.0796). The unrestricted oracle also relaxes the participation requirement. Its distance from ridge includes unpredictable future variation and, for quota policies, the cost of the relaxed constraint. The always-out policy begins in a different state.
 
 ### Pricing the cost of the commitment
+
+We also bound the best hindsight path that meets the 80% requirement. This bound allows arbitrary pause lengths, making it valid for any qualifying 25-block rule. Let $A_k(x)=\sum_{i<k}x_i$ and $h_k=\lceil 4k/5\rceil$. For *any* nonnegative prices $\lambda_k$, the following inequality holds for every feasible path $y$.
+
+$$
+R(y)\le \max_x\left\{R(x)+\sum_{k=1}^n\lambda_k[A_k(x)-h_k]\right\}=U(\lambda).
