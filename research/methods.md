@@ -30,3 +30,7 @@ Active here means the position is posted. The range can move out of the money. A
 ### Hindsight bounds
 
 For zero-based blocks, $B_i$ is the best accumulated score through block $i-1$ ending active. Before the delay $d$, set $B_i=\sum_{k<i}r_k$. For $i\ge d$ an exit banks $E_i=B_i-g_i$. An active state during block $i$ can continue or return from an earlier exit. Thus
+
+$$
+B_{i+1}=r_i+\max\left(B_i,\ \max_{d\le j<i}\{E_j-g_i-10^{-4}p_i|q_i-q_j|\}\right).
+$$
