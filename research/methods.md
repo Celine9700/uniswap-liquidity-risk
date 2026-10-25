@@ -45,3 +45,8 @@ We also bound the best hindsight path that meets the 80% requirement. This bound
 
 $$
 R(y)\le \max_x\left\{R(x)+\sum_{k=1}^n\lambda_k[A_k(x)-h_k]\right\}=U(\lambda).
+$$
+
+The slack term for $y$ is nonnegative. The maximum considers every possible path with the original opening delay, including $y$. To compute it, add the suffix sum $\sum_{k>i}\lambda_k$ to each active reward and subtract $\sum_k\lambda_k h_k$ from the dynamic program's value. The gas and inventory charges stay unchanged.
+
+The [implementation](lp_study.py) uses column generation. Start with the always-active path. At each iteration, solve a small linear program over probabilities on paths already found, maximizing expected reward subject to $\mathbb{E} A_k\ge h_k$. Take its nonnegative dual prices and solve the unrestricted dynamic program with the adjusted rewards. Insert that path and keep the smallest upper bound, stopping at a mixture gap below $10^{-6}$ USD, a repeated path or 32 rounds. The bound remains valid if stopped early. The restricted mixture can combine paths that fail different prefixes, so its objective alone does not certify the best single path.
