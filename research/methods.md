@@ -50,3 +50,9 @@ $$
 The slack term for $y$ is nonnegative. The maximum considers every possible path with the original opening delay, including $y$. To compute it, add the suffix sum $\sum_{k>i}\lambda_k$ to each active reward and subtract $\sum_k\lambda_k h_k$ from the dynamic program's value. The gas and inventory charges stay unchanged.
 
 The [implementation](lp_study.py) uses column generation. Start with the always-active path. At each iteration, solve a small linear program over probabilities on paths already found, maximizing expected reward subject to $\mathbb{E} A_k\ge h_k$. Take its nonnegative dual prices and solve the unrestricted dynamic program with the adjusted rewards. Insert that path and keep the smallest upper bound, stopping at a mixture gap below $10^{-6}$ USD, a repeated path or 32 rounds. The bound remains valid if stopped early. The restricted mixture can combine paths that fail different prefixes, so its objective alone does not certify the best single path.
+
+For a **lower bound on constrained hindsight**, shorten each absence from the start until cumulative inactive blocks at its end $k$ are at most $\lfloor k/5\rfloor$. This suffices because the end of an absence has the least participation credit. Recompute gas and inventory on the resulting single path and retain the best. It can see the future. The [enumeration tests](tests/test_participation.py) check both bounds against every possible schedule on short paths. Neither bound is an estimate of expected future earnings.
+
+## What would warrant a submission?
+
+1. **Choose one main claim before accessing new data.** Test whether a delayed controller improves net marked flow over an exposure- and turnover-matched schedule subject to executable depth.
