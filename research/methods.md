@@ -56,3 +56,7 @@ For a **lower bound on constrained hindsight**, shorten each absence from the st
 ## What would warrant a submission?
 
 1. **Choose one main claim before accessing new data.** Test whether a delayed controller improves net marked flow over an exposure- and turnover-matched schedule subject to executable depth.
+2. **Lock a fresh sample.** Exclude all pilot, development and inspected dates and any overlapping evaluations. Fix the universe, outages, denominator, minimum useful effect, exact fees, terminal policy and number of trials. Estimate required calendar days from development-day variability and dependence, then fix the horizon. Fix the protocol version too.
+3. **Identify mechanisms.** Match switch count and active depth with training-calibrated randomized schedules, simulate failed inclusion, charge cross-day costs and replay a second fee tier.
+4. **Quantify uncertainty at the correct level.** Pair by day. Resample contiguous days jointly across policies, recomputing tail statistics within each draw. Report sensitivity to block length, simultaneous intervals for secondary comparisons and all excluded days.
+5. **Falsify the proposed contribution.** If a schedule with the same participation and turnover closes the LP gap, attribute the improvement to lower exposure or fewer actions. Publishable novelty would require a broader prior-art search, a tight and useful bound or a generalizable empirical mechanism, and independent replication. The pilot establishes none of these on its own.
