@@ -9,3 +9,7 @@ People who supply tokens to a Uniswap pool earn fees and lose to traders who kno
 | Always in | −$613.61 | 1 |
 | Leave when prices are volatile | −$66.28 | 3 |
 | Ridge regression | −$21.89 | 5 |
+| Boosted trees | −$0.77 | 3 |
+| Always out | $0 | 0 |
+
+The better a rule did, the more it stayed away. Each result values the position's trades at the Binance price 12 seconds later, adds fees, and subtracts gas and rebalancing.
