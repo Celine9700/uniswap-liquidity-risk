@@ -5,3 +5,5 @@ People who supply tokens to a Uniswap pool earn fees and lose to traders who kno
 **So far, no.** On two weeks of October 2026 that I kept apart for choosing settings, every rule that took part lost money. Staying out cost nothing.
 
 | $1 million position, 11 to 24 October | Average per day | Days with a gain, of 14 |
+|---|---:|---:|
+| Always in | −$613.61 | 1 |
