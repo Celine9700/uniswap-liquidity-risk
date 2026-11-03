@@ -21,3 +21,7 @@ A [separate study](../research/README.md) asks what a provider could have earned
 ## The replay
 
 [pool.hpp](cpp/pool.hpp) is a C++20 version of Uniswap v3's swap arithmetic, with the same 256-bit integers and rounding. I ran 40 days of the USDC/WETH 0.05% pool through it: 279,500 swaps and 5,009 changes in liquidity. Every amount, price and fee matched the blockchain, and so did all 1,518 price ticks at the end. The median swap took 19 µs. [Details](reports/replay-main-dev.json).
+
+## Mistakes I fixed
+
+A second look at this code found four defects:
