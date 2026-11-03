@@ -31,3 +31,6 @@ A second look at this code found four defects:
 | Empty Ethereum slots made some block times too late, which let a decision see newer prices | Times now run forward from a known lower bound |
 | A late trade could put a validation-day price into a training label | A label needs its whole horizon inside the day |
 | A protocol fee change applied to the whole block | It now applies from its place inside the block |
+| A constant input broke the ridge model | Constant columns contribute nothing |
+
+Each has a test in [tests](tests/test_model.py).
