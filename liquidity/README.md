@@ -25,3 +25,7 @@ A [separate study](../research/README.md) asks what a provider could have earned
 ## Mistakes I fixed
 
 A second look at this code found four defects:
+
+| Defect | Fix |
+|---|---|
+| Empty Ethereum slots made some block times too late, which let a decision see newer prices | Times now run forward from a known lower bound |
