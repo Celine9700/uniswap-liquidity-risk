@@ -42,3 +42,6 @@ Each has a test in [tests](tests/test_model.py).
 It can sell everything at once, or in six parts over 50 minutes while arbitrage refills the pool.
 
 | Withdrawn | ETH falls | Pool left | Paid, all at once | Paid, six parts |
+|---:|---:|---:|---:|---:|
+| 10% | any | any | 100% | 100% |
+| 30% | 0% | 100% | 77% | 100% |
