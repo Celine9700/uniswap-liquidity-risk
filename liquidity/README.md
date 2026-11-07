@@ -34,3 +34,7 @@ A second look at this code found four defects:
 | A constant input broke the ridge model | Constant columns contribute nothing |
 
 Each has a test in [tests](tests/test_model.py).
+
+## What if everyone wants their money back?
+
+[stress.py](stress.py) puts an invented fund on top of the real pool. The fund holds $20 million, 10% in cash and the rest in ETH that it can only sell here. Some investors ask to leave, ETH falls, and other providers pull out of the pool. The fund won't sell more than 2% below the outside price.
