@@ -45,3 +45,5 @@ It can sell everything at once, or in six parts over 50 minutes while arbitrage 
 |---:|---:|---:|---:|---:|
 | 10% | any | any | 100% | 100% |
 | 30% | 0% | 100% | 77% | 100% |
+| 30% | 10% | 50% | 45% | 86% |
+| 30% | 30% | 50% | 64% | 100% |
