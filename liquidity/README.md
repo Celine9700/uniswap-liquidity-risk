@@ -59,3 +59,7 @@ It can sell everything at once, or in six parts over 50 minutes while arbitrage 
 **This is a simulation.** The pool is a copy of the real one at block 25979136 on 15 September 2026. The fund, the shocks and the withdrawals are made up, and nothing here says how likely they are. [All 64 results](reports/stress.json) come from [these settings](stress.json).
 
 ## Run it
+
+From this folder, with the packages in [research/requirements.txt](../research/requirements.txt). The tests and the stress run are offline.
+
+~~~powershell
