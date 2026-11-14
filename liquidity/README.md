@@ -49,3 +49,6 @@ It can sell everything at once, or in six parts over 50 minutes while arbitrage 
 | 30% | 30% | 50% | 64% | 100% |
 | 60% | 0% | 100% | 38% | 100% |
 | 60% | 10% | 50% | 22% | 43% |
+| 60% | 10% | 10% | 19% | 23% |
+
+- Cash covers the 10% case. Beyond that the pool decides.
