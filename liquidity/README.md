@@ -52,3 +52,6 @@ It can sell everything at once, or in six parts over 50 minutes while arbitrage 
 | 60% | 10% | 10% | 19% | 23% |
 
 - Cash covers the 10% case. Beyond that the pool decides.
+- Selling in parts always paid at least as much. It works only if someone brings the price back between sales. If arbitrage closes half the gap each time, the 86% above becomes 66%.
+- A larger fall isn't always harder. This pool held more liquidity 30% down than 10% down.
+- If the fund still pays out at the old, higher price, the people who stay lose about $550,000 in the middle case. That dwarfs the $5,000 to $29,000 cost of selling.
