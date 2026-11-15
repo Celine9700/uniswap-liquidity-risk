@@ -65,3 +65,5 @@ From this folder, with the packages in [research/requirements.txt](../research/r
 ~~~powershell
 cmake -S . -B build -DCMAKE_CXX_COMPILER=g++ -G Ninja
 cmake --build build
+python -m pytest -q
+python stress.py
