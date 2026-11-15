@@ -63,3 +63,5 @@ It can sell everything at once, or in six parts over 50 minutes while arbitrage 
 From this folder, with the packages in [research/requirements.txt](../research/requirements.txt). The tests and the stress run are offline.
 
 ~~~powershell
+cmake -S . -B build -DCMAKE_CXX_COMPILER=g++ -G Ninja
+cmake --build build
