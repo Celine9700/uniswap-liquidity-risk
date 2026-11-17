@@ -67,3 +67,8 @@ cmake -S . -B build -DCMAKE_CXX_COMPILER=g++ -G Ninja
 cmake --build build
 python -m pytest -q
 python stress.py
+~~~
+
+The other results need the pool's history, which comes from public data and isn't in the repository.
+
+~~~powershell
