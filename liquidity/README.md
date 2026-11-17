@@ -72,3 +72,5 @@ python stress.py
 The other results need the pool's history, which comes from public data and isn't in the repository.
 
 ~~~powershell
+python collect.py main dev
+python study.py verify dev
