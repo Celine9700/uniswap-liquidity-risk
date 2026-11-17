@@ -74,3 +74,5 @@ The other results need the pool's history, which comes from public data and isn'
 ~~~powershell
 python collect.py main dev
 python study.py verify dev
+python study.py develop
+~~~
