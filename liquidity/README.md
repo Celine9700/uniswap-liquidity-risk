@@ -76,3 +76,7 @@ python collect.py main dev
 python study.py verify dev
 python study.py develop
 ~~~
+
+`freeze` and `holdout` come next and can't be undone, so I left them out on purpose.
+
+## Limits
