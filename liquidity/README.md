@@ -80,3 +80,7 @@ python study.py develop
 `freeze` and `holdout` come next and can't be undone, so I left them out on purpose.
 
 ## Limits
+
+- One pool and one position width. No hedge, no borrowing.
+- The position doesn't change what traders do.
+- The stress test has one venue. A real fund could sell elsewhere, and a real panic would drain those places too.
