@@ -1,3 +1,7 @@
 > **Git practice** · This branch uses fictional dates from January 2025 through December 2026. The work was recorded on December 24 and 25, 2026. [See the actual project history](https://github.com/Celine9700/uniswap-liquidity-risk/commits/main/).
 
 # Can liquidity providers on Uniswap make money?
+
+People who supply tokens to a Uniswap pool earn a fee on each trade. If the pool sells ether just before its price jumps, the loss can wipe out that fee. I studied the 0.05% USDC/WETH pool on Ethereum to see how often fees covered those losses, whether a provider could step out in time and how much a fund could raise by selling through the pool.
+
+| Study | Main finding | Data or scenario |
