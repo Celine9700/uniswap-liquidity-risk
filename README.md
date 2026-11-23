@@ -5,3 +5,6 @@
 People who supply tokens to a Uniswap pool earn a fee on each trade. If the pool sells ether just before its price jumps, the loss can wipe out that fee. I studied the 0.05% USDC/WETH pool on Ethereum to see how often fees covered those losses, whether a provider could step out in time and how much a fund could raise by selling through the pool.
 
 | Study | Main finding | Data or scenario |
+|---|---|---|
+| [Uniswap fees](#where-the-fees-went-on-uniswap) | Fees fell short of the pool's trading losses on all three days when measured 12 seconds after each swap. | 22,598 swaps on November 14, 17 and 19, 2026 |
+| [When to provide liquidity](#can-a-liquidity-provider-leave-in-time) | The best active strategy lost **$0.77 a day** on average. Staying out cost nothing. | 14 days used to tune the rules. The final test is still pending. |
