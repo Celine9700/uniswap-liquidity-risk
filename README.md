@@ -8,3 +8,6 @@ People who supply tokens to a Uniswap pool earn a fee on each trade. If the pool
 |---|---|---|
 | [Uniswap fees](#where-the-fees-went-on-uniswap) | Fees fell short of the pool's trading losses on all three days when measured 12 seconds after each swap. | 22,598 swaps on November 14, 17 and 19, 2026 |
 | [When to provide liquidity](#can-a-liquidity-provider-leave-in-time) | The best active strategy lost **$0.77 a day** on average. Staying out cost nothing. | 14 days used to tune the rules. The final test is still pending. |
+| [Withdrawal stress](#what-if-everyone-wants-their-money-back) | A simulated $20 million fund paid **86%** of withdrawals in six sales, versus **45%** in one sale. | Investors requested 30% of the fund, ETH fell 10% and pool liquidity halved. |
+
+I placed no live orders for any of this.
