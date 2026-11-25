@@ -11,3 +11,9 @@ People who supply tokens to a Uniswap pool earn a fee on each trade. If the pool
 | [Withdrawal stress](#what-if-everyone-wants-their-money-back) | A simulated $20 million fund paid **86%** of withdrawals in six sales, versus **45%** in one sale. | Investors requested 30% of the fund, ETH fell 10% and pool liquidity halved. |
 
 I placed no live orders for any of this.
+
+## Where the fees went on Uniswap
+
+On November 17, 2026, traders paid about $5 for every $10,000 they swapped in Uniswap's 0.05% USDC/WETH pool. Uniswap kept $1.25. That left $3.75 for the people who supplied the tokens.
+
+For each swap, I used the Binance price 12 seconds after its Ethereum block to compare what the pool gave up with what it received. For every $10,000 traded that day, the pool gave up about $7.45 more than it got back before fees. That left a loss of $3.70 after fees.
