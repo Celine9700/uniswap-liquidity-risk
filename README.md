@@ -17,3 +17,7 @@ I placed no live orders for any of this.
 On November 17, 2026, traders paid about $5 for every $10,000 they swapped in Uniswap's 0.05% USDC/WETH pool. Uniswap kept $1.25. That left $3.75 for the people who supplied the tokens.
 
 For each swap, I used the Binance price 12 seconds after its Ethereum block to compare what the pool gave up with what it received. For every $10,000 traded that day, the pool gave up about $7.45 more than it got back before fees. That left a loss of $3.70 after fees.
+
+I [checked 22,598 swaps](fees/README.md) across three days. The pool also lost money by that measure on November 14 and 19. Those [figures](fees/results.json) cover the whole pool. An individual provider's return depends on the price range they chose and what they paid in gas.
+
+## Can a liquidity provider leave in time?
