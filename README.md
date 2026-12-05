@@ -27,3 +27,6 @@ If the pool loses money in some stretches, a provider could try to step out befo
 First I needed a copy of the pool I could trust. I rewrote Uniswap's arithmetic in [C++](liquidity/cpp/pool.hpp) and replayed 279,500 swaps over 40 days. Every amount matched the blockchain exactly.
 
 Each rule uses only information available four seconds after a block. Its decision takes effect two blocks later. The provider pays a network fee (gas) each time it leaves or returns. On return, it also pays to adjust the amount of ether it holds.
+
+| October 11 to 24, 2026 | Average per day | Time in the pool |
+|---|---:|---:|
