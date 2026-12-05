@@ -21,3 +21,9 @@ For each swap, I used the Binance price 12 seconds after its Ethereum block to c
 I [checked 22,598 swaps](fees/README.md) across three days. The pool also lost money by that measure on November 14 and 19. Those [figures](fees/results.json) cover the whole pool. An individual provider's return depends on the price range they chose and what they paid in gas.
 
 ## Can a liquidity provider leave in time?
+
+If the pool loses money in some stretches, a provider could try to step out before they start. I tested that with a simulated $1 million position in the same pool, covering prices 5% either side of the day's opening price.
+
+First I needed a copy of the pool I could trust. I rewrote Uniswap's arithmetic in [C++](liquidity/cpp/pool.hpp) and replayed 279,500 swaps over 40 days. Every amount matched the blockchain exactly.
+
+Each rule uses only information available four seconds after a block. Its decision takes effect two blocks later. The provider pays a network fee (gas) each time it leaves or returns. On return, it also pays to adjust the amount of ether it holds.
