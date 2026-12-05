@@ -30,3 +30,6 @@ Each rule uses only information available four seconds after a block. Its decisi
 
 | October 11 to 24, 2026 | Average per day | Time in the pool |
 |---|---:|---:|
+| Always in | −$613.61 | 100% |
+| Leave when prices are volatile | −$66.28 | 49% |
+| Ridge regression | −$21.89 | 19% |
