@@ -33,3 +33,5 @@ Each rule uses only information available four seconds after a block. Its decisi
 | Always in | −$613.61 | 100% |
 | Leave when prices are volatile | −$66.28 | 49% |
 | Ridge regression | −$21.89 | 19% |
+| Boosted trees | −$0.77 | 13% |
+| Always out | $0 | 0% |
