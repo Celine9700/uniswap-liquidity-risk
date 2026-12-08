@@ -35,3 +35,7 @@ Each rule uses only information available four seconds after a block. Its decisi
 | Ridge regression | −$21.89 | 19% |
 | Boosted trees | −$0.77 | 13% |
 | Always out | $0 | 0% |
+
+**The rules lost less mostly because they stayed away more.** None of them beat never joining. I also used these two weeks to pick the settings, so they flatter the rules if anything. The [final test](liquidity/README.md) covers November 20 to December 10, and I haven't opened it.
+
+What if the provider has promised to stay? In a separate September study, I checked after every block whether the provider had been active for at least 80% of the blocks so far that day. On September 25, even a provider [who knew every future trade](research/README.md#could-a-better-forecast-have-reached-break-even) would have lost at least $14.42 under that rule.
