@@ -39,3 +39,9 @@ Each rule uses only information available four seconds after a block. Its decisi
 **The rules lost less mostly because they stayed away more.** None of them beat never joining. I also used these two weeks to pick the settings, so they flatter the rules if anything. The [final test](liquidity/README.md) covers November 20 to December 10, and I haven't opened it.
 
 What if the provider has promised to stay? In a separate September study, I checked after every block whether the provider had been active for at least 80% of the blocks so far that day. On September 25, even a provider [who knew every future trade](research/README.md#could-a-better-forecast-have-reached-break-even) would have lost at least $14.42 under that rule.
+
+## What if everyone wants their money back?
+
+A fund can look healthy and still be unable to sell fast enough. I invented one with $20 million, 10% in cash and the rest in ether, and made it sell through a copy of the real pool from September 15, 2026.
+
+Some investors ask for their money, the price of ether falls, and other providers pull out of the pool. The fund refuses to sell more than 2% below the outside price. It can sell everything at once, or in six parts over 50 minutes.
