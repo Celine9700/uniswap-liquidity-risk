@@ -45,3 +45,6 @@ What if the provider has promised to stay? In a separate September study, I chec
 A fund can look healthy and still be unable to sell fast enough. I invented one with $20 million, 10% in cash and the rest in ether, and made it sell through a copy of the real pool from September 15, 2026.
 
 Some investors ask for their money, the price of ether falls, and other providers pull out of the pool. The fund refuses to sell more than 2% below the outside price. It can sell everything at once, or in six parts over 50 minutes.
+
+| Investors leaving | Ether falls | Pool left | Paid, selling at once | Paid, selling in six parts |
+|---:|---:|---:|---:|---:|
