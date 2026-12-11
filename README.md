@@ -48,3 +48,6 @@ Some investors ask for their money, the price of ether falls, and other provider
 
 | Investors leaving | Ether falls | Pool left | Paid, selling at once | Paid, selling in six parts |
 |---:|---:|---:|---:|---:|
+| 10% | up to 30% | as little as 10% | 100% | 100% |
+| 30% | 0% | 100% | 77% | 100% |
+| 30% | 10% | 50% | 45% | 86% |
