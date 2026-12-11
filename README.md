@@ -51,3 +51,5 @@ Some investors ask for their money, the price of ether falls, and other provider
 | 10% | up to 30% | as little as 10% | 100% | 100% |
 | 30% | 0% | 100% | 77% | 100% |
 | 30% | 10% | 50% | 45% | 86% |
+| 60% | 10% | 50% | 22% | 43% |
+| 60% | 10% | 10% | 19% | 23% |
