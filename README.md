@@ -61,3 +61,9 @@ Some investors ask for their money, the price of ether falls, and other provider
 The shocks are made up, and nothing here says how likely they are. All [64 results](liquidity/reports/stress.json) and the [settings](liquidity/stress.json) are in the repository.
 
 ## Mistakes I fixed
+
+I found two ways future prices could slip into the model. I now estimate missing block times by counting forward from an earlier time, and I drop training examples that need a price from the next day. I also fixed when a fee change takes effect within a block and made the regression ignore inputs that never change. [All four fixes](liquidity/README.md#mistakes-i-fixed) have tests.
+
+## Run it
+
+You need Python 3.13, CMake, Ninja and g++ with C++20 support. From the repository root:
