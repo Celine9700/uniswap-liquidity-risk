@@ -1,0 +1,21 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r research/requirements.txt
+      - name: Build with memory and undefined-behavior checks
+        run: |
+          cmake -S liquidity -B liquidity/build -DCMAKE_BUILD_TYPE=RelWithDebInfo -DSANITIZE=ON
+          cmake --build liquidity/build -j
+      - run: python -m pytest -q
+        working-directory: liquidity
+      - run: python -m pytest -q research/tests
