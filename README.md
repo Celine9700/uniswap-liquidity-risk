@@ -57,3 +57,7 @@ Some investors ask for their money, the price of ether falls, and other provider
 - **Cash covers a small rush.** After that, it depends on how much the pool can absorb.
 - **Selling in parts helps only if someone brings the price back.** If other traders close half the gap between sales, the 86% drops to 66%.
 - **An old price hurts the investors who stay.** In the 30% withdrawal case with a 10% drop in ether, using the old price raises the amount owed from $5.46 million to $6 million. The remaining investors bear that extra $540,000.
+
+The shocks are made up, and nothing here says how likely they are. All [64 results](liquidity/reports/stress.json) and the [settings](liquidity/stress.json) are in the repository.
+
+## Mistakes I fixed
