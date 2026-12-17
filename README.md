@@ -67,3 +67,6 @@ I found two ways future prices could slip into the model. I now estimate missing
 ## Run it
 
 You need Python 3.13, CMake, Ninja and g++ with C++20 support. From the repository root:
+
+~~~powershell
+python -m pip install -r research/requirements.txt
