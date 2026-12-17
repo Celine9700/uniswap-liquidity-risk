@@ -70,3 +70,5 @@ You need Python 3.13, CMake, Ninja and g++ with C++20 support. From the reposito
 
 ~~~powershell
 python -m pip install -r research/requirements.txt
+cmake -S liquidity -B liquidity/build -DCMAKE_CXX_COMPILER=g++ -G Ninja
+cmake --build liquidity/build
