@@ -77,3 +77,8 @@ cd liquidity
 python -m pytest -q
 python stress.py
 ~~~
+
+The tests and the stress run are offline. The replay takes about 19 µs per swap on my laptop, an Intel i7-1370P.
+
+| Folder | What's inside |
+|---|---|
