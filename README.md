@@ -75,3 +75,5 @@ cmake --build liquidity/build
 python -m pytest -q research/tests
 cd liquidity
 python -m pytest -q
+python stress.py
+~~~
