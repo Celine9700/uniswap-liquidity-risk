@@ -89,3 +89,5 @@ The tests and the stress run are offline. The replay takes about 19 µs per swap
 ## Related projects
 
 - [When is it worth waiting to trade bitcoin?](https://github.com/Celine9700/bitcoin-execution)
+- [Option prices and a bitcoin volatility surface](https://github.com/Celine9700/bitcoin-volatility-surface)
+- [Why did the simpler crypto portfolio lose less?](https://github.com/Celine9700/crypto-portfolio-rebalancing)
