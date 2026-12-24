@@ -91,3 +91,9 @@ The tests and the stress run are offline. The replay takes about 19 µs per swap
 - [When is it worth waiting to trade bitcoin?](https://github.com/Celine9700/bitcoin-execution)
 - [Option prices and a bitcoin volatility surface](https://github.com/Celine9700/bitcoin-volatility-surface)
 - [Why did the simpler crypto portfolio lose less?](https://github.com/Celine9700/crypto-portfolio-rebalancing)
+
+[The paper](https://github.com/Celine9700/bitcoin-execution/blob/main/paper/paper.pdf) covers this work and the bitcoin execution studies.
+
+I first built these projects in one repository, then split them. The commits on the main branch keep their original dates.
+
+Celine Sana
