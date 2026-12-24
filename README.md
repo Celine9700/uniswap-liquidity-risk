@@ -84,3 +84,8 @@ The tests and the stress run are offline. The replay takes about 19 µs per swap
 |---|---|
 | [fees](fees/README.md) | Fees against trading losses, swap by swap |
 | [liquidity](liquidity/README.md) | Exact C++ replay, rules for leaving and the withdrawal stress test |
+| [research](research/README.md) | What perfect foresight could have earned |
+
+## Related projects
+
+- [When is it worth waiting to trade bitcoin?](https://github.com/Celine9700/bitcoin-execution)
