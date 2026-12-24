@@ -82,3 +82,5 @@ The tests and the stress run are offline. The replay takes about 19 µs per swap
 
 | Folder | What's inside |
 |---|---|
+| [fees](fees/README.md) | Fees against trading losses, swap by swap |
+| [liquidity](liquidity/README.md) | Exact C++ replay, rules for leaving and the withdrawal stress test |
