@@ -1,6 +1,6 @@
 # Can liquidity providers on Uniswap make money?
 
-People who supply tokens to a Uniswap pool earn fees and lose to traders who know the next price. I looked at one busy pool, 0.05% USDC/WETH on Ethereum, and asked three questions: do the fees cover the losses, can a provider leave in time, and what happens to a fund that has to sell through the pool?
+People who supply tokens to a Uniswap pool earn a fee on each trade. If the pool sells ether just before its price jumps, the loss can wipe out that fee. I studied the 0.05% USDC/WETH pool on Ethereum to see how often fees covered those losses, whether a provider could step out in time and how much a fund could raise by selling through the pool.
 
 | Study | Main finding | Data or scenario |
 |---|---|---|
@@ -24,7 +24,7 @@ If the pool loses money in some stretches, a provider could try to step out befo
 
 First I needed a copy of the pool I could trust. I rewrote Uniswap's arithmetic in [C++](liquidity/cpp/pool.hpp) and replayed 279,500 swaps over 40 days. Every amount matched the blockchain exactly.
 
-Then I compared rules for when to leave. A rule sees only what was known four seconds after a block, its decision takes effect two blocks later, and it pays gas and rebalancing costs for each move.
+Each rule uses only information available four seconds after a block. Its decision takes effect two blocks later. The provider pays a network fee (gas) each time it leaves or returns. On return, it also pays to adjust the amount of ether it holds.
 
 | October 11 to 24, 2026 | Average per day | Time in the pool |
 |---|---:|---:|
@@ -36,7 +36,7 @@ Then I compared rules for when to leave. A rule sees only what was known four se
 
 **The rules lost less mostly because they stayed away more.** None of them beat never joining. I also used these two weeks to pick the settings, so they flatter the rules if anything. The [final test](liquidity/README.md) covers November 20 to December 10, and I haven't opened it.
 
-What if the provider has promised to stay? I worked out the best anyone could do while remaining in the pool for at least 80% of the day, [knowing every future trade](research/README.md#could-a-better-forecast-have-reached-break-even). On September 25, even that perfect trader would have lost at least $14.42.
+What if the provider has promised to stay? In a separate September study, I checked after every block whether the provider had been active for at least 80% of the blocks so far that day. On September 25, even a provider [who knew every future trade](research/README.md#could-a-better-forecast-have-reached-break-even) would have lost at least $14.42 under that rule.
 
 ## What if everyone wants their money back?
 
@@ -54,13 +54,13 @@ Some investors ask for their money, the price of ether falls, and other provider
 
 - **Cash covers a small rush.** After that, it depends on how much the pool can absorb.
 - **Selling in parts helps only if someone brings the price back.** If other traders close half the gap between sales, the 86% drops to 66%.
-- **An old price is the expensive mistake.** If the fund pays people at the price from before the fall, those who stay end up about $550,000 worse off in the middle case.
+- **An old price hurts the investors who stay.** In the 30% withdrawal case with a 10% drop in ether, using the old price raises the amount owed from $5.46 million to $6 million. The remaining investors bear that extra $540,000.
 
 The shocks are made up, and nothing here says how likely they are. All [64 results](liquidity/reports/stress.json) and the [settings](liquidity/stress.json) are in the repository.
 
 ## Mistakes I fixed
 
-On a second look I found four defects in this code, including block times that let a decision see prices from slightly in the future. [Each one](liquidity/README.md#mistakes-i-fixed) now has a test.
+I found two ways future prices could slip into the model. I now estimate missing block times by counting forward from an earlier time, and I drop training examples that need a price from the next day. I also fixed when a fee change takes effect within a block and made the regression ignore inputs that never change. [All four fixes](liquidity/README.md#mistakes-i-fixed) have tests.
 
 ## Run it
 
@@ -92,6 +92,6 @@ The tests and the stress run are offline. The replay takes about 19 µs per swap
 
 [The paper](https://github.com/Celine9700/bitcoin-execution/blob/main/paper/paper.pdf) covers this work and the bitcoin execution studies.
 
-I first built these in one repository, then split them. The commits here keep their original dates, so a few messages mention work that now lives in another project.
+I first built these projects in one repository, then split them. The commits here keep their original dates.
 
 Celine Sana
