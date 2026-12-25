@@ -92,6 +92,6 @@ The tests and the stress run are offline. The replay takes about 19 µs per swap
 
 [The paper](https://github.com/Celine9700/bitcoin-execution/blob/main/paper/paper.pdf) covers this work and the bitcoin execution studies.
 
-I first built these projects in one repository, then split them. The commits here keep their original dates.
+I first built these projects in one repository, then split them. The [original commits](https://github.com/Celine9700/uniswap-liquidity-risk/commits/2d00481f99c488a211806c9c346130e590bdd67a/) keep their dates. The 652 practice commits replay the same files on simulated dates. Each commit message includes the original work dates.
 
 Celine Sana
