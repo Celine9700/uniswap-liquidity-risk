@@ -84,13 +84,24 @@ The tests and the stress run are offline. The replay takes about 19 µs per swap
 | [liquidity](liquidity/README.md) | Exact C++ replay, rules for leaving and the withdrawal stress test |
 | [research](research/README.md) | What perfect foresight could have earned |
 
+## License
+
+Copyright 2026 Celine Sana. The [Apache License 2.0](LICENSE) covers the original source code, tests and build scripts, subject to the exclusions below. See [NOTICE](NOTICE) for attribution.
+
+The Apache license excludes research optimizers, manuscripts, documentation, reports, figures, data and third-party code. Third-party materials remain subject to their own terms.
+
+The following files are outside the Apache license grant.
+
+- `research/lp_study.py` contains the liquidity optimizer.
+- `liquidity/cpp/pool.hpp` and `liquidity/tests/reference.py` implement the pool rules. Their licensing status requires separate review.
+
+The [Uniswap v3 contracts](https://github.com/Uniswap/v3-core/tree/main/contracts/libraries) retain their own licenses.
+
 ## Related projects
 
 - [When is it worth waiting to trade bitcoin?](https://github.com/Celine9700/bitcoin-execution)
 - [Option prices and a bitcoin volatility surface](https://github.com/Celine9700/bitcoin-volatility-surface)
 - [Why did the simpler crypto portfolio lose less?](https://github.com/Celine9700/crypto-portfolio-rebalancing)
-
-[The paper](https://github.com/Celine9700/bitcoin-execution/blob/main/paper/paper.pdf) covers this work and the bitcoin execution studies.
 
 I first built these projects in one repository, then split them. The [original commits](https://github.com/Celine9700/uniswap-liquidity-risk/commits/2d00481f99c488a211806c9c346130e590bdd67a/) keep their dates. The 652 practice commits replay the same files on simulated dates. Each commit message includes the original work dates.
 
