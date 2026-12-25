@@ -82,7 +82,7 @@ def measure(day):
         usdc, weth, pool_price = decode(log["data"])
         t = int(log["blockTimestamp"], 16)
         marks = [px.get(t + h) for h in HORIZONS]
-        if None in marks:  # horizon runs past midnight
+        if None in marks:  # Use the same swaps at every horizon, even near midnight.
             continue
         used += 1
         volume += abs(usdc)
@@ -90,6 +90,7 @@ def measure(day):
         fees += fee
         protocol += fee * cut[0 if usdc > 0 else 1]
         gaps.append(abs(pool_price / marks[0] - 1) * 1e4)
+        # The swap amounts already include the fee. We only subtract the protocol's share.
         for h, p in zip(HORIZONS, marks):
             gross[h] += usdc + weth * p
     return {"day": day, "blocks": b1 - b0, "swaps": len(logs), "used": used, "volume_usd": round(volume),
