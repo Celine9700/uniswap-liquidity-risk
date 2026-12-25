@@ -1,0 +1,47 @@
+{
+  "question": "Can a Uniswap liquidity provider predict losing periods early enough, and cheaply enough, to gain by stepping aside?",
+  "chain": "Ethereum mainnet",
+  "pools": {
+    "main": {"address": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640", "fee_ppm": 500, "tick_spacing": 10},
+    "transfer": {"address": "0x8ad599c3A0ff1De082011EFDDc58f1908eb6e6D8", "fee_ppm": 3000, "tick_spacing": 60}
+  },
+  "price": "Binance ETHUSDC one-second close, usable only after the second has ended",
+  "dates_inclusive": {
+    "train": ["2026-09-15", "2026-10-10"],
+    "validation": ["2026-10-11", "2026-10-24"],
+    "holdout": ["2026-11-20", "2026-12-10"]
+  },
+  "excluded": "14, 17 and 19 November were used in the pilot, so the holdout starts after them",
+  "position": {
+    "capital_usd": 1000000,
+    "half_width": 0.05,
+    "reset": "each UTC day, centred on the first pool price of the day",
+    "dilution": "the position's own liquidity reduces its share of every trade"
+  },
+  "accounting": {
+    "markout_seconds": 12,
+    "markout_sensitivity_seconds": [60, 300],
+    "result": "amounts received by the position plus its share of fees after the protocol cut, valued at the Binance price at the markout, less gas and rebalancing"
+  },
+  "decision": {
+    "every": "block",
+    "information_seconds_after_block": 4,
+    "effective_blocks_later": 2,
+    "effective_sensitivity": [1, 3],
+    "gas_units_per_switch": 350000,
+    "priority_fee_gwei": 1.0,
+    "rebalance_cost_bp": 1.0,
+    "rebalance_rule": "on return, pay this on the change in ETH the position needs since it left",
+    "horizon_blocks": 25,
+    "rule": "leave when the predicted result over the horizon is below minus the switching cost, return when it is above plus the switching cost"
+  },
+  "settings": {
+    "volatility_quantile": [0.5, 0.7, 0.8, 0.9, 0.95],
+    "ridge_penalty": [1.0, 0.01, 0.0001],
+    "boosted_trees_iterations": [100, 300]
+  },
+  "policies": ["always_in", "always_out", "volatility_rule", "ridge", "boosted_trees"],
+  "selection": "highest mean daily net result on validation, simpler setting wins ties",
+  "primary": "mean daily net result of ridge minus the better of always_in and always_out on validation, over holdout days",
+  "uncertainty": "95% interval from 10000 moving-block bootstrap draws of days, block length 3"
+}
