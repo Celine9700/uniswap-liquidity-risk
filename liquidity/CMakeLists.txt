@@ -20,3 +20,4 @@ endif()
 
 add_executable(replay cpp/replay.cpp)
 add_executable(arith cpp/arith.cpp)
+add_executable(quote cpp/quote.cpp)
