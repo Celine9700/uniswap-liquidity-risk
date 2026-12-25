@@ -1,0 +1,17 @@
+Uniswap Liquidity Risk
+Copyright 2026 Celine Sana
+
+The Apache License, Version 2.0 covers the original source code, tests and
+build scripts, subject to the exclusions below. See LICENSE.
+
+The Apache license excludes research optimizers, manuscripts,
+documentation, reports, figures, data and third-party code. Third-party
+materials remain subject to their own terms.
+
+Files excluded from the Apache license grant
+  research/lp_study.py
+  liquidity/cpp/pool.hpp
+  liquidity/tests/reference.py
+
+The upstream Uniswap v3 contracts retain their own licenses.
+https://github.com/Uniswap/v3-core/tree/main/contracts/libraries
