@@ -22,6 +22,19 @@ A [separate study](../research/README.md) asks what a provider could have earned
 
 [pool.hpp](cpp/pool.hpp) is a C++20 version of Uniswap v3's swap arithmetic, with the same 256-bit integers and rounding. I ran 40 days of the USDC/WETH 0.05% pool through it: 279,500 swaps and 5,009 changes in liquidity. Every amount, price and fee matched the blockchain, and so did all 1,518 price ticks at the end. The median swap took 19 µs. [Details](reports/replay-main-dev.json).
 
+## Mistakes I fixed
+
+A second look at this code found four defects:
+
+| Defect | Fix |
+|---|---|
+| Empty Ethereum slots made some block times too late, which let a decision see newer prices | Times now run forward from a known lower bound |
+| A late trade could put a validation-day price into a training label | A label needs its whole horizon inside the day |
+| A protocol fee change applied to the whole block | It now applies from its place inside the block |
+| A constant input broke the ridge model | Constant columns contribute nothing |
+
+Each has a test in [tests](tests/test_model.py).
+
 ## What if everyone wants their money back?
 
 [stress.py](stress.py) puts an invented fund on top of the real pool. The fund holds $20 million, 10% in cash and the rest in ETH that it can only sell here. Some investors ask to leave, ETH falls, and other providers pull out of the pool. The fund won't sell more than 2% below the outside price.

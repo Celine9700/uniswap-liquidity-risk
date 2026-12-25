@@ -27,8 +27,6 @@ class EvidenceTests(unittest.TestCase):
         for query, topic, top in [
             ("Uniswap gas reset costs", "liquidity", "fan-reset"),
             ("passive active markouts", "liquidity", "sadeghi-markouts"),
-            ("BTC latency slippage", "execution", "albers-latency"),
-            ("expected shortfall ties CVaR", "methods", "rockafellar-cvar"),
             ("perfect foresight bounds", "methods", "brown-bounds"),
         ]:
             with self.subTest(query=query):
@@ -38,10 +36,10 @@ class EvidenceTests(unittest.TestCase):
                 self.assertTrue(all(topic in hit["topics"] and hit["score"] > 0 for hit in hits))
 
     def test_order_case_repetition_and_aliases(self):
-        a = evidence.search("BTC perp, lead-lag PERP")
-        b = evidence.search("perpetual lag bitcoin lead")
+        a = evidence.search("Gas FEES, markouts gas")
+        b = evidence.search("markout fee gas")
         self.assertEqual(a, b)
-        self.assertEqual(a[:1], evidence.search("BTC perp lead lag", limit=1))
+        self.assertEqual(a[:1], evidence.search("gas fees markouts", limit=1))
         self.assertEqual(evidence.search("re-entry"), evidence.search("reentry"))
 
     def test_bm25_frequency_and_ties(self):
@@ -58,14 +56,14 @@ class EvidenceTests(unittest.TestCase):
     def test_abstains_and_validates_filters(self):
         for query in ("", "   ", "what is the?", "xyzzy"):
             self.assertEqual(evidence.search(query), [])
-        self.assertEqual(evidence.search("Uniswap", topic="execution"), [])
+        self.assertEqual(evidence.search("slippage", topic="methods"), [])
         with self.assertRaises(ValueError):
             evidence.search("fees", topic="unknown")
         with self.assertRaises(ValueError):
             evidence.search("fees", limit=0)
 
     def test_cli_returns_citations_and_handles_no_matches(self):
-        for query in ("slippage", "xyzzy"):
+        for query in ("markouts", "xyzzy"):
             with redirect_stdout(io.StringIO()) as output:
                 evidence.main([query, "--limit", "1", "--json"])
             self.assertEqual(json.loads(output.getvalue()), evidence.search(query, limit=1))

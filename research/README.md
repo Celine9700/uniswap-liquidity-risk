@@ -1,14 +1,14 @@
-# When is it worth waiting?
+# What could perfect foresight have earned?
 
-Two exploratory studies on market data from 2026. One tests whether a liquidity provider can reduce losses while remaining available. The other tests whether a desk can lower the cost of a required Bitcoin order within a limit on bad outcomes.
+An exploratory study on market data from September 2026. Can a liquidity provider reduce losses while remaining available, and how much could better forecasts fix?
 
-**What can better forecasts actually fix?** On September 25 even a provider with perfect foresight could not break even while remaining posted for at least 80% of blocks at every point in the day. Under the same accounting, removing that requirement let a perfect-foresight strategy earn $174.15. On the other three days, identifiable schedules could have made money with foresight. The BTC experiment asks the related question of how much waiting can save while limiting the average cost of the worst 5% of orders.
+On September 25 even a provider with perfect foresight could not break even while remaining posted for at least 80% of blocks at every point in the day. Under the same accounting, removing that requirement let a perfect-foresight strategy earn $174.15. On the other three days, identifiable schedules could have made money with foresight.
 
-[Mathematical methods and research plan](methods.md) · [Pool results](results/liquidity.json) · [Order results](results/orders.json) · [Prior work](sources.json) · [Engineering audit](../audit/findings.md)
+[Mathematical methods and research plan](methods.md) · [Saved results](results/liquidity.json) · [Prior work](sources.json)
 
-![Daily pool results at an 80 percent minimum and incremental value of futures at different clocks](results/comparison.png)
+![Daily pool results at an 80 percent minimum](results/comparison.png)
 
-## 1. Uniswap v3 liquidity provision
+## Uniswap v3 liquidity provision
 
 Consider a hypothetical $1 million ETH/USDC position on Ethereum, centered daily with a ±5% range. Decisions use information available four seconds after a block and become effective two blocks later. The outcome measures the position's share of historical swap flows at a 12-second reference price, including fees and subtracting switching costs. It omits inventory revaluation, borrowing, hedging and the position's own effect on future trades.
 
@@ -42,54 +42,29 @@ The [dynamic program and column generation calculation](methods.md#pricing-the-c
 
 September 25 is a useful counterexample within this simulation. Even switching with perfect information, every feasible path lost at least about $14.42. The other dates do not imply that any trader could have identified the profitable switches in time. The calculation assumes the same recorded trades regardless of the simulated provider's decisions. Changing inclusion, gas, the range or the flow model may change the conclusion.
 
-## 2. A required BTC spot order
-
-We replayed a 0.01 BTC order on OKX every five seconds, simulating a buy and a sell separately. Each order can trade immediately, split in half, or wait one second. The experiment reuses October 5–6 for fitting, October 7–8 for calibration and **October 9 only** for inspection. It leaves both original study test windows alone.
-
-The desk allows a 0.025 basis point increase in expected shortfall (ES), the average cost in the worst 5% of orders. Each policy has its own worst 5%. The limit and a 0.005 bp surcharge on delayed size are illustrative research choices. One basis point is 0.01% of notional.
-
-| Policy at 50 ms feed delays | Mean cost, bp | Worst 5% mean, bp | Saving vs immediate, bp |
-|---|---:|---:|---:|
-| Immediate | 1.01032 | 1.28797 | 0 |
-| Always split when possible | 1.01052 | 1.79898 | −0.00019 |
-| Always wait when possible | 1.01524 | 2.43456 | −0.00492 |
-| Spot ridge, no tail limit | 0.96825 | 1.64903 | +0.04207 |
-| Spot ridge, tail limit | 1.00198 | 1.30159 | +0.00834 |
-| Spot plus futures, tail limit | 1.00145 | 1.30016 | +0.00887 |
-
-**The risk limit changed the decision.** Without it, the spot model delayed about 48% of orders and raised ES by 0.36106 bp. With it, the policy took immediate execution on 93.86%, split 1.66% and waited on 4.48% in expectation. ES rose by 0.01362 bp. The mean saving corresponds to about **8.3 cents per $100,000** at unchanged unit costs. This is a unit conversion. The replay uses the small order size only.
-
-The baseline includes 17,267 decision times and 34,534 side-specific orders. Four orders fell back to immediate execution. Ten had a stale arrival book under the 1-second flag, and all actions filled in the replay. A spot-only model uses spot features but shares the same data-quality checks, including availability of futures quotes, as its competitor.
-
-Across four matched offsets within the second, the futures feed changed the saving by −0.00007 to +0.00063 bp. With spot at 50 ms and futures at 500 ms the difference was −0.00094 bp. These are overlapping replays of one day. They offer weak evidence for paying for the extra feed.
-
 ## Reproduction
 
-Run these commands from the repository root in the existing Python environment. The offline tests need a C++20 compiler named `g++`. Versions used are in [requirements.txt](requirements.txt). The research code runs the two studies in separate processes because the older projects both use a module called `model`.
+Run these from the repository root. Versions are in [requirements.txt](requirements.txt).
 
 ```powershell
-.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider research/tests
-.\.venv\Scripts\python.exe -B -m research.lp_study
-.\.venv\Scripts\python.exe -B -m research.phase_replay
-.\.venv\Scripts\python.exe -B -m research.order_study --phase
-.\.venv\Scripts\python.exe -B -m research.validate
-.\.venv\Scripts\python.exe -B -m research.figure
+python -B -m pytest -q -p no:cacheprovider research/tests
+python -B -m research.lp_study
+python -B -m research.validate
+python -B -m research.figure
 ```
 
 * The LP run requires the existing compiled replay in `liquidity/build`, cached main-pool development opening state, daily events and Binance bars for September 15–26. The first hour of the first day is excluded for warmup. Each day's clock, continuity, fee assumption and response to a future price shock are checked. The separate [full development replay](../liquidity/reports/replay-main-dev.json) recorded zero discrepancies against the chain snapshot over 40 days.
-* The order study needs the original frozen code and regular and strict SPOT and SWAP sample files for October 5–9. The phase replay also requires both October 9 raw archives. It verifies their recorded digests, replays 10,898,767 messages and compares every shared zero-offset column. It writes four pairs of files under the ignored `.tmp-research/phase` directory. The 250, 500 and 750 ms grids each lose one extra warm row when matched to the zero-offset grid.
-* The scripts use cached public data. No keys, order placement, external LLM or network calls are required. The JSON reports contain model choices and local file hashes. Binary and archive hashes can differ after a rebuild. Run validation before replacing outputs to check an existing run, and archive old outputs before a replication.
-* Without the large caches, the synthetic tests, evidence search, saved results and figure script still work. The original data collection steps live under [execution](../execution/README.md) and [liquidity](../liquidity/collect.py). The two studies here never call a holdout stage.
+* The scripts use cached public data. No keys, order placement or network calls are required. The JSON report contains model choices and local file hashes. Binary and archive hashes can differ after a rebuild. Run validation before replacing outputs to check an existing run, and archive old outputs before a replication.
+* Without the large caches, the synthetic tests, evidence search, saved results and figure script still work. The original data collection steps live under [liquidity](../liquidity/collect.py). This study never calls a holdout stage.
 
 ## Find evidence for a claim
 
-The [offline index](sources.json) holds 12 source records with author, venue, locator, summary, limitation and relevance to the experiments. [BM25 retrieval](evidence.py) ranks lexical matches. It searches the curated records, including some abstract-only summaries. It cannot establish priority or exhaustive coverage. The methods note links each important comparison back to a source. Papers and language model output never enter the trading features.
+The [offline index](sources.json) holds 6 source records with author, venue, locator, summary, limitation and relevance to the experiment. [BM25 retrieval](evidence.py) ranks lexical matches. It searches the curated records, including some abstract-only summaries. It cannot establish priority or exhaustive coverage. The methods note links each important comparison back to a source. No paper text enters the trading features.
 
 ```powershell
-.\.venv\Scripts\python.exe -B -X utf8 -m research.evidence "exit re-entry gas markout" --topic liquidity --limit 3
-.\.venv\Scripts\python.exe -B -X utf8 -m research.evidence "latency lead-lag CVaR" --topic execution --limit 4 --json
+python -B -X utf8 -m research.evidence "exit re-entry gas markout" --topic liquidity --limit 3
 ```
 
 ## Scope
 
-The exploratory dates have been seen. Neither experiment establishes a live advantage, a publication claim or a basis for deploying capital.
+I had already seen these dates. The study doesn't establish a live advantage or a basis for deploying capital.
