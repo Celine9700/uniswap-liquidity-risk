@@ -1,0 +1,15 @@
+{
+  "pool": "transfer",
+  "days": 21,
+  "blocks": 150672,
+  "swaps": 25761,
+  "liquidity_changes": 2884,
+  "steps": 29094,
+  "exact_in": 23265,
+  "exact_out": 1451,
+  "price_limit": 1045,
+  "median_us": 5.3,
+  "p99_us": 16.2,
+  "ticks_checked_against_chain": 670,
+  "differences": 0
+}
