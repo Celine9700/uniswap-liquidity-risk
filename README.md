@@ -5,7 +5,7 @@ People who supply tokens to a Uniswap pool earn a fee on each trade. If the pool
 | Study | Main finding | Data or scenario |
 |---|---|---|
 | [Uniswap fees](#where-the-fees-went-on-uniswap) | Fees fell short of the pool's trading losses on all three days when measured 12 seconds after each swap. | 22,598 swaps on November 14, 17 and 19, 2026 |
-| [When to provide liquidity](#can-a-liquidity-provider-leave-in-time) | The best active strategy lost **$0.77 a day** on average. Staying out cost nothing. | 14 days used to tune the rules. The final test is still pending. |
+| [When to provide liquidity](#can-a-liquidity-provider-leave-in-time) | Ridge regression made **$58 a day** more than staying out, but the 95% interval was −$30 to +$185. No reliable gain. | One locked test on 21 days, a $1 million position |
 | [Withdrawal stress](#what-if-everyone-wants-their-money-back) | A simulated $20 million fund paid **86%** of withdrawals in six sales, versus **45%** in one sale. | Investors requested 30% of the fund, ETH fell 10% and pool liquidity halved. |
 
 I placed no live orders for any of this.
@@ -26,15 +26,19 @@ First I needed a copy of the pool I could trust. I rewrote Uniswap's arithmetic 
 
 Each rule uses only information available four seconds after a block. Its decision takes effect two blocks later. The provider pays a network fee (gas) each time it leaves or returns. On return, it also pays to adjust the amount of ether it holds.
 
-| October 11 to 24, 2026 | Average per day | Time in the pool |
-|---|---:|---:|
-| Always in | −$613.61 | 100% |
-| Leave when prices are volatile | −$66.28 | 49% |
-| Ridge regression | −$21.89 | 19% |
-| Boosted trees | −$0.77 | 13% |
-| Always out | $0 | 0% |
+I chose the settings on two weeks in October. Then I locked everything, [wrote down my guess](liquidity/prediction.md) and ran one final test.
 
-**The rules lost less mostly because they stayed away more.** None of them beat never joining. I also used these two weeks to pick the settings, so they flatter the rules if anything. The [final test](liquidity/README.md) covers November 20 to December 10, and I haven't opened it.
+| Average per day | October 11 to 24 | Final test, November 20 to December 10 | Time in the pool, final test |
+|---|---:|---:|---:|
+| Always in | −$613.61 | −$428.20 | 100% |
+| Leave when prices are volatile | −$66.28 | −$68.53 | 11% |
+| Ridge regression | −$21.89 | +$58.43 | 5% |
+| Boosted trees | −$0.77 | −$95.57 | 11% |
+| Always out | $0 | $0 | 0% |
+
+**I can't call it a reliable gain.** Ridge regression beat staying out by $58 a day, but the 95% interval runs from −$30 to +$185. Three volatile days in December made all of it. Without them the rule lost about $10 a day. I had guessed it would finish below zero, so I was wrong about the average.
+
+The [liquidity study](liquidity/README.md) has the follow-up checks, including a second pool and a $10 million position that clearly lost money.
 
 What if the provider has promised to stay? In a separate September study, I checked after every block whether the provider had been active for at least 80% of the blocks so far that day. On September 25, even a provider [who knew every future trade](research/README.md#could-a-better-forecast-have-reached-break-even) would have lost at least $14.42 under that rule.
 
